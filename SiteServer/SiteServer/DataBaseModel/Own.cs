@@ -1,0 +1,22 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SiteServer.DataBaseModel
+{
+    public class Own
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Game is required")]
+        public string Game { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Shop is required")]
+        public int Shop { get; set; }
+
+        [Required(ErrorMessage = "Price is required")]
+        public int Price { get; set; }
+
+        [Required(ErrorMessage = "Date is required")]
+        public string Date { get; set; } = string.Empty;
+    }
+}

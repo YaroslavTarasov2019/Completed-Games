@@ -1,0 +1,20 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SiteServer.DataBaseModel
+{
+    public class GameOfTheYear
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Id_Game is required")]
+        public int Id_Game { get; set; }
+
+        [Required(ErrorMessage = "Player is required")]
+        public int Player { get; set; }
+
+        [Required(ErrorMessage = "Status is required")]
+        public int Status { get; set; }
+
+    }
+}
