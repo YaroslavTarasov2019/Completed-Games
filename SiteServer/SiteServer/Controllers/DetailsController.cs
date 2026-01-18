@@ -66,6 +66,23 @@ namespace SiteServer.Controllers
             return BadRequest("Некорректные данные.");
         }
 
+        [HttpPost("submitNewCommentForGame")]
+        public IActionResult SubmitNewCommentForGame([FromBody] SubmitCommentForGameDto data)
+        {
+            if (data == null)
+                return BadRequest("Нет данных");
+
+            if (ModelState.IsValid)
+            {
+                _detailsService.SubmitNewCommentForGame(data);                
+                return Ok(new
+                {
+                    message = "Данные успешно получены!"
+                });
+            }
+            return BadRequest("Некорректные данные.");
+        }
+
         [HttpPost("submitNewPlatform")]
         public IActionResult SubmitNewPlatform([FromBody] SubmitPlatformDto data)
         {
@@ -217,10 +234,27 @@ namespace SiteServer.Controllers
             _detailsService.Update_grade_Grade_Value(game, grade);
             return Ok(new { message = "Операция успешно выполнена" });
         }
+
+        [HttpPost("getCommentForGameByGameIdandUserId")]
+        public IActionResult GetCommentForGameByGameIdandUserId([FromBody] CommentForGameByGameIDandUserId data)
+        {
+            if (ModelState.IsValid)
+            {
+                string value = _detailsService.GetCommentForGameByGameIdandUserId(data);
+                return Ok(new
+                {
+                    message = "Данные успешно получены!",
+                    data = value
+                });
+            }
+            return BadRequest("Некорректные данные.");
+        }
     }
 
     public class DLCIdDto
     {
         public int DLCId { get; set; }
     }
+
+
 }

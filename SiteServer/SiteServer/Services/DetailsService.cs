@@ -1,4 +1,5 @@
-﻿using SiteServer.DataBaseModel;
+﻿using System.Data;
+using SiteServer.DataBaseModel;
 using SiteServer.Interfaces.Repository;
 using SiteServer.Interfaces.Services;
 using SiteServer.Model;
@@ -80,6 +81,12 @@ namespace SiteServer.Services
             _add_To_DataBase.Add_To_achievement(Convert.ToInt32(data.GameId), Convert.ToInt32(data.UserId), data.Value);
         }
 
+        public void SubmitNewCommentForGame(SubmitCommentForGameDto data)
+        {
+            DateTime dateTime = DateTime.Now;
+            _add_To_DataBase.Add_To_commentforgame(Convert.ToInt32(data.GameId), Convert.ToInt32(data.UserId), data.Value, dateTime, dateTime);
+        }
+
         public List<CompanyDto> GetListOfCompanies()
         {
             return _get_List_Repository.GetListOfCompanies();
@@ -115,6 +122,11 @@ namespace SiteServer.Services
         public WannaReplayGame GetOne_wannaReplayGame_ById_GameandPlayer(int id_game, int player)
         {
             return _get_One_Repository.Get_wannaReplayGame_ById_GameandPlayerandStatus(id_game, player, "OPEN");
+        }
+
+        public string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data)
+        {
+            return _get_One_Repository.Get_commentforgame_ById_GameandPlayer(data.GameId, data.UserId).Text;
         }
 
         public DLC GetOne_dlc_ByDLC_Id(int dlc_id)

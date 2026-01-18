@@ -24,10 +24,25 @@ interface Language {
   templateUrl: './details-add-item.component.html',
   styleUrl: './details-add-item.component.css'
 })
-export class DetailsAddItemComponent {
+export class DetailsAddItemComponent implements OnInit {
   private apiUrl = `${environment.apiUrl}/Details`; // URL к вашему API
   
   constructor(private http: HttpClient) { }
+
+
+  ngOnInit(): void {
+    const data = { GameId: this.id, UserId: this.userId };
+ 
+    this.getData(data, 'getCommentForGameByGameIdandUserId').subscribe(
+      response => {
+        this.newComment = response.data;
+        console.debug(this.newComment);
+      },
+      error => {
+        console.error('Ошибка:', error);
+      }
+    );
+  }
 
   @Input() type: string = '';
   @Input() id: number | undefined;
@@ -35,6 +50,7 @@ export class DetailsAddItemComponent {
 
   newDLC: string = '';
   newAchievement: string = '';
+  newComment: string = '';
 
   addNewDLC() {
     const data = { GameId: this.id, UserId: this.userId, Value: this.newDLC };
@@ -60,7 +76,25 @@ export class DetailsAddItemComponent {
     );
   }
 
+  addNewCommentForGame() {
+    const data = { GameId: this.id, UserId: this.userId, Value: this.newComment };
+    this.submitData(data, "submitNewCommentForGame").subscribe(
+      response => {
+        console.log('Успешно:', response);
+      },
+      error => {
+        console.error('Ошибка:', error);
+      }
+    );
+  }
+
   submitData(data: any, api: string): Observable<any> {
+    return this.http.post(this.apiUrl + '/' + api, data);
+  }
+
+
+
+  getData(data: any, api: string): Observable<any> {
     return this.http.post(this.apiUrl + '/' + api, data);
   }
 }

@@ -104,9 +104,6 @@ export class ByYearComponent implements OnInit {
 
   applyFilters() {    
     this.tableData = this.tableDataOrig.slice(this.minValueC - 1980, this.minValueC - 1980 + 10);
-    this.columns = Array.from({ length: 10 }, (_, i) => this.minValueC);
+    this.columns = Array.from({ length: 10 }, (_, i) => this.minValueC + i);
   }
-
-
-
 }

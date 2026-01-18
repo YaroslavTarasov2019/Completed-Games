@@ -99,10 +99,26 @@
       </div>
     </app-details-two-blocks>
 
-    <br>
-    <br>
-    <br>
-    <br>
+
+    <!-- Two blocks: comment and comment -->
+    <app-details-two-blocks>
+      <div left>
+        <ng-container *ngIf="userId == 4" > 
+          <app-details-add-item [type]="'comment'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+
+        <ng-container *ngIf="userId != 4" > 
+          <app-details-add-item [type]="'comment'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+      <div right>
+        <ng-container *ngIf="userId == 4" > 
+          <app-details-add-item [type]="'comment'" [userId]="3" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+    </app-details-two-blocks>
+    
+    
     <app-details-control-block [id]="id" [userId]="userId"></app-details-control-block>
   </app-content-block>
 </div>

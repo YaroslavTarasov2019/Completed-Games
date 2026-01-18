@@ -75,6 +75,14 @@ namespace SiteServer.Repository
             return _context.wishList.Where(item => item.Id_Game == id_game && item.Player == player && item.Status == status).FirstOrDefault();
         }
 
+        public CommentForGame Get_commentforgame_ById_GameandPlayer(int id_game, int player)
+        {
+            return _context.commentForGame
+                .Where(item => item.GameId == id_game && item.Player == player)
+                .OrderByDescending(item => item.ID)
+                .FirstOrDefault();
+        }
+
         public async Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_Async(int id_game)
         {
             var query = from gp in _context.gameplatform

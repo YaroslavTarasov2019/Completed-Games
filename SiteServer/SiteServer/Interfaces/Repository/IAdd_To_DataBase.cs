@@ -10,6 +10,7 @@ namespace SiteServer.Interfaces.Repository
         void Add_To_countWalkthrough(int id_game, int value);
         void Add_To_country(string name);
         void Add_To_achievement(int id_game, int player, string text);
+        void Add_To_commentforgame(int id_game, int player, string text, DateTime created_at, DateTime updated_at);
         void Add_To_language(string name);
         void Add_To_serie(string value);
         void Add_To_importantWord(string word);

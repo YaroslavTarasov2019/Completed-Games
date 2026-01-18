@@ -14,12 +14,14 @@ namespace SiteServer.Interfaces.Services
         void SubmitNewPlatform(SubmitPlatformDto data);
         void SubmitNewDLC(SubmitDLCDto data);
         void SubmitNewAchievement(SubmitAchievementDto data);
+        void SubmitNewCommentForGame(SubmitCommentForGameDto data);
         List<CompanyDto> GetListOfCompanies();
         List<PlatformDto> GetListOfPlatforms();
         void Add_To_wannaReplayGame(int id, int player);
         void Remove_From_wannaReplayGame(int id, int player);
         void Remove_From_wishList(int id, int player);
         void Add_To_wishList(int id, int player);
+        public string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data);
         WannaReplayGame GetOne_wannaReplayGame_ById_GameandPlayer(int id_game, int player);
         Grade GetOne_grade_ById_GameandPlayer(int id_game, int player);
         CountWalkthrough GetOne_countWalkthrough_ById_Game(int id_game);

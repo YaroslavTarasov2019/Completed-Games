@@ -66,6 +66,19 @@ namespace SiteServer.Repository
             _context.SaveChanges();
         }
 
+        public void Add_To_commentforgame(int id_game, int player, string text, DateTime created_at, DateTime updated_at)
+        {
+            _context.commentForGame.Add(new CommentForGame
+            {
+                GameId = id_game,
+                Player = player,
+                Text = text,
+                Created_At = created_at,
+                Updated_At = updated_at
+            });
+            _context.SaveChanges();
+        }
+
         public void Add_To_language(string name)
         {
             _context.language.Add(new Language

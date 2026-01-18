@@ -17,5 +17,6 @@ namespace SiteServer.Interfaces.Repository
         DLC Get_dlc_ByDLC_Id(int dlc_id);
         WishList Get_wishList_ById_GameandPlayerandStatus(int id_game, int player, string status);
         Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_Async(int id_game);
+        CommentForGame Get_commentforgame_ById_GameandPlayer(int id_game, int player);
     }
 }

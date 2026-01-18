@@ -35,6 +35,8 @@
     <input
         class="input"
         type="text"
+        [ngStyle]="{ height: heightAmount + 'px' }"
+        [value]="value"
         (input)="onInput($event.target.value)"
         [placeholder]="placeholder"
         (focus)="isFocused = true"
@@ -43,3 +45,21 @@
     />
   </div>
 </ng-container>
+
+<ng-container *ngIf="!isReadOnly && type == 'noautocompleteBIG'">
+  <div class="noautocomplete">
+    <textarea
+        class="input"
+        [style.height.px]="heightAmount"
+        [value]="value"
+        (input)="onInputEvent($event)"
+        [placeholder]="placeholder"
+        (focus)="isFocused = true"
+        (blur)="isFocused = false"
+        (keydown)="onKeydown($event)"
+    ></textarea>
+  </div>
+</ng-container>
+
+
+

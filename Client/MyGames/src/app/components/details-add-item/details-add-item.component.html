@@ -17,3 +17,14 @@
         [isReadOnly]="false"
     ></app-details-inputbox>
 </ng-container>
+
+<ng-container *ngIf="type == 'comment'" > 
+    <app-details-inputbox
+        *ngIf="type === 'comment'"
+        [type]="'noautocompleteBIG'"
+        [(value)]="newComment"
+        [heightAmount]="300"
+        (enter)="addNewCommentForGame()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>

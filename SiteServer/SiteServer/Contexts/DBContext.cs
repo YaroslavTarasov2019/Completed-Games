@@ -32,6 +32,7 @@ namespace SiteServer.Contexts
         public DbSet<CustomGroupListGameTierList> customGroupListGameTierList { get; set; }
         public DbSet<CustomRatingGroup> customRatingGroup { get; set; }
         public DbSet<CustomRatingGroupListGame> customRatingGroupListGame { get; set; }
+        public DbSet<CommentForGame> commentForGame { get; set; }
 
 
         // tables below is not finished yet
