@@ -1,10 +1,78 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\yaros\\Desktop\\Site\\SiteServer\\",
+  "WorkspaceRootPath": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaros\\desktop\\site\\siteserver\\siteserver\\repository\\update_repository\\update_repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\repository\\update_repository\\update_repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\interfaces\\repository\\iget_list_repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\interfaces\\repository\\iget_list_repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\repository\\get_list_repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\repository\\get_list_repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\contexts\\dbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\contexts\\dbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\services\\tableservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\services\\tableservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\services\\catalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\services\\catalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\controllers\\changecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\controllers\\changecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\databasemodel\\achievement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\databasemodel\\achievement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\controllers\\tablecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\controllers\\tablecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\services\\changeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\services\\changeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\interfaces\\services\\ichangeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\interfaces\\services\\ichangeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\databasemodel\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\databasemodel\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\utility\\diagramfuncmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\utility\\diagramfuncmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\services\\diagramservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\services\\diagramservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\services\\ownershipservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\services\\ownershipservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\controllers\\diagramcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\controllers\\diagramcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|c:\\users\\yaroslav\\desktop\\project\\completed-games\\siteserver\\siteserver\\model\\catalogmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA09051A-11CA-4DF6-A162-C3C25738C4A8}|SiteServer\\SiteServer.csproj|solutionrelative:siteserver\\model\\catalogmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,20 +82,224 @@
       "DocumentGroups": [
         {
           "DockedWidth": 244,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Update_Repository.cs",
-              "DocumentMoniker": "C:\\Users\\yaros\\Desktop\\Site\\SiteServer\\SiteServer\\Repository\\Update_Repository\\Update_Repository.cs",
-              "RelativeDocumentMoniker": "SiteServer\\Repository\\Update_Repository\\Update_Repository.cs",
-              "ToolTip": "C:\\Users\\yaros\\Desktop\\Site\\SiteServer\\SiteServer\\Repository\\Update_Repository\\Update_Repository.cs",
-              "RelativeToolTip": "SiteServer\\Repository\\Update_Repository\\Update_Repository.cs",
-              "ViewState": "AgIAAOEAAAAAAAAAAAAYwPQAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "IGet_List_Repository.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Interfaces\\Repository\\IGet_List_Repository.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Interfaces\\Repository\\IGet_List_Repository.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Interfaces\\Repository\\IGet_List_Repository.cs",
+              "RelativeToolTip": "SiteServer\\Interfaces\\Repository\\IGet_List_Repository.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAADwvzwAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T09:15:17.141Z",
+              "WhenOpened": "2026-01-09T04:30:26.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "SiteServer\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAIwDIAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T03:48:24.606Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Program.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Program.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Program.cs",
+              "RelativeToolTip": "SiteServer\\Program.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAAwD4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T02:01:19.959Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Get_List_Repository.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Repository\\Get_List_Repository.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Repository\\Get_List_Repository.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Repository\\Get_List_Repository.cs",
+              "RelativeToolTip": "SiteServer\\Repository\\Get_List_Repository.cs",
+              "ViewState": "AgIAADoDAAAAAAAAAAAiwEwDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T04:26:41.153Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ChangeService.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\ChangeService.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Services\\ChangeService.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\ChangeService.cs",
+              "RelativeToolTip": "SiteServer\\Services\\ChangeService.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAuwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T23:59:46.342Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DiagramService.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\DiagramService.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Services\\DiagramService.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\DiagramService.cs",
+              "RelativeToolTip": "SiteServer\\Services\\DiagramService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:19:16.573Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DiagramController.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\DiagramController.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Controllers\\DiagramController.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\DiagramController.cs",
+              "RelativeToolTip": "SiteServer\\Controllers\\DiagramController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwB4AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:18:08.821Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ChangeController.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\ChangeController.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Controllers\\ChangeController.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\ChangeController.cs",
+              "RelativeToolTip": "SiteServer\\Controllers\\ChangeController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAjwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T23:59:30.564Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CatalogService.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\CatalogService.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Services\\CatalogService.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\CatalogService.cs",
+              "RelativeToolTip": "SiteServer\\Services\\CatalogService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAgAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T11:38:31.873Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DBContext.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Contexts\\DBContext.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Contexts\\DBContext.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Contexts\\DBContext.cs",
+              "RelativeToolTip": "SiteServer\\Contexts\\DBContext.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAcwCYAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T03:36:16.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TableController.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\TableController.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Controllers\\TableController.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Controllers\\TableController.cs",
+              "RelativeToolTip": "SiteServer\\Controllers\\TableController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwCwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T02:09:26.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TableService.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\TableService.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Services\\TableService.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\TableService.cs",
+              "RelativeToolTip": "SiteServer\\Services\\TableService.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAewFcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T02:09:39.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Achievement.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\DataBaseModel\\Achievement.cs",
+              "RelativeDocumentMoniker": "SiteServer\\DataBaseModel\\Achievement.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\DataBaseModel\\Achievement.cs",
+              "RelativeToolTip": "SiteServer\\DataBaseModel\\Achievement.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T00:57:36.967Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IChangeService.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Interfaces\\Services\\IChangeService.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Interfaces\\Services\\IChangeService.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Interfaces\\Services\\IChangeService.cs",
+              "RelativeToolTip": "SiteServer\\Interfaces\\Services\\IChangeService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T02:31:37.081Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Comment.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\DataBaseModel\\Comment.cs",
+              "RelativeDocumentMoniker": "SiteServer\\DataBaseModel\\Comment.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\DataBaseModel\\Comment.cs",
+              "RelativeToolTip": "SiteServer\\DataBaseModel\\Comment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T00:57:35.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DiagramFuncModel.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Utility\\DiagramFuncModel.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Utility\\DiagramFuncModel.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Utility\\DiagramFuncModel.cs",
+              "RelativeToolTip": "SiteServer\\Utility\\DiagramFuncModel.cs",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAAAJcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:28:39.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OwnershipService.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\OwnershipService.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Services\\OwnershipService.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Services\\OwnershipService.cs",
+              "RelativeToolTip": "SiteServer\\Services\\OwnershipService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T11:41:49.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CatalogModel.cs",
+              "DocumentMoniker": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Model\\CatalogModel.cs",
+              "RelativeDocumentMoniker": "SiteServer\\Model\\CatalogModel.cs",
+              "ToolTip": "C:\\Users\\Yaroslav\\Desktop\\Project\\Completed-Games\\SiteServer\\SiteServer\\Model\\CatalogModel.cs",
+              "RelativeToolTip": "SiteServer\\Model\\CatalogModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T14:15:38.375Z"
             }
           ]
         }

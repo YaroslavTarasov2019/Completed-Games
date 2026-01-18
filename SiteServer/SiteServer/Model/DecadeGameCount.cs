@@ -4,5 +4,6 @@
     {
         public string Decade { get; set; }
         public int GameCount { get; set; }
+        public int GameCount2 { get; set; }
     }
 }

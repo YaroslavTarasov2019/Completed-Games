@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SiteServer.Interfaces.Services;
 using SiteServer.Model.Authentication;
-using SiteServer.Controllers.Authentication;
 
 namespace SiteServer.Controllers
 {

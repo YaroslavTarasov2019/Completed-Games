@@ -1,0 +1,21 @@
+export const tables = [
+  { id: 'listgame', label: 'List Game' },
+  { id: 'country', label: 'Country' },
+  { id: 'developerandpublisher', label: 'Developer and Publisher' },
+  { id: 'dlc', label: 'DLC' },
+  { id: 'gameplatform', label: 'Game Platform' },
+  { id: 'own', label: 'Own' },
+  { id: 'ownListGame', label: 'Own List Game' },
+  { id: 'platform', label: 'Platform' },
+  { id: 'setting', label: 'Setting' },
+  { id: 'comment', label: 'Comment' },
+  { id: 'language', label: 'Language' },
+  { id: 'company', label: 'Company' },
+  { id: 'gamelanguage', label: 'Game Language' },
+  { id: 'grade', label: 'Grade' },
+  { id: 'countWalktrough', label: 'Count Walkthrough' },
+  { id: 'serie', label: 'Serie' },
+  { id: 'importantWord', label: 'Important Word' },
+  { id: 'achievement', label: 'Achievement' },
+  { id: 'wishlist', label: 'Wishlist' }
+];

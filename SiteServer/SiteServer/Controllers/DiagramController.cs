@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SiteServer.Interfaces.Services;
 using SiteServer.Model;
-using SiteServer.Controllers.Diagram;
 
 namespace SiteServer.Controllers
 {
@@ -28,6 +28,7 @@ namespace SiteServer.Controllers
                     {
                         message = "Данные успешно получены!",
                         data = dataPoints.Select(dp => dp.Y).ToList(),
+                        data2 = dataPoints.Select(dp => dp.Z).ToList(),
                         labels = dataPoints.Select(dp => dp.Label).ToList()
                     });
                 }

@@ -26,6 +26,20 @@ namespace SiteServer.Contexts
         public DbSet<WannaReplayGame> wannaReplayGame { get; set; }
         public DbSet<WishList> wishList { get; set; }
         public DbSet<GameOfTheYear> gameOfTheYear { get; set; }
+        public DbSet<ImageFile> imageFile { get; set; }
+        public DbSet<Abbreviation> abbreviation { get; set; }
+        public DbSet<CustomGroup> customGroup { get; set; }
+        public DbSet<CustomGroupListGameTierList> customGroupListGameTierList { get; set; }
+        public DbSet<CustomRatingGroup> customRatingGroup { get; set; }
+        public DbSet<CustomRatingGroupListGame> customRatingGroupListGame { get; set; }
+
+
+        // tables below is not finished yet
+        public DbSet<Tag> tag { get; set; }
+        public DbSet<ReleaseDate> releaseDate { get; set; }
+        public DbSet<Note> note { get; set; }
+        public DbSet<GameTag> gameTag { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

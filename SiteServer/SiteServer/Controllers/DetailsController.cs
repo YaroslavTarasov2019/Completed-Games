@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SiteServer.Controllers.Details;
+using SiteServer.Interfaces.Services;
 using SiteServer.Model;
 
 namespace SiteServer.Controllers
@@ -66,10 +66,68 @@ namespace SiteServer.Controllers
             return BadRequest("Некорректные данные.");
         }
 
+        [HttpPost("submitNewPlatform")]
+        public IActionResult SubmitNewPlatform([FromBody] SubmitPlatformDto data)
+        {
+            if (data == null)
+                return BadRequest("Нет данных");
+
+            if (ModelState.IsValid)
+            {
+                _detailsService.SubmitNewPlatform(data);
+                return Ok(new
+                {
+                    message = "Данные успешно получены!"
+                });
+            }
+            return BadRequest("Некорректные данные.");
+        }
+
+        [HttpPost("submitNewDLC")]
+        public IActionResult SubmitNewDLC([FromBody] SubmitDLCDto data)
+        {
+            if (data == null)
+                return BadRequest("Нет данных");
+
+            if (ModelState.IsValid)
+            {
+                _detailsService.SubmitNewDLC(data);
+                return Ok(new
+                {
+                    message = "Данные успешно получены!"
+                });
+            }
+            return BadRequest("Некорректные данные.");
+        }
+
+        [HttpPost("submitNewAchievement")]
+        public IActionResult SubmitNewAchievement([FromBody] SubmitAchievementDto data)
+        {
+            if (data == null)
+                return BadRequest("Нет данных");
+
+            if (ModelState.IsValid)
+            {
+                _detailsService.SubmitNewAchievement(data);
+                return Ok(new
+                {
+                    message = "Данные успешно получены!"
+                });
+            }
+            return BadRequest("Некорректные данные.");
+        }
+
         [HttpGet("getListOfCompanies")]
         public async Task<ActionResult<IEnumerable<string>>> getListOfCompanies()
         {
             var data = _detailsService.GetListOfCompanies();
+            return Ok(data);
+        }
+
+        [HttpGet("getListOfPlatforms")]
+        public async Task<ActionResult<IEnumerable<string>>> getListOfPlatforms()
+        {
+            var data = _detailsService.GetListOfPlatforms();
             return Ok(data);
         }
 
@@ -95,6 +153,28 @@ namespace SiteServer.Controllers
             return Ok(new { message = "Операция успешно выполнена" });
         }
 
+        [HttpPost("ReplayRemove/{id}/{player}")]
+        public IActionResult ReplayRemove(int id, int player)
+        {
+            var game = _detailsService.GetOne_wannaReplayGame_ById_GameandPlayer(id, player);
+            if (game == null)
+                return NotFound();
+            
+            _detailsService.Remove_From_wannaReplayGame(id, player);
+            return Ok(new { message = "Операция успешно выполнена" });
+        }
+
+        [HttpPost("WishlistRemove/{id}/{player}")]
+        public IActionResult WishlistRemove(int id, int player)
+        {
+            var game = _detailsService.GetOne_wishList_ById_GameandPlayer(id, player);
+            if (game == null)
+                return NotFound();
+           
+            _detailsService.Remove_From_wishList(id, player);
+            return Ok(new { message = "Операция успешно выполнена" });
+        }
+
         [HttpGet("game-details/{id}")]
         public async Task<IActionResult> GetGameDetails(int id)
         {
@@ -116,6 +196,17 @@ namespace SiteServer.Controllers
             return Ok(new { message = "Операция успешно выполнена" });
         }
 
+        [HttpPost("increase-dlc-done-count")]
+        public IActionResult IncreaseDlcDoneCount([FromBody] DLCIdDto value)
+        {
+            var dlc = _detailsService.GetOne_dlc_ByDLC_Id(value.DLCId);
+            if (dlc == null)
+                return NotFound();
+
+            _detailsService.Update_dlc_Count(dlc, dlc.Count + 1);
+            return Ok(new { message = "Операция успешно выполнена" });
+        }
+
         [HttpPost("change-grade/{id}/{player}/{grade}")]
         public IActionResult ChangeGrade(int id, int player, int grade)
         {
@@ -126,5 +217,10 @@ namespace SiteServer.Controllers
             _detailsService.Update_grade_Grade_Value(game, grade);
             return Ok(new { message = "Операция успешно выполнена" });
         }
+    }
+
+    public class DLCIdDto
+    {
+        public int DLCId { get; set; }
     }
 }

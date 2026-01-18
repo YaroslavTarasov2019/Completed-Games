@@ -1,26 +1,28 @@
 ﻿using Microsoft.Extensions.FileProviders;
 using SiteServer.Contexts;
-using SiteServer.Controllers.Authentication;
-using SiteServer.Controllers.Diagram;
-using SiteServer.Controllers.Table;
-using SiteServer.Controllers.Catalog;
-using SiteServer.Controllers.Details;
+using SiteServer.Interfaces.Repository;
+using SiteServer.Interfaces.Services;
+using SiteServer.Interfaces.Utility;
+using SiteServer.Repository;
+using SiteServer.Services;
 using SiteServer.Utility;
-using SiteServer.Repository.Get_List_Repository;
-using SiteServer.Repository.Get_One_Repository;
-using SiteServer.Repository.Add_To_DataBase;
-using SiteServer.Repository.Update_Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IDiagramService, DiagramService>();
 builder.Services.AddScoped<ITableService, TableService>();
 builder.Services.AddScoped<ICatalogService, CatalogService>();
-builder.Services.AddScoped<IDetailsService, DetailsService>();
+builder.Services.AddScoped<IOwnershipService, OwnershipService>();
 builder.Services.AddScoped<IGOTYService, GOTYService>();
+builder.Services.AddScoped<IHomeService, HomeService>();
+builder.Services.AddScoped<IChangeService, ChangeService>();
+builder.Services.AddScoped<IReplayService, ReplayService>();
+builder.Services.AddScoped<IFileService, FileService>();
+builder.Services.AddScoped<IOwnershipService, OwnershipService>();
+builder.Services.AddScoped<IStatisticsService, StatisticsService>();
+builder.Services.AddScoped<IDetailsService, DetailsService>();
 
 builder.Services.AddScoped<IDiagramFuncModel, DiagramFuncModel>();
 
@@ -29,16 +31,18 @@ builder.Services.AddScoped<IGet_List_Repository, Get_List_Repository>();
 builder.Services.AddScoped<IGet_One_Repository, Get_One_Repository>();
 builder.Services.AddScoped<IAdd_To_DataBase, Add_To_DataBase>();
 builder.Services.AddScoped<IUpdate_Repository, Update_Repository>();
+builder.Services.AddScoped<IUpdate_Many_Repository, Update_Many_Repository>();
+builder.Services.AddScoped<ISum_Repository, Sum_Repository>();
 
 builder.Services.AddAuthorization();
-
 builder.Services.AddControllers();
 builder.Services.AddDbContext<DBContext>();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+//builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 // Configure CORS
-builder.Services.AddCors(options =>
+/*builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular",
         policy =>
@@ -47,7 +51,24 @@ builder.Services.AddCors(options =>
                   .AllowAnyMethod()
                   .AllowAnyHeader();
         });
+});*/
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontends",
+        policy =>
+        {
+            policy.WithOrigins(
+                "http://localhost:4200", // Angular
+                "http://localhost:3000"  // React
+            )
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+        });
 });
+
+
+
 
 var app = builder.Build();
 
@@ -60,19 +81,20 @@ app.UseStaticFiles(new StaticFileOptions
     RequestPath = "/static"
 });
 
-app.UseCors(x => x
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+/*app.UseCors(x => x
             .AllowAnyOrigin()
             .AllowAnyMethod()
             .AllowAnyHeader());
+*/
 
-app.UseHttpsRedirection();
 
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+app.UseCors("AllowFrontends");
 
 app.UseHttpsRedirection();
 
@@ -81,7 +103,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.MapFallbackToFile("index.html");
-
-
 
 app.Run();

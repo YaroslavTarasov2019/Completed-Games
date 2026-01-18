@@ -14,9 +14,15 @@ namespace SiteServer.DataBaseModel
         public int Shop { get; set; }
 
         [Required(ErrorMessage = "Price is required")]
-        public int Price { get; set; }
+        public double Price { get; set; }
 
         [Required(ErrorMessage = "Date is required")]
         public string Date { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Player is required")]
+        public int Player { get; set; }
+
+        [Required(ErrorMessage = "Currency is required")]
+        public string Currency { get; set; } = string.Empty;
     }
 }

@@ -19,5 +19,9 @@ namespace SiteServer.Model
         public List<DLC> dlcsD { get; set; }
         public List<Achievement> achievementsY { get; set; }
         public List<Achievement> achievementsD { get; set; }
+        public List<string> device { get; set; }
+        public List<string> emulator { get; set; }
+        public List<string> version { get; set; }
+        public List<GameWithPlatform> platform { get; set; }
     }
 }

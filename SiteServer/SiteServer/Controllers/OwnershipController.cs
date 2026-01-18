@@ -1,0 +1,35 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using SiteServer.Interfaces.Services;
+
+namespace SiteServer.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class OwnershipController : Controller
+    {
+        private readonly IOwnershipService _ownershipService; 
+
+        public OwnershipController(IOwnershipService ownershipService)
+        {
+            _ownershipService = ownershipService;
+        }
+
+        [HttpPost("get")]
+        public IActionResult GetData([FromBody] Dictionary<string, int> data)
+        {
+            if (ModelState.IsValid)
+            {
+                if (data.TryGetValue("user", out int userId))
+                {
+                    return Ok(new
+                    {
+                        message = "Данные успешно получены!",
+                        data = _ownershipService.GetTableDataByNameOwn()
+                    });
+                }
+                return BadRequest("Некорректные данные: table parameter missing.");
+            }
+            return BadRequest("Некорректные данные.");
+        }
+    }
+}

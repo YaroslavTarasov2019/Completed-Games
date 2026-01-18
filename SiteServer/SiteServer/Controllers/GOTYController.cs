@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SiteServer.Controllers.Details;
+using SiteServer.Interfaces.Services;
 
 namespace SiteServer.Controllers
 {
@@ -58,11 +58,14 @@ namespace SiteServer.Controllers
             if (!ModelState.IsValid)
                 return BadRequest("Некорректные данные.");
 
-            if (data.TryGetValue("key", out string key) && data.TryGetValue("param", out string param) && data.TryGetValue("user", out string user)
-                && key != null && param != null && user != null)
+            if (data.TryGetValue("key", out string key) 
+                && data.TryGetValue("param", out string param) 
+                && data.TryGetValue("user", out string user)
+                && key != null 
+                && param != null 
+                && user != null)
             {
                 _gOTYService.SetNewGotyStatusByGame(key, param, user);
-
                 return Ok(new
                 {
                     message = "Allt är bra!"

@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SiteServer.Controllers.Catalog;
+using SiteServer.Interfaces.Services;
 
 namespace SiteServer.Controllers
 {
@@ -14,11 +14,10 @@ namespace SiteServer.Controllers
             _catalogService = catalogService;
         }
 
-        [HttpGet("data-endpoint2")]
+        [HttpPost("data-endpoint2")]
         public async Task<ActionResult<IEnumerable<string>>> GetGames()
         {
-            var games = await _catalogService.GetGamesAsync();
-            return Ok(games);
+            return Ok(await _catalogService.GetGamesAsync());
         }
     }
 }

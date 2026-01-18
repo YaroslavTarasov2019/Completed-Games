@@ -7,10 +7,11 @@ namespace SiteServer.Model
 	[DataContract]
 	public class DataPoint
 	{
-		public DataPoint(string label, double y)
+		public DataPoint(string label, double y, double z)
 		{
 			this.Label = label;
 			this.Y = y;
+			this.Z = z;
 		}
 
 		//Explicitly setting the name to be used while serializing to JSON.
@@ -20,6 +21,10 @@ namespace SiteServer.Model
 		//Explicitly setting the name to be used while serializing to JSON.
 		[DataMember(Name = "y")]
 		public Nullable<double> Y = null;
-	}
+
+        //Explicitly setting the name to be used while serializing to JSON.
+        [DataMember(Name = "z")]
+        public Nullable<double> Z = null;
+    }
 
 }

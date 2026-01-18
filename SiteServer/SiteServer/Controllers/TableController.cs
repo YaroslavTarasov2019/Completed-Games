@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SiteServer.Controllers.Table;
+using SiteServer.Interfaces.Services;
 using SiteServer.Server.Model;
-using SiteServer.Utility;
 
 namespace SiteServer.Controllers
 {
@@ -34,11 +33,10 @@ namespace SiteServer.Controllers
             {
                 if (data.TryGetValue("table", out string table))
                 {
-                    ListTableModel listTableModel = new ListTableModel();
                     return Ok(new
                     {
                         message = "Данные успешно получены!",
-                        data = listTableModel.GetTableDataByName(table)
+                        data = _tableService.GetTableDataByName(table)
                     });
                 }
                 return BadRequest("Некорректные данные: table parameter missing.");
