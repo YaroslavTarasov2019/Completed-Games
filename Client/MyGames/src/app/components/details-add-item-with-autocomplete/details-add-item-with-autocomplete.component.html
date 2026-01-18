@@ -1,0 +1,82 @@
+<ng-container *ngIf="type == 'platform'" > 
+    <app-details-inputbox
+        *ngIf="type === 'platform'"
+        [type]="'autocomplete'"
+        [(value)]="newPlatform"
+        [items]="platforms"
+        displayField="description"
+        (selectItem)="selectWord4($event)"
+        (enter)="addNewPlatform()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="type == 'developer'" >
+    <app-details-inputbox
+        *ngIf="type === 'developer'"
+        [type]="'autocomplete'"
+        [(value)]="newDeveloper"
+        [items]="filteredWords1"
+        displayField="name"
+        (valueChange)="onDeveloperInput($event)"
+        (selectItem)="selectWord1($event)"
+        (enter)="addNewDeveloper()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="type == 'publisher'" >
+    <app-details-inputbox
+        *ngIf="type === 'publisher'"
+        [type]="'autocomplete'"
+        [(value)]="newPublisher"
+        [items]="filteredWords2"
+        displayField="name"
+        (valueChange)="onPublisherInput($event)"
+        (selectItem)="selectWord2($event)"
+        (enter)="addNewPublisher()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="type == 'language'" > 
+    <app-details-inputbox
+        *ngIf="type === 'language'"
+        [type]="'autocomplete'"
+        [(value)]="newLanguage"
+        [items]="languages"
+        displayField="name"
+        (selectItem)="selectWord3($event)"
+        (enter)="addNewLanguage()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="userId && type == 'grade1'">
+    <h4>Change Grade Me:</h4>
+    <app-details-inputbox
+        *ngIf="type === 'grade1'"
+        [type]="'autocomplete'"
+        [(value)]="selectedOption1"
+        [items]="options1"
+        displayField="label"
+        (selectItem)="selectWord5($event)"
+        (enter)="ChangeGrade(userId, selectedOption1)"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+
+<ng-container *ngIf="userId && userId == 4 && type == 'grade2'">
+    <h4>Change Grade D:</h4>
+    <app-details-inputbox
+        *ngIf="type === 'grade2'"
+        [type]="'autocomplete'"
+        [(value)]="selectedOption2"
+        [items]="options2"
+        displayField="label"
+        (selectItem)="selectWord6($event)"
+        (enter)="ChangeGrade(3, selectedOption2)"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>

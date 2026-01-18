@@ -1,0 +1,18 @@
+
+/* Сетка */
+.actions-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+/*  outline: 4px solid green !important; */
+}
+
+
+/* Секции */
+.game-section {
+  margin: 20px auto;
+  width: 95%;
+/*  outline: 4px solid red !important; */
+}

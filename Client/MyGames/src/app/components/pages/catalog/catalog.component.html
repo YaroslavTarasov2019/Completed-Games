@@ -1,0 +1,133 @@
+<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' } ]"></app-breadcrumbs>
+
+
+<app-content-block>
+  <!-- From Uiverse.io by Yaya12085 --> 
+  <div class="radio-inputs">
+    <label class="radio" *ngFor="let option of options_radio">
+      <input
+        type="radio"
+        name="mode"
+        [value]="option.value"
+        [(ngModel)]="selectedMode"
+        (change)="onModeChange()"
+      />
+      <span class="name">{{ option.label }}</span>
+    </label>
+  </div>
+
+  <br>
+
+  <div class="filters_button" *ngIf="selectedMode == 'none'">
+    <button (click)="toggle()">Filters</button>
+  </div>
+  
+  <div *ngIf="selectedMode == 'none' && isVisible" class="filters">
+    <ng-container >
+      <h4>Search by name</h4>
+      <app-details-inputbox
+          [type]="'noautocomplete'"
+          [(value)]="filterText"
+          (enter)="applyFilters()"
+          [isReadOnly]="false"
+      ></app-details-inputbox>
+    </ng-container>
+    <br>
+    <br>
+
+    <ngx-slider
+      *ngIf="isBrowser"
+      [(value)]="minValue"
+      [(highValue)]="maxValue"
+      [options]="options"
+      (userChangeEnd)="applyFilters()"
+    ></ngx-slider>
+    <p>Год от {{ minValue }} до {{ maxValue }}</p>
+
+
+    <ngx-slider
+      *ngIf="isBrowser"
+      [(value)]="minValueC"
+      [options]="optionsC"
+      (userChangeEnd)="applyFilters()"
+    ></ngx-slider>
+    <p>Количество равно {{ minValueC }}</p>
+
+
+    <p>
+      if (this.minValueC > -1)
+    this.filtered = this.filtered.filter(game =>
+      typeof game.count === 'number' && game.count == this.minValueC
+    );
+    </p>
+    <p>
+      else if (this.minValueC == -3)
+    this.filtered = this.filtered.filter(game =>
+      typeof game.count === 'number' && game.gradeY !== 0
+    );
+    </p>
+  
+
+    <p>
+      else if (this.minValueC == -2)
+    this.filtered = this.filtered.filter(game =>
+      typeof game.count === 'number' && game.gradeD !== 0
+    );
+    </p>
+  
+
+    <p>
+      else if (this.minValueC == -5)
+    this.filtered = this.filtered.filter(game =>
+      typeof game.count === 'number' && game.gradeY == 0
+    );
+    </p>
+  
+
+    <p>
+      else if (this.minValueC == -4)
+    this.filtered = this.filtered.filter(game =>
+      typeof game.count === 'number' && game.gradeD == 0
+    );
+    </p>
+  
+  </div>
+
+    <br>
+    <br>
+    <br>
+
+    <app-card-list 
+      *ngIf="!isFiltered && selectedMode == 'none'"
+      [controller]="'Catalog'"
+      [method]="'data-endpoint2'"
+    ></app-card-list>
+
+    
+    <app-card-list 
+      *ngIf="isFiltered && selectedMode == 'none'" 
+      [countReloads]="countReloads" 
+      [filterText]="filterText" 
+      [minValueC]="minValueC" 
+      [minValue]="minValue" 
+      [maxValue]="maxValue"
+      [controller]="'Catalog'"
+      [method]="'data-endpoint2'"
+    ></app-card-list>
+
+    <app-card-list
+      *ngIf="selectedMode == 'replay'"
+      [data]="{ UserId: userId }"
+      [controller]="'Replay'"
+      [method]="'replay-data'"
+    ></app-card-list>
+
+    <app-card-list
+      *ngIf="selectedMode == 'play'"
+      [data]="{ UserId: userId }"
+      [controller]="'Home'"
+      [method]="'get'"
+    ></app-card-list>
+    
+
+</app-content-block>

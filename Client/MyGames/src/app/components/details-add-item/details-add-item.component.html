@@ -1,0 +1,19 @@
+<ng-container *ngIf="type == 'DLC'" > 
+    <app-details-inputbox
+        *ngIf="type === 'DLC'"
+        [type]="'noautocomplete'"
+        [(value)]="newDLC"
+        (enter)="addNewDLC()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="type == 'achievement'" > 
+    <app-details-inputbox
+        *ngIf="type === 'achievement'"
+        [type]="'noautocomplete'"
+        [(value)]="newAchievement"
+        (enter)="addNewAchievement()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>

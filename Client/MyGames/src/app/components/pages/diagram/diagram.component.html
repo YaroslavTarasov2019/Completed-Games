@@ -1,0 +1,19 @@
+<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Diagram', url: '/main/diagram' } ]"></app-breadcrumbs>
+
+<app-content-block>
+  <app-details-two-blocks [left_size_procent]="30" [right_size_procent]="70">
+    <div left>
+      <button
+              *ngFor="let chart of charts"
+              [ngClass]="title == chart.id ? 'flat' : 'default-button'"
+              (click)="buildChart(chart.id, chart.type, chart.label)">
+        {{ chart.label }}
+      </button>
+    </div>
+    <div right>
+      <div class="chart-container">
+        <canvas id="MyChart"></canvas>
+      </div>
+    </div>
+  </app-details-two-blocks>   
+</app-content-block>

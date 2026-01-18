@@ -1,0 +1,15 @@
+<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' } ]"></app-breadcrumbs>
+
+<div *ngIf="game; else loading" class="game-container">
+  <div class="image-row">    
+    <app-details-show-pictures [id]="id" [new_width]="960"></app-details-show-pictures>
+  </div>
+  <h2 class="game-title">{{game.name}} ({{game.year}})</h2>
+</div>
+
+<button class="btn left" (click)="onLeftClick()">Модифицировать</button>
+<button class="btn right" (click)="onRightClick()">Статистика</button>
+
+<ng-template #loading>
+  <p>Loading game details...</p>
+</ng-template>

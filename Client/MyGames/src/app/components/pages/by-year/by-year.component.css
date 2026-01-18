@@ -1,0 +1,49 @@
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid #69c;
+  }
+  
+td {
+  border: 1px solid #dddddd;
+  color: #669;
+  padding: 5px 5px;
+  transition: background-color 0.3s ease;
+}
+
+td:hover {
+  background-color: #ccddff;
+}
+
+td:active {
+  background-color: #99bbff;
+}
+
+.default-button {
+  font-size: medium;
+}
+
+.flat {
+  font-size: large;
+  border: 2px solid #e34761; /* Параметры рамки */
+  background: #f3dbdf; /* Цвет фона */
+  padding: 0 0; /* Поля вокруг текста */
+}
+
+
+  
+  th {
+    border: 1px solid #dddddd;
+    text-align: center;
+    font-weight: normal;
+    color: #039;
+    border-bottom: 1px dashed #69c;
+    padding: 12px 17px;
+    background-color: #f2f2f2;
+  }
+  
+  tr:hover td {
+    background: #ccddff;
+  }
+  

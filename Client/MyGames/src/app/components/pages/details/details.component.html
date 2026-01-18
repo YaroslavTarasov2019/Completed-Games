@@ -1,0 +1,113 @@
+<div *ngIf="game; else loading">
+  <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' },
+  { label: game.year, url: '/main/catalog' }, { label: game.name, url: '/main/catalog/{{id.toString()}}' } ]"></app-breadcrumbs>
+
+  <app-content-block>
+    <ng-container *ngIf="userId == 4" > 
+      <app-details-add-picture-to-game [id]="id"></app-details-add-picture-to-game>
+    </ng-container>
+    
+    
+    <app-details-game-header [id]="id" [game]="game"></app-details-game-header>
+
+    <!-- Two blocks: platform and language -->
+    <app-details-two-blocks>
+      <div left>
+            <app-details-show-list [items]="game.platform" [title]="'Platform'" [fields]="['device','emulator','version']"></app-details-show-list>
+            <app-details-add-item-with-autocomplete [type]="'platform'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
+      </div>
+
+      <div right>
+            <app-details-show-list [items]="game.gameLanguages" [title]="'Languages'"></app-details-show-list>
+            <app-details-add-item-with-autocomplete [type]="'language'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
+      </div>
+    </app-details-two-blocks>
+
+
+    <!-- Two blocks: developer and publisher -->
+    <app-details-two-blocks>
+      <div left>
+        <app-details-show-list [items]="game.developers" [title]="'Developers'" ></app-details-show-list>
+        <ng-container *ngIf="userId == 4" >
+          <app-details-add-item-with-autocomplete [type]="'developer'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
+        </ng-container>
+      </div>
+
+      <div right>
+        <app-details-show-list [items]="game.publishers" [title]="'Publishers'" ></app-details-show-list>
+        <ng-container *ngIf="userId == 4" > 
+          <app-details-add-item-with-autocomplete [type]="'publisher'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
+        </ng-container>
+      </div>
+    </app-details-two-blocks>
+
+
+    <!-- Two blocks: dlc and dlc -->
+    <app-details-two-blocks>
+      <div left>
+        <ng-container *ngIf="userId == 4">                
+          <app-details-show-list [items]="game.dlcsY" [title]="'DLCs Me'" [fields]="['name','count']" [isDLC]="true"></app-details-show-list>
+          <app-details-add-item [type]="'DLC'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+
+        <ng-container *ngIf="userId != 4" > 
+            <app-details-show-list [items]="game.dlcsD" [title]="'DLCs Me'" [fields]="['name','count']" [isDLC]="true"></app-details-show-list>
+            <app-details-add-item [type]="'DLC'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+
+      <div right>
+        <ng-container *ngIf="userId == 4">     
+          <app-details-show-list [items]="game.dlcsD" [title]="'DLCs Denys'" [fields]="['name','count']" [isDLC]="true"></app-details-show-list>
+          <app-details-add-item [type]="'DLC'" [userId]="3" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+    </app-details-two-blocks>
+
+
+    <!-- Two blocks: achivments and achivments -->
+    <app-details-two-blocks>
+      <div left>
+        <ng-container *ngIf="userId == 4" > 
+          <app-details-show-list [items]="game.achievementsY" [title]="'Achievements Me'" [fields]="['text']"></app-details-show-list>
+          <app-details-add-item [type]="'achievement'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+
+        <ng-container *ngIf="userId != 4" > 
+          <app-details-show-list [items]="game.achievementsD" [title]="'Achievements Me'" [fields]="['text']"></app-details-show-list>
+          <app-details-add-item [type]="'achievement'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+
+      <div right>
+        <ng-container *ngIf="userId == 4" > 
+          <app-details-show-list [items]="game.achievementsD" [title]="'Achievements Denys'" [fields]="['text']"></app-details-show-list>
+          <app-details-add-item [type]="'achievement'" [userId]="3" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+    </app-details-two-blocks>
+
+
+    <!-- Two blocks: platform and language -->
+    <app-details-two-blocks>
+      <div left>
+        <app-details-add-item-with-autocomplete [type]="'grade1'" [id]="id" [companies]="companies" [platforms]="platforms" [userId]="userId"></app-details-add-item-with-autocomplete>
+      </div>
+
+      <div right>
+        <app-details-add-item-with-autocomplete [type]="'grade2'" [id]="id" [companies]="companies" [platforms]="platforms" [userId]="userId"></app-details-add-item-with-autocomplete>
+      </div>
+    </app-details-two-blocks>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <app-details-control-block [id]="id" [userId]="userId"></app-details-control-block>
+  </app-content-block>
+</div>
+
+<ng-template #loading>
+  <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' } ]"></app-breadcrumbs>
+  <p>Loading game details...</p>
+</ng-template>

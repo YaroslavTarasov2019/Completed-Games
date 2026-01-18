@@ -1,0 +1,237 @@
+/* ====== Темы ====== */
+.white-body {
+  background-color: #f9f9f9;
+  color: #222;
+  min-height: 100vh;
+}
+
+.black-body {
+  background-color: #121212;
+  color: #f1f1f1;
+  min-height: 100vh;
+}
+
+/* ====== Навигация ====== */
+.white-body .navbar {
+  background-color: #f1f1f1; /* светлый фон */
+  color: #222; /* тёмный текст */
+  border-bottom: 2px solid #ccc;
+}
+
+.black-body .navbar {
+  background-color: #1e1e2f; /* тёмный фон */
+  color: #f1f1f1; /* светлый текст */
+  border-bottom: 2px solid #444;
+}
+
+a.btn,
+button.btn {
+  display: inline-flex; /* ✅ одинаковое поведение */
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 100px; /* или 120px — подбери под общий размер */
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  border: none;
+  min-width: 80px; /* ✅ одинаковая ширина */
+}
+
+
+.nav-left {
+  position: relative; /* ✅ теперь подменю будет позиционироваться относительно этого блока */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.settings-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.sub-buttons {
+  position: absolute;
+  top: 100%; /* прямо под кнопкой */
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: inherit;
+  padding-top: 4px;
+  z-index: 100;
+  animation: slideUp 0.2s ease-out;
+}
+
+
+
+.sub-buttons button {
+  background-color: #e5e7eb;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sub-buttons button:hover {
+  background-color: #d1d5db;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* чтобы на маленьком экране кнопки переносились */
+  padding: 10px 20px;
+}
+
+/* ====== Левая и правая часть ====== */
+.nav-left,
+.nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ====== Кнопки ====== */
+.white-body .btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.white-body .btn:hover {
+  background-color: #0056b3;
+}
+
+.white-body .btn:active {
+  background-color: #004085;
+}
+
+.black-body .btn {
+  background-color: #444;
+  color: #f1f1f1;
+}
+
+.black-body .btn:hover {
+  background-color: #666;
+}
+
+.black-body .btn:active {
+  background-color: #333;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  border: none;
+}
+
+.small-btn {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* ====== Текст пользователя ====== */
+.username {
+  margin-left: 15px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Кнопка меню (по умолчанию скрыта) */
+.menu-toggle {
+  display: none;
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* Общий контейнер для меню */
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    color: inherit;
+  }
+
+  .nav-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0 12px; /* ✅ одинаковый отступ слева и справа */
+    box-sizing: border-box;
+  }
+
+  .nav-content.open {
+    display: flex;
+  }
+
+  .nav-left,
+  .nav-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nav-left {
+    
+    padding: 0px 36px 0 0px; /* ✅ добавляем отступ слева и справа */
+    box-sizing: border-box; /* чтобы padding учитывался в width */
+  }
+
+
+  .btn {
+    width: 100%;
+  }
+
+  .username {
+    margin-left: 0;
+    text-align: center;
+    width: 100%;
+  }
+}

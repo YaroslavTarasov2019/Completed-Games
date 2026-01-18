@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.black-body {
+  background-color: black;
+  color: white; /* если нужно */
+}
+
+body.white-body {
+  background-color: white;
+  color: black;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}

@@ -1,0 +1,23 @@
+<div class="actions-grid">
+    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toReplay'" [label]="'Replay Me'"></app-details-control-block-button>
+    <ng-container *ngIf="userId == 4" >
+        <app-details-control-block-button [id]="id" [userId]="3" [func]="'toReplay'" [label]="'Replay Denys'"></app-details-control-block-button>        
+    </ng-container>
+
+    <app-details-control-block-button [func]="'game-count'" [id]="id" [userId]="-1" [label]="'+ Add Count'"></app-details-control-block-button>
+
+    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlist'" [label]="'Wishlist Me'" ></app-details-control-block-button>
+    <ng-container *ngIf="userId == 4" >
+        <app-details-control-block-button [id]="id" [userId]="3" [func]="'toWishlist'" [label]="'Wishlist Denys'"></app-details-control-block-button>
+    </ng-container>
+</div>
+<div class="actions-grid">
+    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toReplayRemove'" [label]="'Replay Me Remove'"></app-details-control-block-button>
+    <ng-container *ngIf="userId == 4" >
+        <app-details-control-block-button [id]="id" [userId]="3" [func]="'toReplayRemove'" [label]="'Replay Denys Remove'"></app-details-control-block-button>        
+    </ng-container>
+    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlistRemove'" [label]="'Wishlist Me Remove'" ></app-details-control-block-button>
+    <ng-container *ngIf="userId == 4" >
+        <app-details-control-block-button [id]="id" [userId]="3" [func]="'toWishlistRemove'" [label]="'Wishlist Denys Remove'"></app-details-control-block-button>
+    </ng-container>
+</div>

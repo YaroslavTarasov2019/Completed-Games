@@ -1,0 +1,133 @@
+/* Контейнер всей страницы */
+.game-page {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: "Helvetica", sans-serif;
+}
+
+/* Секции */
+.game-section {
+  margin: 20px auto;
+  outline: 4px solid red !important;
+}
+
+.game-section h3 {
+  margin-bottom: 8px;
+  color: #007bff;
+  font-size: 20px;
+}
+
+.game-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.game-section li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Кнопки */
+.actions {
+  margin: 15px 0;
+}
+
+.actions label {
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+
+
+select {
+  padding: 8px;
+  margin-right: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Сетка кнопок */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Сетка кнопок */
+.actions-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+  outline: 4px solid green !important;
+}
+
+.autocomplete {
+  width: 250px;
+  position: relative;
+}
+
+.autocomplete ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #ccc;
+  max-height: 150px;
+  overflow-y: auto;
+  background: white;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.autocomplete li {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.autocomplete li:hover {
+  background: #f0f0f0;
+}
+
+.inactive-btn {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* Адаптив под Android (мобильные) */
+@media (max-width: 768px) {
+  .game-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .game-image {
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .game-info {
+    text-align: center;
+  }
+
+  .game-info h2 {
+    font-size: 22px;
+  }
+
+  button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  select {
+    width: 100%;
+    margin: 10px 0;
+  }
+}

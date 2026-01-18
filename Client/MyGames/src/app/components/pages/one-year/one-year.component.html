@@ -1,0 +1,40 @@
+<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'GOTY', url: '/main/home' },
+  { label: 'By one year', url: '/main/byoneyear' } ]"></app-breadcrumbs>
+
+
+<app-content-block>
+  <ngx-slider
+      *ngIf="isBrowser"
+      [(value)]="minValueC"
+      [options]="optionsC"
+      (userChangeEnd)="applyFilters()"
+    ></ngx-slider>
+    <p>Количество равно {{ minValueC }}</p>
+
+  <button (click)="changeColor('green')" [ngStyle]="{ 'background-color': '#8f8' }">Green -- игра года</button>
+  <button (click)="changeColor('yellow')" [ngStyle]="{ 'background-color': '#FFFF00' }">Yellow -- претендент</button>
+  <button (click)="changeColor('red')" [ngStyle]="{ 'background-color': '#FF0000' }">Red -- точно нет</button>
+  <button (click)="changeColor('white')" [ngStyle]="{ 'background-color': '#ffffff' }">Без ефекта</button>
+
+
+  <table *ngIf="singleColumnData.length > 0">
+    <thead>
+      <tr>
+        <th>{{ minValueC }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of singleColumnData">
+        <td
+          [ngStyle]="{
+            'background-color': getBackgroundColor(item),
+            'cursor': isClickable(item) ? 'pointer' : 'default',
+            'user-select': 'none'
+          }"
+          (click)="onCellClick(item)">
+          {{ stripHighlight(item) }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</app-content-block>

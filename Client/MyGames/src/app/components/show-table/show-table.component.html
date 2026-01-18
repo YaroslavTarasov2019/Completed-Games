@@ -1,0 +1,14 @@
+<table *ngIf="tableData.length > 0">
+    <thead>
+        <tr>
+            <th *ngFor="let col of tableColumns">{{ col }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let row of tableData">
+            <td *ngFor="let col of tableColumns">{{ row[col] }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<p *ngIf="tableData.length === 0">No data available.</p>

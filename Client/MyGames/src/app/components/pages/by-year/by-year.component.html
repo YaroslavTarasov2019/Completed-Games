@@ -1,0 +1,37 @@
+<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'GOTY', url: '/main/home' },
+  { label: 'By year', url: '/main/byyear' } ]"></app-breadcrumbs>
+
+
+
+<app-content-block>
+  <div>
+    <ngx-slider
+        [(value)]="minValueC"
+        [options]="optionsC"
+        (userChangeEnd)="applyFilters()"
+    ></ngx-slider>
+    <p>the {{ minValueC }}s</p>
+
+
+    <table *ngIf="tableData.length > 0">
+      <thead>
+        <tr>
+          <th *ngFor="let col of columns">{{ col }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rowIndex of getRowIndexes()">
+          <td *ngFor="let colIndex of getColIndexes()"
+            [ngStyle]="{
+              'background-color': getBackgroundColor(tableData[colIndex][rowIndex]),
+              'cursor': isClickable(tableData[colIndex][rowIndex]) ? 'pointer' : 'default',
+              'user-select': 'none'
+            }"
+            (click)="onCellClick(tableData[colIndex][rowIndex])">
+              {{ stripHighlight(tableData[colIndex][rowIndex]) }}
+        </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</app-content-block>

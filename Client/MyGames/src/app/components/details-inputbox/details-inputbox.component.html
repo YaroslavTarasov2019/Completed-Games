@@ -1,0 +1,45 @@
+<ng-container *ngIf="isReadOnly">
+    <input
+        class="input"
+        [value]="data"
+        readonly
+    />
+</ng-container>
+
+<ng-container *ngIf="!isReadOnly && type == 'autocomplete'">
+  <div class="autocomplete">
+    <input
+        class="input"
+        type="text"
+        [value]="value"
+        (input)="onInput($event.target.value)"
+        [placeholder]="placeholder"
+        (focus)="isFocused = true"
+        (blur)="isFocused = false"
+    />
+
+    <ul *ngIf="isFocused && items.length">
+        <li
+        *ngFor="let item of items"
+        (mousedown)="onSelect(item)"
+        >
+        {{ item[displayField] }}
+        </li>
+    </ul>
+  </div>
+</ng-container>
+
+
+<ng-container *ngIf="!isReadOnly && type == 'noautocomplete'">
+  <div class="noautocomplete">
+    <input
+        class="input"
+        type="text"
+        (input)="onInput($event.target.value)"
+        [placeholder]="placeholder"
+        (focus)="isFocused = true"
+        (blur)="isFocused = false"
+        (keydown.enter)="enter.emit(); $event.preventDefault()"
+    />
+  </div>
+</ng-container>

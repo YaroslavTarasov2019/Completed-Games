@@ -1,0 +1,34 @@
+<div [ngClass]="brightnessvalue == 'w' ? 'white-body': 'black-body'">
+  <nav class="navbar">
+    <button class="menu-toggle" (click)="isMenuOpen = !isMenuOpen">☰</button>
+
+    <div class="nav-content" [ngClass]="{ 'open': isMenuOpen }">
+      <div class="nav-left">
+        <a routerLink="home" class="btn">Home</a>
+        <a routerLink="catalog" class="btn">Catalog</a>
+        <a routerLink="diagram" class="btn">Diagram</a>
+        <a routerLink="change" class="btn">Change</a>
+        <a routerLink="statistics" class="btn">Statistics</a>
+
+        <div class="settings-wrapper"
+          (mouseenter)="showSubButtons2 = true"
+          (mouseleave)="showSubButtons2 = false">
+          <button class="btn">GOTY</button>
+          <div class="sub-buttons" *ngIf="showSubButtons2">
+            <a routerLink="byyear" class="btn">By Year</a>
+            <a routerLink="byoneyear" class="btn">By One Year</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="btn small-btn" (click)="Logout()">Logout</button>
+        <button class="btn small-btn" (click)="Brightness()">
+          {{ brightnessvalue }}
+        </button>
+        <h3 class="username">Hello, {{ user_name }}</h3>
+      </div>
+    </div>
+  </nav>
+  <router-outlet></router-outlet>
+</div>

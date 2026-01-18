@@ -1,0 +1,19 @@
+<h4>{{ title }}</h4>
+
+<ng-container *ngIf="fields.length === 0">
+  <!-- Simple -->
+  <ng-container *ngFor="let item of items"> 
+    <app-details-inputbox [data]="item" [isReadOnly]="true"></app-details-inputbox>
+  </ng-container>
+</ng-container>
+
+<ng-container *ngIf="fields.length > 0">
+  <!-- Difficult -->
+  <ng-container *ngFor="let item of items"> 
+      <app-details-inputbox [data]="getItemText(item)" [isReadOnly]="true"></app-details-inputbox>
+    <ng-container *ngIf="isDLC">
+      <app-details-control-block-button [func]="'DLC-count'" [DLCId]="item.id" [userId]="-1" [id]="-1" [label]="'+ Add Count'"></app-details-control-block-button>
+    </ng-container>
+
+  </ng-container>
+</ng-container>

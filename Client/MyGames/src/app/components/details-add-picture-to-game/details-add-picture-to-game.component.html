@@ -1,0 +1,13 @@
+<div class="form-group2">
+    <label for="screenshot">Скріншот (тільки зображення)</label>
+
+    <div class="file-row">
+    <button type="button" (click)="fileInput.click()">Оберіть файл</button>
+    <span *ngIf="selectedFile">{{ selectedFile.name }}</span>
+    <span *ngIf="!selectedFile">Файл не вибрано</span>
+    </div>
+
+    <input type="file" id="screenshot" (change)="onFileSelected($event)" accept="image/*" hidden #fileInput />
+
+    <button type="button" (click)="onUpload()" [disabled]="!selectedFile">Завантажити</button>
+</div>
