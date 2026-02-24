@@ -1,6 +1,6 @@
 import { environment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { map, Observable, tap } from 'rxjs';
 import { Component, OnInit } from '@angular/core';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { CookieHelperService } from '../../../services/cookie/cookie-helper.service';
@@ -49,6 +49,7 @@ export class ChangeComponent implements OnInit {
 
   getCards(data: {}): Observable<Card[]> {
     return this.http.post<Card[]>(`${this.apiUrl}/getcards`, data).pipe(
+      tap(cards => console.log('Полученные данные с сервера:', cards)), // <-- логирование
       map(cards =>
         cards.map(card => ({
           ...card,
@@ -57,6 +58,7 @@ export class ChangeComponent implements OnInit {
       )
     );
   }
+
 
   drop(event: CdkDragDrop<Card[]>) {
     if (event.previousContainer === event.container) {
