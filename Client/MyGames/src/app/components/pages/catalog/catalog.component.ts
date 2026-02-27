@@ -62,7 +62,7 @@ export class CatalogComponent implements OnInit {
         case -5: return 'Everything Yaroslav didn\'t complete';
         case -4: return 'Everything Denys didn\'t complete';
         case -3: return 'Everything Yaroslav completed';
-        case -2: return 'Everything Yaroslav completed';
+        case -2: return 'Everything Denys completed';
         case -1: return 'Everything';
         case 0: return '0';
         case 1: return '1';
@@ -95,9 +95,9 @@ export class CatalogComponent implements OnInit {
   selectedMode: string = 'none';
 
   options_radio = [
-    { label: 'None', value: 'none' },
+    { label: 'General', value: 'none' },
     { label: 'Replay', value: 'replay' },
-    { label: 'Play', value: 'play' }
+    { label: 'Wishlist', value: 'play' }
   ];
 
   onModeChange() {
