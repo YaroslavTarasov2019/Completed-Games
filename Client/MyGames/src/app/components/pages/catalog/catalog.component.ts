@@ -56,7 +56,28 @@ export class CatalogComponent implements OnInit {
   optionsC: Options = {
     floor: -5,
     ceil: 10,
-    showTicks: true
+    showTicks: true,
+    translate: (value: number): string => {
+      switch (value) {
+        case -5: return 'Everything Yaroslav didn\'t complete';
+        case -4: return 'Everything Denys didn\'t complete';
+        case -3: return 'Everything Yaroslav completed';
+        case -2: return 'Everything Yaroslav completed';
+        case -1: return 'Everything';
+        case 0: return '0';
+        case 1: return '1';
+        case 2: return '2';
+        case 3: return '3';
+        case 4: return '4';
+        case 5: return '5';
+        case 6: return '6';
+        case 7: return '7';
+        case 8: return '8';
+        case 9: return '9';
+        case 10: return '10';
+        default: return '';
+      }
+    }
   };
 
   applyFilters() {

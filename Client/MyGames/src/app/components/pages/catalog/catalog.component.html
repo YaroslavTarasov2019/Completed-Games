@@ -42,7 +42,7 @@
       [options]="options"
       (userChangeEnd)="applyFilters()"
     ></ngx-slider>
-    <p>Год от {{ minValue }} до {{ maxValue }}</p>
+    <p>Year from {{ minValue }} to {{ maxValue }}</p>
 
 
     <ngx-slider
@@ -50,47 +50,7 @@
       [(value)]="minValueC"
       [options]="optionsC"
       (userChangeEnd)="applyFilters()"
-    ></ngx-slider>
-    <p>Количество равно {{ minValueC }}</p>
-
-
-    <p>
-      if (this.minValueC > -1)
-    this.filtered = this.filtered.filter(game =>
-      typeof game.count === 'number' && game.count == this.minValueC
-    );
-    </p>
-    <p>
-      else if (this.minValueC == -3)
-    this.filtered = this.filtered.filter(game =>
-      typeof game.count === 'number' && game.gradeY !== 0
-    );
-    </p>
-  
-
-    <p>
-      else if (this.minValueC == -2)
-    this.filtered = this.filtered.filter(game =>
-      typeof game.count === 'number' && game.gradeD !== 0
-    );
-    </p>
-  
-
-    <p>
-      else if (this.minValueC == -5)
-    this.filtered = this.filtered.filter(game =>
-      typeof game.count === 'number' && game.gradeY == 0
-    );
-    </p>
-  
-
-    <p>
-      else if (this.minValueC == -4)
-    this.filtered = this.filtered.filter(game =>
-      typeof game.count === 'number' && game.gradeD == 0
-    );
-    </p>
-  
+    ></ngx-slider>  
   </div>
 
     <br>
