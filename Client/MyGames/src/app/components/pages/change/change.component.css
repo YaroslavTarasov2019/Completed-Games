@@ -1,25 +1,19 @@
 .board {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr); /* 8 равных колонок */
   gap: 5px;
-}
-
-.line-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1;
+  width: 100%;
 }
 
 .drop-zone {
-  width: 127px;
   border: 2px dashed #ccc;
   padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-height: 5000px;
-  max-height: none;
-  overflow-y: auto;
+  min-height: 300px;
+  box-sizing: border-box;
+  overflow-y: auto; /* скролл, если карточек много */
 }
 
 .card {
@@ -28,6 +22,7 @@
   font-size: 11px;
   border-radius: 5px;
   cursor: grab;
+  word-wrap: break-word; /* текст не растягивает */
 }
 
 .card.selected {
