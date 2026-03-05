@@ -3,6 +3,7 @@ import DBControlPanelPage from './pages/DBControlPanelPage/DBControlPanelPage';
 import FormPage from './pages/FormPage/FormPage';
 import ShowTablesPage from './pages/ShowTablesPage/ShowTablesPage';
 import OwnershipPage from './pages/OwnershipPage/OwnershipPage';
+import AddPurchasePage from './pages/AddPurchasePage/AddPurchasePage'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/show-tables" element={<ShowTablesPage />} />
           <Route path="/form" element={<FormPage />} />
           <Route path="/ownership" element={<OwnershipPage />} />
+          <Route path="/addpurchase" element={<AddPurchasePage />} />
         </Routes>
       </BrowserRouter>
     </div>

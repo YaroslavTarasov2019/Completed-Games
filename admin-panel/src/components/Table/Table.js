@@ -13,7 +13,7 @@ export default function Table({data}) {
 
   return (
     <>
-      <div class="table-wrapper">
+      <div className="table-wrapper">
         <table >
           <thead>
             <tr>

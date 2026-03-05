@@ -5,7 +5,7 @@ namespace SiteServer.Model
     public class GameDetailsDto
     {
         public int id { get; set; }
-        public string name { get; set; }
+        public string name { get; set; } = string.Empty;
         public int serie { get; set; }
         public int year { get; set; }
         public int image { get; set; }

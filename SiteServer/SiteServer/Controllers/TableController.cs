@@ -29,6 +29,7 @@ namespace SiteServer.Controllers
         [HttpPost("get")]
         public IActionResult GetData([FromBody] Dictionary<string, string> data)
         {
+            Console.WriteLine("fff");
             if (ModelState.IsValid)
             {
                 if (data.TryGetValue("table", out string table))

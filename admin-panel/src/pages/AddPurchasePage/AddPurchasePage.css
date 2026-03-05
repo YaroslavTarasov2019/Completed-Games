@@ -1,0 +1,15 @@
+.zone {
+    width: 500px;
+    height: 500px;
+    background-color: 'red'; 
+    outline: 4px solid green !important;
+}
+
+.draggable {
+    background-color: white;
+}
+
+
+.dragging {
+    background-color: red;
+}

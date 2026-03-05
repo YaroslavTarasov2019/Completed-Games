@@ -112,8 +112,9 @@ namespace SiteServer.Repository
         }
 
         public List<DecadeGameCount> GetDecadesWithGameCount()
-        {
-            return _context.listgame
+        {   
+            // сначала получаем список игр с их FirstGrade в памяти
+            var gamesWithGrades = _context.listgame
                 .Select(game => new
                 {
                     game.Name,
@@ -123,15 +124,22 @@ namespace SiteServer.Repository
                         .OrderByDescending(g => g.Id)
                         .FirstOrDefault()
                 })
+                .AsEnumerable() // <-- здесь материализуем в память, чтобы следующий Count выполнялся в C#
+                .ToList();
+
+            // теперь группируем и считаем в памяти
+            var result = gamesWithGrades
                 .GroupBy(game => game.Year)
                 .OrderBy(group => group.Key)
                 .Select(group => new DecadeGameCount
                 {
                     Decade = group.Key.ToString(),
                     GameCount = group.Count(),
-                    GameCount2 = group.Where(l => l.FirstGrade.Grade_Value > 0).Count()
+                    GameCount2 = group.Count(l => l.FirstGrade != null && l.FirstGrade.Grade_Value > 0)
                 })
                 .ToList();
+
+            return result;
         }
 
         public async Task<List<Achievement>> GetAchievementsById_GameandPlayer_Async(int id_game, int player)
@@ -859,14 +867,13 @@ namespace SiteServer.Repository
         {
             var listgame = _context.listgame.ToList();
 
-
             var listgameIds = listgame.Select(lg => lg.Id).ToList();
 
             var ownlistgame = _context.ownListGame.Where(p => listgameIds.Contains(p.Id_Game)).ToList();
 
             var ownlistgameIds = ownlistgame.Select(lg => lg.ID_Own).ToList();
 
-            var own = _context.own.Where(p => ownlistgameIds.Contains(p.Id)).ToList();
+            var own = _context.own.Where(p => p.Player == 4 && ownlistgameIds.Contains(p.Id)).ToList();
 
             var result = new List<IDictionary<string, object>>();
 
@@ -882,7 +889,11 @@ namespace SiteServer.Repository
                         { "GameName", g.Name },
                         { "Epic", "-" },
                         { "Steam", "-" },
-                        { "Uplay", "-" }
+                        { "Uplay", "-" },
+                        { "Nintendo Switch eShop", "-" },
+                        { "Nintendo Switch cartridge", "-" },
+                        { "Rockstar Games Launcher", "-" },
+                        { "EA app", "-" }
                     });
                     continue;
                 }
@@ -890,6 +901,10 @@ namespace SiteServer.Repository
                 bool e = false;
                 bool s = false;
                 bool u = false;
+                bool eN = false;
+                bool cN = false;
+                bool r = false;
+                bool ea = false;
 
                 foreach (var fg in forgame)
                 {
@@ -902,6 +917,14 @@ namespace SiteServer.Repository
                         s = true;
                     if (ownforone.Shop == 7)
                         u = true;
+                    if (ownforone.Shop == 11)
+                        eN = true;
+                    if (ownforone.Shop == 13)
+                        cN = true;
+                    if (ownforone.Shop == 17)
+                        r = true;
+                    if (ownforone.Shop == 18)
+                        ea = true;
                 }
                 result.Add(new Dictionary<string, object>
                 {
@@ -909,7 +932,11 @@ namespace SiteServer.Repository
                     { "GameName", g.Name },
                     { "Epic", e ? "+" : "-" },
                     { "Steam", s ? "+" : "-" },
-                    { "Uplay", u ? "+" : "-" }
+                    { "Uplay", u ? "+" : "-" },
+                    { "Nintendo Switch eShop", eN ? "+" : "-" },
+                    { "Nintendo Switch cartridge", cN ? "+" : "-" },
+                    { "Rockstar Games Launcher", r ? "+" : "-" },
+                    { "EA app", ea ? "+" : "-" }
                 });
             }
 
@@ -925,18 +952,18 @@ namespace SiteServer.Repository
     internal class GroupWithGames
     {
         public int GroupId { get; set; }
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public int Player { get; set; }
         public int Grade { get; set; }
-        public List<int> GameIds { get; set; }
+        public required List<int> GameIds { get; set; }
     }
 
     class OwnershipRecord
     {
         public int GameId { get; set; }
-        public string GameName { get; set; }
-        public string Epic { get; set; }
-        public string Steam { get; set; }
-        public string Uplay { get; set; }
+        public string GameName { get; set; } = string.Empty;
+        public string Epic { get; set; } = string.Empty;
+        public string Steam { get; set; } = string.Empty;
+        public string Uplay { get; set; } = string.Empty;
     }
 }

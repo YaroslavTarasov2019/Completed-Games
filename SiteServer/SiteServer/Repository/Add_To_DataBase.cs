@@ -140,7 +140,7 @@ namespace SiteServer.Repository
             _context.SaveChanges();
         }
 
-        public void Add_To_own(string game, int shop, int price, string date)
+        public void Add_To_own(string game, int shop, double price, string date, int player, string currency)
         {
             _context.own.Add(new Own
             {
@@ -150,6 +150,23 @@ namespace SiteServer.Repository
                 Date = date
             });
             _context.SaveChanges();
+        }
+
+        public int Add_To_own_With_return(string game, int shop, double price, string date, int player, string currency)
+        {
+            var operation = new Own
+            {
+                Game = game,
+                Shop = shop,
+                Price = price,
+                Date = date,
+                Player = player,
+                Currency = currency
+            };
+            _context.own.Add(operation);
+            _context.SaveChanges();
+
+            return operation.Id;
         }
 
         public void Add_To_ownListGame(int id_game, string type, int id_own)

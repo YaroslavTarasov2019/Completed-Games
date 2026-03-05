@@ -4,7 +4,7 @@ namespace SiteServer.Model
 {
     public class PlatformInfoCount
     {
-        public Platform PlatformInfo { get; set; }
+        public required Platform PlatformInfo { get; set; }
         public int Count { get; set; }
     }
 }

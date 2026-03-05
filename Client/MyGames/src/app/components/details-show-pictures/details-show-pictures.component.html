@@ -6,7 +6,7 @@
         <=
     </button>
     <img class="game-image" src="{{ image }}" (error)="image = alt_image" 
-            alt="Game Image" width="{{new_width}}" height="auto" />
+            alt="Game Image" [style.width.%]="new_width" height="auto" />
     <button 
         (click)="!last_img && Next_image()" 
         [disabled]="last_img"

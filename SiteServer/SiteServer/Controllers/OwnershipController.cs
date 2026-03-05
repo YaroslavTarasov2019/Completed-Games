@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SiteServer.Interfaces.Services;
+using SiteServer.Server.Model;
 
 namespace SiteServer.Controllers
 {
@@ -28,6 +29,17 @@ namespace SiteServer.Controllers
                     });
                 }
                 return BadRequest("Некорректные данные: table parameter missing.");
+            }
+            return BadRequest("Некорректные данные.");
+        }
+
+        [HttpPost("addPurchaseService")]
+        public IActionResult AddPurchaseService([FromBody] MyModel2 data)
+        {
+            if (ModelState.IsValid)
+            {
+                _ownershipService.AddPurchaseService(data);
+                return Ok(new { message = "Данные успешно получены!" });
             }
             return BadRequest("Некорректные данные.");
         }

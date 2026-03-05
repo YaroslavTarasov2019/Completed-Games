@@ -37,7 +37,7 @@ namespace SiteServer.Services
                 ["developerandpublisher"] = m => _add_To_DataBase.Add_To_developerandpublisher(ToInt(m.Value1), ToInt(m.Value2), ToInt(m.Value3)),
                 ["dlc"] = m => _add_To_DataBase.Add_To_dlc(ToInt(m.Value1), ToInt(m.Value2), m.Value3, ToInt(m.Value4)),
                 ["gameplatform"] = m => _add_To_DataBase.Add_To_gameplatform(ToInt(m.Value1), ToInt(m.Value2)),
-                ["own"] = m => _add_To_DataBase.Add_To_own(m.Value1, ToInt(m.Value2), ToInt(m.Value3), m.Value4),
+                ["own"] = m => _add_To_DataBase.Add_To_own(m.Value1, ToInt(m.Value2), ToInt(m.Value3), m.Value4, 0, ""),
                 ["ownListGame"] = m => _add_To_DataBase.Add_To_ownListGame(ToInt(m.Value1), m.Value2, ToInt(m.Value3)),
                 ["platform"] = m => _add_To_DataBase.Add_To_platform(m.Value1, m.Value2, m.Value3),
                 ["setting"] = m => _add_To_DataBase.Add_To_setting(m.Value1, m.Value2),

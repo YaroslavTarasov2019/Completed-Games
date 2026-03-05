@@ -9,8 +9,7 @@ export default function FormPage() {
 
     async function handleButtonClick() {
         try {
-            const request = await submitNewTableData({ table: "listgame", value1: value1, value2: value2, value3: value3, value4: "" });
-            
+            await submitNewTableData({ table: "listgame", value1: value1, value2: value2, value3: value3, value4: "" });
         } catch (err) {
             console.error(err);
         }
@@ -20,7 +19,7 @@ export default function FormPage() {
 
     return (
         <div>
-            <div class="form">
+            <div className="form">
                 <input type="text" value={value1} onChange={e => setValue1(e.target.value)} placeholder="Name"></input>
                 <input type="text" value={value2} onChange={e => setValue2(e.target.value)} placeholder="Serie Id"></input>
                 <input type="text" value={value3} onChange={e => setValue3(e.target.value)} placeholder="Year"></input>

@@ -2,8 +2,8 @@
 {
     public class GetGroupGames
     {
-        public List<int> GamesId { get; set; }
-        public string GroupName { get; set; }
+        public required List<int> GamesId { get; set; }
+        public string GroupName { get; set; } = string.Empty;
         public int UserId { get; set; }
     }
 }
