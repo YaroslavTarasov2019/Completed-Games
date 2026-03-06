@@ -2,6 +2,10 @@ package com.example.mygamesmobile
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.widget.TableLayout
+import android.widget.TableRow
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -10,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.example.mygamesmobile.ui.theme.MyGamesMobileTheme
 import com.google.gson.annotations.SerializedName
 import retrofit2.Call
@@ -80,19 +85,55 @@ class MainActivity : ComponentActivity() {
                     }
 
                     // --- Отображение на экране ---
-                    Box(
+                    Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding),
-                        contentAlignment = Alignment.Center
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+
                         Text(
                             text = randomCount?.let { "Random ID: $it" } ?: "Загрузка...",
                             style = MaterialTheme.typography.headlineMedium
                         )
+
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        SimpleTable()
+
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun SimpleTable() {
+
+    val tableData = listOf(
+        listOf("A1", "A2", "A3"),
+        listOf("B1", "B2", "B3"),
+        listOf("C1", "C2", "C3")
+    )
+
+    Column {
+        tableData.forEach { row ->
+
+            Row {
+                row.forEach { cell ->
+
+                    Text(
+                        text = cell,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(8.dp),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+
+                }
+            }
+
         }
     }
 }
