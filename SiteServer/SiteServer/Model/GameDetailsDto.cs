@@ -12,16 +12,16 @@ namespace SiteServer.Model
         public int? count { get; set; }
         public int? gradeY { get; set; }
         public int? gradeD { get; set; }
-        public List<string> developers { get; set; }
-        public List<string> publishers { get; set; }
-        public List<string> gameLanguages { get; set; }
-        public List<DLC> dlcsY { get; set; }
-        public List<DLC> dlcsD { get; set; }
-        public List<Achievement> achievementsY { get; set; }
-        public List<Achievement> achievementsD { get; set; }
-        public List<string> device { get; set; }
-        public List<string> emulator { get; set; }
-        public List<string> version { get; set; }
-        public List<GameWithPlatform> platform { get; set; }
+        public List<string> developers { get; set; } = new();
+        public List<string> publishers { get; set; } = new();
+        public List<string> gameLanguages { get; set; } = new();
+        public List<DLC> dlcsY { get; set; } = new();
+        public List<DLC> dlcsD { get; set; } = new();
+        public List<Achievement> achievementsY { get; set; } = new();
+        public List<Achievement> achievementsD { get; set; } = new();
+        public List<string> device { get; set; } = new();
+        public List<string> emulator { get; set; } = new();
+        public List<string> version { get; set; } = new();
+        public List<GameWithPlatform> platform { get; set; } = new();
     }
 }

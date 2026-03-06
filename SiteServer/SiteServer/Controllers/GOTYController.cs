@@ -20,7 +20,7 @@ namespace SiteServer.Controllers
             if (!ModelState.IsValid)
                 return BadRequest("Некорректные данные.");
                         
-            if (data.TryGetValue("key", out string key) && int.TryParse(key, out int userId) && userId != -1)
+            if (data.TryGetValue("key", out string? key) && int.TryParse(key, out int userId) && userId != -1)
             {
                 return Ok(new
                 {
@@ -37,8 +37,8 @@ namespace SiteServer.Controllers
             if (!ModelState.IsValid)
                 return BadRequest("Некорректные данные.");
 
-            if (data.TryGetValue("key", out string key) 
-                && data.TryGetValue("year", out string year) 
+            if (data.TryGetValue("key", out string? key) 
+                && data.TryGetValue("year", out string? year) 
                 && int.TryParse(key, out int userId)
                 && int.TryParse(year, out int choosed_year)
                 && userId != -1)
@@ -58,9 +58,9 @@ namespace SiteServer.Controllers
             if (!ModelState.IsValid)
                 return BadRequest("Некорректные данные.");
 
-            if (data.TryGetValue("key", out string key) 
-                && data.TryGetValue("param", out string param) 
-                && data.TryGetValue("user", out string user)
+            if (data.TryGetValue("key", out string? key) 
+                && data.TryGetValue("param", out string? param) 
+                && data.TryGetValue("user", out string? user)
                 && key != null 
                 && param != null 
                 && user != null)

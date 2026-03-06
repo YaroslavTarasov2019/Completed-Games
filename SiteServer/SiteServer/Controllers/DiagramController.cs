@@ -20,7 +20,7 @@ namespace SiteServer.Controllers
         {
             if (ModelState.IsValid)
             {
-                if (data.TryGetValue("diagram", out string diagram))
+                if (data.TryGetValue("diagram", out string? diagram) && diagram != null)
                 {
                     List<DataPoint> dataPoints = new List<DataPoint>();
                     dataPoints = _diagramService.Diagrams_Choosing(diagram);

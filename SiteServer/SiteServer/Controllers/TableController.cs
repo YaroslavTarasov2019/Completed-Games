@@ -32,7 +32,7 @@ namespace SiteServer.Controllers
             Console.WriteLine("fff");
             if (ModelState.IsValid)
             {
-                if (data.TryGetValue("table", out string table))
+                if (data.TryGetValue("table", out string? table))
                 {
                     return Ok(new
                     {

@@ -1,47 +1,98 @@
 package com.example.mygamesmobile
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.mygamesmobile.ui.theme.MyGamesMobileTheme
+import com.google.gson.annotations.SerializedName
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.GET
 
+// --- Data class для ответа API ---
+data class RandomIdResponse(
+    @SerializedName("count") val count: Int
+)
+
+// --- Retrofit интерфейс ---
+interface ApiService {
+    @GET("Home/getRandomId")
+    fun getRandomId(): Call<RandomIdResponse>
+}
+
+// --- Retrofit клиент ---
+object RetrofitClient {
+    private const val BASE_URL = "http://yaroslav09.somee.com/api/"
+
+    val instance: ApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(ApiService::class.java)
+    }
+}
+
+// --- MainActivity ---
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             MyGamesMobileTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+
+                    var randomCount by remember { mutableStateOf<Int?>(null) }
+
+                    // --- Запрос к API ---
+                    DisposableEffect(Unit) {
+                        RetrofitClient.instance.getRandomId()
+                            .enqueue(object : Callback<RandomIdResponse> {
+                                override fun onResponse(
+                                    call: Call<RandomIdResponse>,
+                                    response: Response<RandomIdResponse>
+                                ) {
+                                    if (response.isSuccessful) {
+                                        val count = response.body()?.count
+                                        randomCount = count
+                                        Log.d("API", "Random count received: $count") // вывод в консоль
+                                    } else {
+                                        Log.e("API", "Ошибка ответа: ${response.code()}")
+                                    }
+                                }
+
+                                override fun onFailure(call: Call<RandomIdResponse>, t: Throwable) {
+                                    Log.e("API", "Ошибка: ${t.message}")
+                                }
+                            })
+                        onDispose { }
+                    }
+
+                    // --- Отображение на экране ---
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = randomCount?.let { "Random ID: $it" } ?: "Загрузка...",
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MyGamesMobileTheme {
-        Greeting("Android")
     }
 }

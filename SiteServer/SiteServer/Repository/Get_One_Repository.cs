@@ -15,7 +15,7 @@ namespace SiteServer.Repository
             _context = context;
         }
 
-        public string GetNameOfSerieByID(int id)
+        public string? GetNameOfSerieByID(int id)
         {
             return _context.serie.Where(e => e.ID == id).Select(e => e.Value).FirstOrDefault();
         }
@@ -28,24 +28,24 @@ namespace SiteServer.Repository
                 .FirstOrDefault();
         }
 
-        public ListGame GetGameByName(string name)
+        public ListGame? GetGameByName(string name)
         {
             return _context.listgame
                 .Where(g => g.Name == name)
                 .FirstOrDefault();
         }
 
-        public async Task<ListGame> FindById_Game_listgame_Async(int id_game)
+        public async Task<ListGame>? FindById_Game_listgame_Async(int id_game)
         {
             return await _context.listgame.FindAsync(id_game);
         }
 
-        public async Task<CountWalkthrough> GetById_Game_countWalkthrough_Async(int id_game)
+        public async Task<CountWalkthrough>? GetById_Game_countWalkthrough_Async(int id_game)
         {
             return await _context.countWalkthrough.FirstOrDefaultAsync(x => x.Id_Game == id_game);
         }
 
-        public async Task<Grade> GetById_GameandPlayer_grade_Async(int id_game, int player)
+        public async Task<Grade>? GetById_GameandPlayer_grade_Async(int id_game, int player)
         {
             return await _context.grade.FirstOrDefaultAsync(x => x.Id_Game == id_game && x.Player == player);
         }

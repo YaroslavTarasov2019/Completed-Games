@@ -33,20 +33,21 @@ namespace SiteServer.Services
 
         public async Task<GameDetailsDto?> GetGameDetailsAsync(int id)
         {
-            var game = await _get_One_Repository.FindById_Game_listgame_Async(id);
-            if (game == null) return null;
+            var gameEntity = await _get_One_Repository.FindById_Game_listgame_Async(id);
+            if (gameEntity == null) return null;
 
+            var game = gameEntity;
             var count = await _get_One_Repository.GetById_Game_countWalkthrough_Async(id);
             var gradeY = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4);
             var gradeD = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3);
 
             return new GameDetailsDto
             {
-                id = game.Id,
-                name = game.Name,
-                serie = game.Serie,
-                year = game.Year,
-                image = game.Id,
+                id = game!.Id,
+                name = game!.Name,
+                serie = game!.Serie,
+                year = game!.Year,
+                image = game!.Id,
                 count = count?.Value,
                 gradeY = gradeY?.Grade_Value,
                 gradeD = gradeD?.Grade_Value,

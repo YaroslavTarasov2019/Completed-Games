@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Разрешаем HTTP для конкретного домена -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">yaroslav09.somee.com</domain>
+    </domain-config>
+
+    <!-- Разрешаем HTTP для всех доменов (можно для теста) -->
+    <!--<base-config cleartextTrafficPermitted="true" />-->
+</network-security-config>
