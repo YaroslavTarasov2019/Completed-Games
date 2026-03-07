@@ -61,6 +61,9 @@ namespace SiteServer.Interfaces.Repository
         List<IDictionary<string, object>> Tag_ModelRet();
         List<IDictionary<string, object>> WannaReplayGame_ModelRet();
 
+        List<IDictionary<string, object>> ListGame_ModelRetCropped();
+        List<IDictionary<string, object>> Own_ModelRetCropped();
+
         List<WishList> GetTable_Wishlist_ByPlayer(int player);
     }
 }

@@ -5,6 +5,7 @@ import ShowTablesPage from './pages/ShowTablesPage/ShowTablesPage';
 import OwnershipPage from './pages/OwnershipPage/OwnershipPage';
 import AddPurchasePage from './pages/AddPurchasePage/AddPurchasePage'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AttachPurchaseToGamePage from './pages/AttachPurchaseToGamePage/AttachPurchaseToGamePage';
 
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/form" element={<FormPage />} />
           <Route path="/ownership" element={<OwnershipPage />} />
           <Route path="/addpurchase" element={<AddPurchasePage />} />
+          <Route path="/attachpurchasetogame" element={<AttachPurchaseToGamePage />} />
         </Routes>
       </BrowserRouter>
     </div>

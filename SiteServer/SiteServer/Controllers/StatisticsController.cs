@@ -35,6 +35,13 @@ namespace SiteServer.Controllers
             return Ok(new { count });
         }
 
+        [HttpGet("amountofDifferentGamesDoneByAllPlayers")]
+        public IActionResult AmountofDifferentGamesDoneByAllPlayers()
+        {
+            var count = _statisticsService.AmountofDifferentGamesDoneByAllPlayers();
+            return Ok(new { count });
+        }
+
         [HttpGet("amountofWalkthrough")]
         public IActionResult AmountofWalkthrough()
         {

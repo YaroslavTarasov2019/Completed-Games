@@ -11,7 +11,7 @@ namespace SiteServer.DataBaseModel
         public int Id_Game { get; set; }
         
         [Required(ErrorMessage = "Type is required")]
-        public string Type { get; set; } = string.Empty;
+        public int Type { get; set; }
         
         [Required(ErrorMessage = "ID_Own is required")]
         public int ID_Own { get; set; }

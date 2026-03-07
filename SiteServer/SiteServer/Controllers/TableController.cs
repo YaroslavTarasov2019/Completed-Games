@@ -29,7 +29,6 @@ namespace SiteServer.Controllers
         [HttpPost("get")]
         public IActionResult GetData([FromBody] Dictionary<string, string> data)
         {
-            Console.WriteLine("fff");
             if (ModelState.IsValid)
             {
                 if (data.TryGetValue("table", out string? table))
@@ -38,6 +37,24 @@ namespace SiteServer.Controllers
                     {
                         message = "Данные успешно получены!",
                         data = _tableService.GetTableDataByName(table)
+                    });
+                }
+                return BadRequest("Некорректные данные: table parameter missing.");
+            }
+            return BadRequest("Некорректные данные.");
+        }
+
+        [HttpPost("getCropped")]
+        public IActionResult GetDataCropped([FromBody] Dictionary<string, string> data)
+        {
+            if (ModelState.IsValid)
+            {
+                if (data.TryGetValue("table", out string? table))
+                {
+                    return Ok(new
+                    {
+                        message = "Данные успешно получены!",
+                        data = _tableService.GetTableDataByNameCropped(table)
                     });
                 }
                 return BadRequest("Некорректные данные: table parameter missing.");

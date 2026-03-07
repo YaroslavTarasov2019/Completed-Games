@@ -53,6 +53,11 @@ namespace SiteServer.Repository
         {
             return _context.grade.Count(game => game.Player == player && game.Grade_Value > 0);
         }
+        
+        public int GetCountDoneDifferentGamesByAllPlayers()
+        {
+            return _context.grade.GroupBy(x => x.Id_Game).Count(g => g.Any(x => x.Grade_Value != 0));
+        }
 
         public int GetGameCount()
         {

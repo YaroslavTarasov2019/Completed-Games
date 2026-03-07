@@ -43,5 +43,16 @@ namespace SiteServer.Controllers
             }
             return BadRequest("Некорректные данные.");
         }
+
+        [HttpPost("attachPurchaseToGame")]
+        public IActionResult AttachPurchaseToGame([FromBody] MyModel3 data)
+        {
+            if (ModelState.IsValid)
+            {
+                _ownershipService.AttachPurchaseToGame(data);
+                return Ok(new { message = "Данные успешно получены!" });
+            }
+            return BadRequest("Некорректные данные.");
+        }
     }
 }

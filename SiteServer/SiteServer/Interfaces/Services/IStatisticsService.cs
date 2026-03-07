@@ -8,6 +8,7 @@ namespace SiteServer.Interfaces.Services
         int AverageAmountMoneyOnGamesByPlayer(int userId);
         int AverageAmountMoneyOnGamesByPlayerandShop(int userId, int shop);
         int AmountofDifferentGamesDoneByPlayer(int userId);
+        int AmountofDifferentGamesDoneByAllPlayers();
         int AmountofWalkthrough();
     }
 }

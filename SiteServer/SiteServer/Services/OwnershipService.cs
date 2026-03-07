@@ -28,12 +28,31 @@ namespace SiteServer.Services
             {
                 foreach (var game in data.ListOfGames)
                 {
-                    _add_to_database.Add_To_ownListGame(game, "A PART OF", operationId);
+                    _add_to_database.Add_To_ownListGame(game, 20, operationId);
                 }
             }
             else if (data.ListOfGames.Length == 1)
             {
-                _add_to_database.Add_To_ownListGame(data.ListOfGames[0], "IS", operationId);
+                _add_to_database.Add_To_ownListGame(data.ListOfGames[0], 19, operationId);
+            }
+            else
+            {
+
+            }
+        }
+
+        public void AttachPurchaseToGame(MyModel3 data)
+        {
+            if (data.ListOfGames.Length >= 2)
+            {
+                foreach (var game in data.ListOfGames)
+                {
+                    _add_to_database.Add_To_ownListGame(game, data.Type, data.Own[0]);
+                }
+            }
+            else if (data.ListOfGames.Length == 1)
+            {
+                _add_to_database.Add_To_ownListGame(data.ListOfGames[0], data.Type, data.Own[0]);
             }
             else
             {

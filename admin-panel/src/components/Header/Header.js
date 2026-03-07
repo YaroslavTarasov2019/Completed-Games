@@ -13,6 +13,7 @@ export default function Header() {
                 <Link to="/form" className="nav-link">Form</Link>
                 <Link to="/ownership" className="nav-link">Ownership</Link>
                 <Link to="/addpurchase" className="nav-link">AddPurchase</Link>
+                <Link to="/attachpurchasetogame" className="nav-link">Attachpurchasetogame</Link>
             </div>
         </div>
     </div>

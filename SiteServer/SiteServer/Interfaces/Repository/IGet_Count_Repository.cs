@@ -9,6 +9,7 @@
         int GetCount_own_ByPlayer(int userId);
         int GetCount_own_ByPlayerandShop(int userId, int shop);
         int GetCountDoneDifferentGamesByPlayer(int player);
+        int GetCountDoneDifferentGamesByAllPlayers();
         int GetGameCount();
     }
 }

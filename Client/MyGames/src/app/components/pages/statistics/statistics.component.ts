@@ -18,6 +18,7 @@ export class StatisticsComponent implements OnInit {
   amount2: number = 0;
   amount3: number = 0;
   amount4: number = 0;
+  amount5: number = 0;
   userId: number = -1;
 
   constructor(private http: HttpClient, private cookieHelper: CookieHelperService, private router: Router) { 
@@ -36,6 +37,9 @@ export class StatisticsComponent implements OnInit {
     });
     this.amountofDifferentGamesDoneByPlayer().subscribe(count => {
       this.amount3 = count;
+    });
+    this.amountofDifferentGamesDoneByAllPlayers().subscribe(count => {
+      this.amount5 = count;
     });
     this.amountofWalkthrough().subscribe(count => {
       this.amount4 = count;
@@ -57,6 +61,12 @@ export class StatisticsComponent implements OnInit {
   amountofDifferentGamesDoneByPlayer(): Observable<number> { 
     return this.http
       .get<{ count: number }>(`${this.apiUrl2}/amountofDifferentGamesDoneByPlayer?userId=${this.userId}`) 
+      .pipe(map(res => res.count)); 
+  }
+
+  amountofDifferentGamesDoneByAllPlayers(): Observable<number> { 
+    return this.http
+      .get<{ count: number }>(`${this.apiUrl2}/amountofDifferentGamesDoneByAllPlayers`) 
       .pipe(map(res => res.count)); 
   }
 

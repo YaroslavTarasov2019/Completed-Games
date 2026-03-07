@@ -943,6 +943,24 @@ namespace SiteServer.Repository
             return result;
         }
 
+        public List<IDictionary<string, object>> ListGame_ModelRetCropped()
+        {
+            return new List<IDictionary<string, object>>(_context.listgame.Select((e) => new Dictionary<string, object>
+            {
+                { "Id", e.Id },
+                { "Value", e.Name }
+            }).ToList());
+        }
+
+        public List<IDictionary<string, object>> Own_ModelRetCropped()
+        {
+            return new List<IDictionary<string, object>>(_context.own.Select((e) => new Dictionary<string, object>
+            {
+                { "Id", e.Id },
+                { "Value", e.Game + " in " + e.Shop + " (" + e.Player + ")" }
+            }).ToList());
+        }
+
         public List<WishList> GetTable_Wishlist_ByPlayer(int player)
         {
             return _context.wishList.Where(e => e.Player == player).ToList();

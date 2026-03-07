@@ -38,7 +38,7 @@ namespace SiteServer.Services
                 ["dlc"] = m => _add_To_DataBase.Add_To_dlc(ToInt(m.Value1), ToInt(m.Value2), m.Value3, ToInt(m.Value4)),
                 ["gameplatform"] = m => _add_To_DataBase.Add_To_gameplatform(ToInt(m.Value1), ToInt(m.Value2)),
                 ["own"] = m => _add_To_DataBase.Add_To_own(m.Value1, ToInt(m.Value2), ToInt(m.Value3), m.Value4, 0, ""),
-                ["ownListGame"] = m => _add_To_DataBase.Add_To_ownListGame(ToInt(m.Value1), m.Value2, ToInt(m.Value3)),
+                ["ownListGame"] = m => _add_To_DataBase.Add_To_ownListGame(ToInt(m.Value1), ToInt(m.Value2), ToInt(m.Value3)),
                 ["platform"] = m => _add_To_DataBase.Add_To_platform(m.Value1, m.Value2, m.Value3),
                 ["setting"] = m => _add_To_DataBase.Add_To_setting(m.Value1, m.Value2),
                 ["comment"] = m => _add_To_DataBase.Add_To_comment(m.Value1, m.Value2),
@@ -66,6 +66,37 @@ namespace SiteServer.Services
                 ["dlc"] = _get_List_Repository.DLC_ModelRet,
                 ["gameplatform"] = _get_List_Repository.GamePlatform_ModelRet,
                 ["own"] = _get_List_Repository.Own_ModelRet,
+                ["ownListGame"] = _get_List_Repository.OwnListGame_ModelRet,
+                ["platform"] = _get_List_Repository.Platform_ModelRet,
+                ["setting"] = _get_List_Repository.Setting_ModelRet,
+                ["comment"] = _get_List_Repository.Comment_ModelRet,
+                ["company"] = _get_List_Repository.Company_ModelRet,
+                ["language"] = _get_List_Repository.Language_ModelRet,
+                ["imagefile"] = _get_List_Repository.Company_ModelRet, // ошибка
+                ["gamelanguage"] = _get_List_Repository.GameLanguage_ModelRet,
+                ["grade"] = _get_List_Repository.Grade_ModelRet,
+                ["countWalktrough"] = _get_List_Repository.CountWalktrough_ModelRet,
+                ["serie"] = _get_List_Repository.Serie_ModelRet,
+                ["importantWord"] = _get_List_Repository.ImportantWord_ModelRet,
+                ["achievement"] = _get_List_Repository.Achievement_ModelRet,
+                ["wishlist"] = _get_List_Repository.Wishlist_ModelRet
+            };
+
+            return actions.TryGetValue(submitButton, out var func)
+                ? func()
+                : Enumerable.Empty<IDictionary<string, object>>();
+        }
+
+        public IEnumerable<IDictionary<string, object>> GetTableDataByNameCropped(string submitButton)
+        {
+            var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["listgame"] = _get_List_Repository.ListGame_ModelRetCropped,
+                ["country"] = _get_List_Repository.Country_ModelRet,
+                ["developerandpublisher"] = _get_List_Repository.DeveloperAndPublisher_ModelRet,
+                ["dlc"] = _get_List_Repository.DLC_ModelRet,
+                ["gameplatform"] = _get_List_Repository.GamePlatform_ModelRet,
+                ["own"] = _get_List_Repository.Own_ModelRetCropped,
                 ["ownListGame"] = _get_List_Repository.OwnListGame_ModelRet,
                 ["platform"] = _get_List_Repository.Platform_ModelRet,
                 ["setting"] = _get_List_Repository.Setting_ModelRet,

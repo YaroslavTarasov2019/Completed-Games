@@ -40,6 +40,7 @@ export default function FormPage() {
                     <DragWords
                         droppedWords={droppedWords}
                         setDroppedWords={setDroppedWords}
+                        table="listgame"
                     />
                 </div>
             </div>

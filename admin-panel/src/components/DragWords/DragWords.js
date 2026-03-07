@@ -1,6 +1,7 @@
 import './DragWords.css';
 import { useState, useEffect } from 'react';
 import { getTableData } from '../../services/tableService';
+import { getTableDataCropped } from '../../services/tableService';
 
 
 function useTableData(tablename) {
@@ -9,10 +10,10 @@ function useTableData(tablename) {
   useEffect(() => {
     async function fetchData() {
       try {
-        const result = await getTableData({ table: tablename });
+        const result = await getTableDataCropped({ table: tablename });
         const sort_result = result.data.sort((a, b) => {
-          const nameA = (a.Name || "").trim().replace(/^[^a-zA-ZА-Яа-я]+/, "");
-          const nameB = (b.Name || "").trim().replace(/^[^a-zA-ZА-Яа-я]+/, "");
+          const nameA = (a.Value || "").trim().replace(/^[^a-zA-ZА-Яа-я]+/, "");
+          const nameB = (b.Value || "").trim().replace(/^[^a-zA-ZА-Яа-я]+/, "");
           return nameA.localeCompare(nameB, "en");
         });
         setData(sort_result);
@@ -30,8 +31,8 @@ function useTableData(tablename) {
 
 
 
-export default function DragWords({ droppedWords, setDroppedWords }) {
-  const data = useTableData("listgame");
+export default function DragWords({ droppedWords, setDroppedWords, table }) {
+  const data = useTableData(table);
 
   const [words, setWords] = useState([]);
 
@@ -42,16 +43,24 @@ export default function DragWords({ droppedWords, setDroppedWords }) {
   const handleDragStart = (e, word) => {
     e.dataTransfer.setData(
       "application/json",
-      JSON.stringify(word)
+      JSON.stringify({
+        word,
+        sourceTable: table
+      })
     );
   };
 
   const handleDrop = (e) => {
     e.preventDefault();
 
-    const word = JSON.parse(
+    const data = JSON.parse(
       e.dataTransfer.getData("application/json")
     );
+
+    const word = data.word;
+    const sourceTable = data.sourceTable;
+
+    if (sourceTable !== table) return;
 
     if (!droppedWords.some(w => w.Id === word.Id)) {
       setDroppedWords(prev => [...prev, word]);
@@ -73,7 +82,7 @@ export default function DragWords({ droppedWords, setDroppedWords }) {
         <h3>Drop here</h3>
         {droppedWords.map((word) => (
           <div key={word.Id} className="item">
-            {word.Name}
+            {word.Value}
           </div>
         ))}
       </div>
@@ -86,7 +95,7 @@ export default function DragWords({ droppedWords, setDroppedWords }) {
             draggable
             onDragStart={(e) => handleDragStart(e, word)}
           >
-            {word.Name}
+            {word.Value}
           </div>
         ))}
       </div>

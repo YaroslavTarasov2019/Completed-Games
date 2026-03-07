@@ -7,5 +7,6 @@ namespace SiteServer.Interfaces.Services
     {
         void AddRowDB(MyModel model);
         IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton);
+        IEnumerable<IDictionary<string, object>> GetTableDataByNameCropped(string submitButton);
     }
 }

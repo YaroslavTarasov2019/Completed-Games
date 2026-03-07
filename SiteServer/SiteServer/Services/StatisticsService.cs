@@ -53,6 +53,16 @@ namespace SiteServer.Services
             return 0;
         }
 
+        public int AmountofDifferentGamesDoneByAllPlayers()
+        {
+            int count_game = _get_Count_Repository.GetCountDoneDifferentGamesByAllPlayers();
+            if (count_game > 0)
+            {
+                return count_game;
+            }
+            return 0;
+        }
+
         public int AmountofWalkthrough()
         {
             int count_game = _sum_Repository.Sum_walkthrough_count();

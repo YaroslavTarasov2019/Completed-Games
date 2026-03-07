@@ -18,7 +18,7 @@ namespace SiteServer.Interfaces.Repository
         void Add_To_dlc(int id_game, int player, string name, int count);
         void Add_To_gameplatform(int id_game, int platform);
         void Add_To_own(string game, int shop, double price, string date, int player, string currency);
-        void Add_To_ownListGame(int id_game, string type, int id_own);
+        void Add_To_ownListGame(int id_game, int type, int id_own);
         void Add_To_comment(string text, string date);
         void Add_To_platform(string name, string emulator, string version);
         void Add_To_setting(string property, string value);

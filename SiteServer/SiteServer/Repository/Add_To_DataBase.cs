@@ -169,7 +169,7 @@ namespace SiteServer.Repository
             return operation.Id;
         }
 
-        public void Add_To_ownListGame(int id_game, string type, int id_own)
+        public void Add_To_ownListGame(int id_game, int type, int id_own)
         {
             _context.ownListGame.Add(new OwnListGame
             {
