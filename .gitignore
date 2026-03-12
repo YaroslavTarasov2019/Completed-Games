@@ -1,6 +1,6 @@
 *.vsidx
 
 # Angular
-Client/MyGames/.angular/
-Client/MyGames/dist/
+Client/GameCatalog.Client/.angular/
+Client/GameCatalog.Client/dist/
 

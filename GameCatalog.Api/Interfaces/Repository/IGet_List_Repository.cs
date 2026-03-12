@@ -1,0 +1,39 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using GameCatalog.Api.DataBaseModel;
+using GameCatalog.Api.Model;
+
+namespace GameCatalog.Api.Interfaces.Repository
+{
+    public interface IGet_List_Repository
+    {
+        List<CountryPublisherCount> GetCountriesWithPublishersCount(int minPublishers);
+        List<CountryDeveloperCount> GetCountriesWithDevelopersCount(int minDevelopers);
+        List<PlayerGradeCount> GetGradeWithGameCountByPlayer(int player);
+        List<PlatformInfoCount> GetPlatformWithGameCountByPlayer();
+        List<ListGame> GetTable_listgame();
+        List<Language> GetTable_language();
+        List<YearGameCount> GetOneDecadeWithGameCount(int decade);
+        List<DecadeGameCount> GetDecadesWithGameCount();
+        Task<List<Achievement>> GetAchievementsById_GameandPlayer_Async(int id_game, int player);
+        Task<List<DLC>> GetDLCById_GameandPlayer_Async(int id_game, int player);
+        Task<List<string>> GetDevelopersById_Game_Async(int id_game);
+        Task<List<string>> GetPublishersById_Game_Async(int id_game);
+        Task<List<string>> GetLanguagesById_Game_Async(int id_game);
+        Dictionary<int, string[]> GetDictionaryGamesGroupedByYearWithGotySign(int userId);
+        string[] GetArrayGamesByYearWithGotySign(int userId, int choosed_year);
+        Task<List<CatalogModel>> GetGamesWithDetailsAsync();
+        List<CompanyDto> GetListOfCompanies();
+        List<PlatformDto> GetListOfPlatforms();
+        List<ImageFile> GetListOfImageFile_StartWithValue_NameFile(int value);
+        Task<List<CatalogModel>> GetReplayGames_Async(int player);
+        Task<IEnumerable<Card>> GetCardsForChange_Async(int player);
+
+        
+        List<IDictionary<string, object>> Ownership_ModelRet();
+
+        List<IDictionary<string, object>> ListGame_ModelRetCropped();
+        List<IDictionary<string, object>> Own_ModelRetCropped();
+
+        List<WishList> GetTable_Wishlist_ByPlayer(int player);
+    }
+}
