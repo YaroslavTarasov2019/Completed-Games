@@ -14,5 +14,7 @@ namespace GameCatalog.Api.DataBaseModel
         [Range(0, 100, ErrorMessage = "Please enter a valid grade")]
         public int Value { get; set; }
 
+        [Required(ErrorMessage = "Type is required")]
+        public string Type { get; set; } = string.Empty;
     }
 }

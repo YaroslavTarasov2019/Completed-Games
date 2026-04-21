@@ -19,6 +19,7 @@
 </ng-container>
 
 <ng-container *ngIf="type == 'comment'" > 
+    <h4>{{ title }}</h4>
     <app-details-inputbox
         *ngIf="type === 'comment'"
         [type]="'noautocompleteBIG'"

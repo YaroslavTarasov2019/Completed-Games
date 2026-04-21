@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using GameCatalog.Api.Interfaces.Services;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Controllers
 {
@@ -15,9 +16,9 @@ namespace GameCatalog.Api.Controllers
         }
 
         [HttpPost("data-endpoint2")]
-        public async Task<ActionResult<IEnumerable<string>>> GetGames()
+        public async Task<ActionResult<IEnumerable<string>>> GetGames([FromBody] GetUserIDRequest data)
         {
-            return Ok(await _catalogService.GetGamesAsync());
+            return Ok(await _catalogService.GetGamesAsync(data));
         }
     }
 }

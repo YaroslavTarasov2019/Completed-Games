@@ -24,9 +24,8 @@ namespace GameCatalog.Api.Services
         {
             _add_To_DataBase.Add_To(new MyModel {Table= m.Table, Value1 = m.Value1, Value2 = m.Value2, Value3 = m.Value3, Value4 = null, Value5 = null, Value6 = null });
             int gameId = _get_One_Repository.GetIdOfGameByName(m.Value1);
-            _add_To_DataBase.Add_To(new MyModel {Table= m.Table, Value1 = gameId.ToString(), Value2 = 3.ToString(), Value3 = 0.ToString(), Value4 = null, Value5 = null, Value6 = null } );
-            _add_To_DataBase.Add_To(new MyModel {Table=m.Table, Value1 = gameId.ToString(), Value2 = 4.ToString(), Value3 = 0.ToString(), Value4 = null, Value5 = null, Value6 = null } );
-            _add_To_DataBase.Add_To(new MyModel {Table=m.Table, Value1 = gameId.ToString(), Value2 = 0.ToString(), Value3 = null, Value4 = null, Value5 = null, Value6 = null } );
+            _add_To_DataBase.Add_To(new MyModel {Table= "grade", Value1 = gameId.ToString(), Value2 = 3.ToString(), Value3 = 0.ToString(), Value4 = null, Value5 = null, Value6 = null } );
+            _add_To_DataBase.Add_To(new MyModel {Table= "grade", Value1 = gameId.ToString(), Value2 = 4.ToString(), Value3 = 0.ToString(), Value4 = null, Value5 = null, Value6 = null } );
         }
 
         private static int ToInt(string s) => int.TryParse(s, out var i) ? i : 0;
@@ -75,10 +74,11 @@ namespace GameCatalog.Api.Services
                 ["comment"] = _genericTableRepository.GetTable<Comment>,
                 ["company"] = _genericTableRepository.GetTable<Company>,
                 ["language"] = _genericTableRepository.GetTable<Language>,
-                ["imagefile"] = _genericTableRepository.GetTable<Company>, // ошибка
+       //         ["imagefile"] = _genericTableRepository.GetTable<Company>, // ошибка
                 ["gamelanguage"] = _genericTableRepository.GetTable<GameLanguage>,
                 ["grade"] = _genericTableRepository.GetTable<Grade>,
                 ["countWalktrough"] = _genericTableRepository.GetTable<CountWalkthrough>,
+                ["countPlayer"] = _genericTableRepository.GetTable<CountPlayer>,
                 ["serie"] = _genericTableRepository.GetTable<Serie>,
                 ["importantWord"] = _genericTableRepository.GetTable<ImportantWord>,
                 ["achievement"] = _genericTableRepository.GetTable<Achievement>,

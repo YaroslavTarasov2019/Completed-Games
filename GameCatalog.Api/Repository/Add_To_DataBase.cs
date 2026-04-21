@@ -50,7 +50,8 @@ namespace GameCatalog.Api.Repository
                     Add(new CountWalkthrough
                         {
                             Id_Game = Convert.ToInt32(model.Value1),
-                            Value = Convert.ToInt32(model.Value2)
+                            Value = Convert.ToInt32(model.Value2),
+                            Type = model.Value3
                         });
                     break;
                 case "achievement":
@@ -169,6 +170,30 @@ namespace GameCatalog.Api.Repository
                 Player = player,
                 Status = status
             });
+        }
+
+        public void Add_To_countPlayer(int id_count, int player)
+        {
+            Add(new CountPlayer
+            {
+                CountId = id_count,
+                Player = player
+            });
+        }
+
+        public CountWalkthrough Add_To_countWalkthrough_with_return(int gameId, int value, string type)
+        {
+            var entity = new CountWalkthrough
+            {
+                Id_Game = gameId,
+                Value = value,
+                Type = type
+            };
+
+            _context.countWalkthrough.Add(entity);
+            _context.SaveChanges();
+
+            return entity;
         }
 
         public void Add_To_wannaReplayGame(int id_game, int player, string status)

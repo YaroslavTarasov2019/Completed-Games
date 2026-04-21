@@ -25,6 +25,8 @@ export class DetailsComponent implements OnInit {
   private apiUrl = `${environment.apiUrl}/Details`;
   userId: number = -1;
 
+  adminId: number = 4;
+
   constructor(private cookieHelper: CookieHelperService, private router: Router, private route: ActivatedRoute, private http: HttpClient, private detailsService: DetailsService) { 
     const userId = this.cookieHelper.getCookie('id_user');
     if (!userId)
@@ -64,28 +66,72 @@ export class DetailsComponent implements OnInit {
   }
 
   getGameDetails(id: number): void {
+  /*  this.http.get(`http://localhost:5137/api/Details/game-details/${id}`, {
+      observe: 'response',
+      responseType: 'text'
+    }).subscribe(res => {
+      console.log("STATUS:", res.status);
+      console.log("BODY:", res.body);
+    });
+
     this.http.get<GameInDetail>(`${this.apiUrl}/game-details/${id}`).subscribe(
       (response) => {
-        const dlcsYArray: DLC[] = (response.dlcsY ?? []).map((d: any) => 
-          new DLC(d.id, d.game, d.player, d.name, d.count)
+        const dlcsArray: DLC[] = (response.dlcs ?? []).map((d: any) => 
+          new DLC(d.id, d.id_Game, d.player, d.name, d.count)
         );
-        const dlcsDArray: DLC[] = (response.dlcsD ?? []).map((d: any) => 
-          new DLC(d.id, d.game, d.player, d.name, d.count)
-        );
-        const achievmentsYArray: Achivment[] = (response.achievementsY ?? []).map((d: any) => 
-          new Achivment(d.id, d.game, d.player, d.text)
-        );
-        const achievmentsDArray: Achivment[] = (response.achievementsD ?? []).map((d: any) => 
-          new Achivment(d.id, d.game, d.player, d.text)
+        const achievmentsArray: Achivment[] = (response.achievements ?? []).map((d: any) => 
+          new Achivment(d.id, d.id_Game, d.player, d.text)
         );
         this.game = new GameInDetail(response.id, response.name, response.serie, response.year, response.image, response.count, 
-            response.gradeY, response.gradeD, response.developers, response.publishers, response.gameLanguages, dlcsYArray, dlcsDArray, achievmentsYArray, achievmentsDArray, 
+            response.gradeY, response.gradeD, response.developers, response.publishers, response.gameLanguages, dlcsArray, achievmentsArray, 
             response.platform  );
       },
       (error) => {
         console.error('Error fetching game details', error);
       }
-    );
+    );*/
+
+    this.http.post(`${this.apiUrl}/game-details`, { id }, {
+      observe: 'response',
+      responseType: 'text'
+    }).subscribe(res => {
+      console.log("STATUS:", res.status);
+      console.log("BODY:", res.body);
+    });
+
+    this.http.post<GameInDetail>(`${this.apiUrl}/game-details`, {
+      id: id,
+      userId: this.userId
+    })
+    .subscribe({
+      next: (response) => {
+        const dlcsArray: DLC[] = (response.dlcs ?? []).map((d: any) => 
+          new DLC(d.id, d.id_Game, d.player, d.name, d.count)
+        );
+        const achievmentsArray: Achivment[] = (response.achievements ?? []).map((d: any) => 
+          new Achivment(d.id, d.id_Game, d.player, d.text)
+        );
+        this.game = new GameInDetail(
+          response.id,
+          response.name,
+          response.serie,
+          response.year,
+          response.image,
+          response.count,
+          response.gradeY,
+          response.gradeD,
+          response.developers,
+          response.publishers,
+          response.gameLanguages,
+          dlcsArray,
+          achievmentsArray,
+          response.platform
+        );
+      },
+      error: (error) => {
+        console.error('Error fetching game details', error);
+      }
+    });
   }
 
   

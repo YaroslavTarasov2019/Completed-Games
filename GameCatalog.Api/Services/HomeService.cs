@@ -46,7 +46,7 @@ namespace GameCatalog.Api.Services
 
         public async Task<List<WishlistData>> GetGamesinWishList(GetUserIDRequest request)
         {
-            List<CatalogModel> entities_all = await _get_List_Repository.GetGamesWithDetailsAsync();
+            List<CatalogModel> entities_all = await _get_List_Repository.GetGamesWithDetailsAsync(request);
 
             var entities = entities_all.OrderBy(e => e.Serie).ThenBy(e => e.Year).ToList();
 

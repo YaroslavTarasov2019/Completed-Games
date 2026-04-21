@@ -21,7 +21,7 @@ namespace GameCatalog.Api.Interfaces.Repository
         Task<List<string>> GetLanguagesById_Game_Async(int id_game);
         Dictionary<int, string[]> GetDictionaryGamesGroupedByYearWithGotySign(int userId);
         string[] GetArrayGamesByYearWithGotySign(int userId, int choosed_year);
-        Task<List<CatalogModel>> GetGamesWithDetailsAsync();
+        Task<List<CatalogModel>> GetGamesWithDetailsAsync(GetUserIDRequest data);
         List<CompanyDto> GetListOfCompanies();
         List<PlatformDto> GetListOfPlatforms();
         List<ImageFile> GetListOfImageFile_StartWithValue_NameFile(int value);

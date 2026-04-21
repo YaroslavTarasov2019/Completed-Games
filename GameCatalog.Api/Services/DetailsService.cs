@@ -13,13 +13,15 @@ namespace GameCatalog.Api.Services
         private readonly IGet_List_Repository _get_List_Repository;
         private readonly IGet_One_Repository _get_One_Repository;
         private readonly IUpdate_Repository _update_Repository;
+        private readonly ISum_Repository _sum_Repository;
 
-        public DetailsService(IAdd_To_DataBase add_To_DataBase, IGet_List_Repository get_List_Repository, IGet_One_Repository get_One_Repository, IUpdate_Repository update_Repository)
+        public DetailsService(IAdd_To_DataBase add_To_DataBase, IGet_List_Repository get_List_Repository, IGet_One_Repository get_One_Repository, IUpdate_Repository update_Repository, ISum_Repository sum_Repository)
         {
             _add_To_DataBase = add_To_DataBase;
             _get_List_Repository = get_List_Repository;
             _get_One_Repository = get_One_Repository;
             _update_Repository = update_Repository;
+            _sum_Repository = sum_Repository;
         }
 
         public void AddDeveloperToGame(SubmitDeveloperDto data)
@@ -32,13 +34,13 @@ namespace GameCatalog.Api.Services
             _add_To_DataBase.Add_To(new MyModel { Table= "developerandpublisher", Value1= data.GameId.ToString(), Value2= 2.ToString(), Value3= data.NewPublisherId.ToString(), Value4= null, Value5= null, Value6= null } );
         }
 
-        public async Task<GameDetailsDto?> GetGameDetailsAsync(int id)
+        public async Task<GameDetailsDto?> GetGameDetailsAsync(int id, int userId)
         {
             var gameEntity = await _get_One_Repository.FindById_Game_listgame_Async(id);
             if (gameEntity == null) return null;
 
             var game = gameEntity;
-            var count = await _get_One_Repository.GetById_Game_countWalkthrough_Async(id);
+            int count = _sum_Repository.Sum_ById_Game_countWalkthrough(id);
             var gradeY = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4);
             var gradeD = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3);
 
@@ -49,16 +51,14 @@ namespace GameCatalog.Api.Services
                 serie = game!.Serie,
                 year = game!.Year,
                 image = game!.Id,
-                count = count?.Value,
+                count = count,
                 gradeY = gradeY?.Grade_Value,
                 gradeD = gradeD?.Grade_Value,
                 developers = await _get_List_Repository.GetDevelopersById_Game_Async(id),
                 publishers = await _get_List_Repository.GetPublishersById_Game_Async(id),
                 gameLanguages = await _get_List_Repository.GetLanguagesById_Game_Async(id),
-                dlcsY = await _get_List_Repository.GetDLCById_GameandPlayer_Async(id, 4),
-                dlcsD = await _get_List_Repository.GetDLCById_GameandPlayer_Async(id, 3),
-                achievementsY = await _get_List_Repository.GetAchievementsById_GameandPlayer_Async(id, 4),
-                achievementsD = await _get_List_Repository.GetAchievementsById_GameandPlayer_Async(id, 3),
+                dlcs = await _get_List_Repository.GetDLCById_GameandPlayer_Async(id, userId),
+                achievements = await _get_List_Repository.GetAchievementsById_GameandPlayer_Async(id, userId),
                 platform = await _get_One_Repository.GetById_Game_gameplatform_and_platform_Async(id)
             };
         }
@@ -128,7 +128,9 @@ namespace GameCatalog.Api.Services
 
         public string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data)
         {
-            return _get_One_Repository.Get_commentforgame_ById_GameandPlayer(data.GameId, data.UserId).Text;
+            var comment = _get_One_Repository
+                .Get_commentforgame_ById_GameandPlayer(data.GameId, data.UserId);
+            return comment?.Text ?? "";
         }
 
         public DLC GetOne_dlc_ByDLC_Id(int dlc_id)
@@ -141,9 +143,15 @@ namespace GameCatalog.Api.Services
             return _get_One_Repository.Get_grade_ById_GameandPlayer(id_game, player);
         }
 
-        public CountWalkthrough GetOne_countWalkthrough_ById_Game(int id_game)
+        public CountWalkthrough GetOne_countWalkthrough_ById_Game(int id_game, int UserId)
         {
-            return _get_One_Repository.Get_countWalkthrough_ById_Game(id_game);
+            return _get_One_Repository.Get_countWalkthrough_ById_Game(id_game, UserId);
+        }
+
+        public void Add_To_countWalkthrough_and_To_countPlayer(int GameId, int UserId)
+        {
+            CountWalkthrough obj = _add_To_DataBase.Add_To_countWalkthrough_with_return(GameId, 1, "SINGLE");
+            _add_To_DataBase.Add_To_countPlayer(obj.Id, UserId);
         }
 
         public WishList GetOne_wishList_ById_GameandPlayer(int id_game, int player)

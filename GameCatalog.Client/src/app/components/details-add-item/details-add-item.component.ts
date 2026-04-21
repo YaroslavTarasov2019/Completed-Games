@@ -25,6 +25,8 @@ interface Language {
   styleUrl: './details-add-item.component.css'
 })
 export class DetailsAddItemComponent implements OnInit {
+  @Input() title: string = '';
+  
   private apiUrl = `${environment.apiUrl}/Details`; // URL к вашему API
   
   constructor(private http: HttpClient) { }

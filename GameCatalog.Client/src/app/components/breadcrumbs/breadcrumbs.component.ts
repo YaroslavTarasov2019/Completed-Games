@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { BreadcrumbsItem } from '../../models/breadcrumbItem';
 
 @Component({
@@ -9,5 +9,4 @@ import { BreadcrumbsItem } from '../../models/breadcrumbItem';
 })
 export class BreadcrumbsComponent {
   @Input() items: BreadcrumbsItem[] = [];
-
 }

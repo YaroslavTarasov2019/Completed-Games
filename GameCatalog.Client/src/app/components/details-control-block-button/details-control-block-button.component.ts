@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { DetailsService } from '../../services/details/details.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
   templateUrl: './details-control-block-button.component.html',
   styleUrl: './details-control-block-button.component.css',
 })
-export class DetailsControlBlockButtonComponent {
+export class DetailsControlBlockButtonComponent implements OnInit {
   @Input() id: number = 0;
   @Input() userId: number = 0;
   @Input() DLCId: number = 0;
@@ -19,8 +19,9 @@ export class DetailsControlBlockButtonComponent {
   
   private apiUrl = `${environment.apiUrl}/Details`; // URL к вашему API
 
-
-  constructor(private detailsService: DetailsService, private http: HttpClient) {     
+  constructor(private detailsService: DetailsService, private http: HttpClient) {   }
+  
+  ngOnInit(): void {
     if (this.id == 0)
       console.error("id == 0");
     if (this.userId == 0)
@@ -42,7 +43,8 @@ export class DetailsControlBlockButtonComponent {
   }
 
   IncreaseGameCount() {
-    this.http.post(`${this.apiUrl}/increase-game-count/${this.id}`, {})
+    const data = { GameId: this.id, UserId: this.userId };
+    this.http.post(`${this.apiUrl}/increase-game-count`, data)
       .subscribe({
         next: () => console.log('Операция успешно отправлена'),
         error: (error) => console.error('Ошибка при отправке операции:', error)

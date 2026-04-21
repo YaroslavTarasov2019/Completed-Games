@@ -52,31 +52,16 @@
     ></app-details-inputbox>
 </ng-container>
 
-<ng-container *ngIf="userId && type == 'grade1'">
+<ng-container *ngIf="userId && type == 'grade'">
     <h4>Change Grade Me:</h4>
     <app-details-inputbox
-        *ngIf="type === 'grade1'"
+        *ngIf="type === 'grade'"
         [type]="'autocomplete'"
         [(value)]="selectedOption1"
         [items]="options1"
         displayField="label"
         (selectItem)="selectWord5($event)"
         (enter)="ChangeGrade(userId, selectedOption1)"
-        [isReadOnly]="false"
-    ></app-details-inputbox>
-</ng-container>
-
-
-<ng-container *ngIf="userId && userId == 4 && type == 'grade2'">
-    <h4>Change Grade D:</h4>
-    <app-details-inputbox
-        *ngIf="type === 'grade2'"
-        [type]="'autocomplete'"
-        [(value)]="selectedOption2"
-        [items]="options2"
-        displayField="label"
-        (selectItem)="selectWord6($event)"
-        (enter)="ChangeGrade(3, selectedOption2)"
         [isReadOnly]="false"
     ></app-details-inputbox>
 </ng-container>

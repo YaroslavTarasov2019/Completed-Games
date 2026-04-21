@@ -1,13 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { GameInDetail, Platform, PlatformDto } from '../../models/gameInDetail.model';
-import { DLC } from '../../models/dlc.model';
-import { Achivment } from '../../models/achivment.model';
-import { CookieHelperService } from '../../services/cookie/cookie-helper.service';
-
 
 @Component({
   selector: 'app-details-show-pictures',

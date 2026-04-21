@@ -37,14 +37,12 @@ export class GameInDetail {
   developers: string[];
   publishers: string[];
   gameLanguages: string[];
-  dlcsY: DLC[];
-  dlcsD: DLC[];
-  achievementsY: Achivment[];
-  achievementsD: Achivment[];
+  dlcs: DLC[];
+  achievements: Achivment[];
   platform: PlatformDto[];
 
   constructor(id: number, name: string, serie: string, year: string, image: string, count: number, gradeY: number, gradeD: number, 
-  developers: string[], publishers: string[], gameLanguages: string[], dlcsY: DLC[], dlcsD: DLC[], achievementsY: Achivment[], achievementsD: Achivment[], 
+  developers: string[], publishers: string[], gameLanguages: string[], dlcs: DLC[], achievements: Achivment[], 
   platform: PlatformDto[]) {
     this.id = id;
     this.name = name;
@@ -57,10 +55,8 @@ export class GameInDetail {
     this.developers = developers;
     this.publishers = publishers;
     this.gameLanguages = gameLanguages;
-    this.dlcsY = dlcsY;
-    this.dlcsD = dlcsD;
-    this.achievementsY = achievementsY;
-    this.achievementsD = achievementsD;
+    this.dlcs = dlcs;
+    this.achievements = achievements;
     this.platform = platform;
   }
 }

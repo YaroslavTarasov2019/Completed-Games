@@ -9,7 +9,7 @@ namespace GameCatalog.Api.Interfaces.Services
     {
         void AddDeveloperToGame(SubmitDeveloperDto data);
         void AddPublisherToGame(SubmitPublisherDto data);
-        Task<GameDetailsDto?> GetGameDetailsAsync(int id);
+        Task<GameDetailsDto?> GetGameDetailsAsync(int id, int userId);
         void SubmitNewLanguage(SubmitLanguageDto data);
         void SubmitNewPlatform(SubmitPlatformDto data);
         void SubmitNewDLC(SubmitDLCDto data);
@@ -21,10 +21,11 @@ namespace GameCatalog.Api.Interfaces.Services
         void Remove_From_wannaReplayGame(int id, int player);
         void Remove_From_wishList(int id, int player);
         void Add_To_wishList(int id, int player);
-        public string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data);
+        string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data);
         WannaReplayGame GetOne_wannaReplayGame_ById_GameandPlayer(int id_game, int player);
         Grade GetOne_grade_ById_GameandPlayer(int id_game, int player);
-        CountWalkthrough GetOne_countWalkthrough_ById_Game(int id_game);
+        CountWalkthrough GetOne_countWalkthrough_ById_Game(int id_game, int UserId);
+        void Add_To_countWalkthrough_and_To_countPlayer(int GameId, int UserId);
         DLC GetOne_dlc_ByDLC_Id(int dlc_id);
         WishList GetOne_wishList_ById_GameandPlayer(int id_game, int player);
         void Update_grade_Grade_Value(Grade grade, int grade_value);

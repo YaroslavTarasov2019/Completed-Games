@@ -4,7 +4,7 @@
         <app-details-control-block-button [id]="id" [userId]="3" [func]="'toReplay'" [label]="'Replay Denys'"></app-details-control-block-button>        
     </ng-container>
 
-    <app-details-control-block-button [func]="'game-count'" [id]="id" [userId]="-1" [label]="'+ Add Count'"></app-details-control-block-button>
+    <app-details-control-block-button [func]="'game-count'" [id]="id" [userId]="userId" [label]="'+ Add Count'"></app-details-control-block-button>
 
     <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlist'" [label]="'Wishlist Me'" ></app-details-control-block-button>
     <ng-container *ngIf="userId == 4" >

@@ -60,9 +60,14 @@ namespace GameCatalog.Api.Repository
             return _context.grade.Where(item => item.Id_Game == id_game && item.Player == player).FirstOrDefault();
         }
 
-        public CountWalkthrough Get_countWalkthrough_ById_Game(int id_game)
+        public CountWalkthrough Get_countWalkthrough_ById_Game(int id_game, int UserId)
         {
-            return _context.countWalkthrough.Where(item => item.Id_Game == id_game).FirstOrDefault();
+            return _context.countWalkthrough
+                .Where(cw => cw.Id_Game == id_game 
+                        && cw.Type == "SINGLE"
+                        && _context.countPlayer.Any(cp => cp.CountId == cw.Id 
+                                                        && cp.Player == UserId - 2))
+                .FirstOrDefault();
         }
 
         public DLC Get_dlc_ByDLC_Id(int dlc_id)

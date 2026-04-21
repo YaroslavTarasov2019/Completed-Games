@@ -33,6 +33,8 @@ namespace GameCatalog.Api.Contexts
         public DbSet<CustomRatingGroup> customRatingGroup { get; set; }
         public DbSet<CustomRatingGroupListGame> customRatingGroupListGame { get; set; }
         public DbSet<CommentForGame> commentForGame { get; set; }
+        public DbSet<CountPlayer> countPlayer { get; set; }
+        public DbSet<Player> player { get; set; }
 
 
         // tables below is not finished yet

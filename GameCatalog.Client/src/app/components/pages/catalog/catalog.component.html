@@ -1,8 +1,6 @@
 <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' } ]"></app-breadcrumbs>
 
-
 <app-content-block>
-  <!-- From Uiverse.io by Yaya12085 --> 
   <div class="radio-inputs">
     <label class="radio" *ngFor="let option of options_radio">
       <input
@@ -57,37 +55,16 @@
     <br>
     <br>
 
-    <app-card-list 
-      *ngIf="!isFiltered && selectedMode == 'none'"
-      [controller]="'Catalog'"
-      [method]="'data-endpoint2'"
-    ></app-card-list>
-
-    
-    <app-card-list 
-      *ngIf="isFiltered && selectedMode == 'none'" 
-      [countReloads]="countReloads" 
-      [filterText]="filterText" 
-      [minValueC]="minValueC" 
-      [minValue]="minValue" 
-      [maxValue]="maxValue"
-      [controller]="'Catalog'"
-      [method]="'data-endpoint2'"
-    ></app-card-list>
-
     <app-card-list
-      *ngIf="selectedMode == 'replay'"
+      *ngIf="selectedMode == 'none' || selectedMode == 'replay' || selectedMode == 'play'"
       [data]="{ UserId: userId }"
-      [controller]="'Replay'"
-      [method]="'replay-data'"
+      [controller]="selectedMode === 'replay' ? 'Replay' : selectedMode === 'play' ? 'Home' : 'Catalog'"
+      [method]="selectedMode === 'replay' ? 'replay-data' : selectedMode === 'play' ? 'get' : 'data-endpoint2'"
+      [userId]="isFiltered && selectedMode == 'none' ? userId : -1"
+      [countReloads]="selectedMode == 'none' && isFiltered ? countReloads : 0"
+      [filterText]="isFiltered && selectedMode == 'none' ? filterText : ''" 
+      [minValueC]="isFiltered && selectedMode == 'none' ? minValueC : -1" 
+      [minValue]="isFiltered && selectedMode == 'none' ? minValue : 1980" 
+      [maxValue]="isFiltered && selectedMode == 'none' ? maxValue : 2030"
     ></app-card-list>
-
-    <app-card-list
-      *ngIf="selectedMode == 'play'"
-      [data]="{ UserId: userId }"
-      [controller]="'Home'"
-      [method]="'get'"
-    ></app-card-list>
-    
-
 </app-content-block>

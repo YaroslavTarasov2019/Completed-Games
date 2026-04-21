@@ -269,61 +269,52 @@ namespace GameCatalog.Api.Repository
                     .ToArray();
         }
 
-        public async Task<List<CatalogModel>> GetGamesWithDetailsAsync()
+        public async Task<List<CatalogModel>> GetGamesWithDetailsAsync(GetUserIDRequest data)
         {
             var query =
-            from g in _context.listgame
+                from g in _context.listgame
 
-            join olg in _context.ownListGame
-                on g.Id equals olg.Id_Game into olgGroup
-            from olg in olgGroup.DefaultIfEmpty()
+                join olg in _context.ownListGame
+                    on g.Id equals olg.Id_Game into olgGroup
+                from olg in olgGroup.DefaultIfEmpty()
 
-            join o in _context.own
-                on olg.ID_Own equals o.Id into oGroup
-            from o in oGroup.DefaultIfEmpty()
+                join o in _context.own
+                    on olg.ID_Own equals o.Id into oGroup
+                from o in oGroup.DefaultIfEmpty()
 
-            join cw in _context.countWalkthrough
-                on g.Id equals cw.Id_Game
+                join cw in _context.countWalkthrough
+                    on g.Id equals cw.Id_Game into cwGroup
+                from cw in cwGroup.DefaultIfEmpty()
 
-            group new { o, cw } by new
-            {
-                g.Id,
-                g.Name,
-                g.Serie,
-                g.Year
-            }
-            into grp
+                group new { o, cw } by new
+                {
+                    g.Id,
+                    g.Name,
+                    g.Serie,
+                    g.Year
+                }
+                into grp
 
-            select new CatalogModel
-            {
-                Id = grp.Key.Id,
-                Name = grp.Key.Name,
-                Serie = grp.Key.Serie,
-                Year = grp.Key.Year,
-                ImagePath = grp.Key.Id,
-                Count = grp.Where(x => x.cw.Id_Game == grp.Key.Id).Select(x => x.cw.Value).FirstOrDefault(),
+                select new CatalogModel
+                {
+                    Id = grp.Key.Id,
+                    Name = grp.Key.Name,
+                    Serie = grp.Key.Serie,
+                    Year = grp.Key.Year,
+                    ImagePath = grp.Key.Id,
+                    Count = grp.Where(x => x.cw.Id_Game == grp.Key.Id).Select(x => x.cw != null ? x.cw.Value : 0).FirstOrDefault(),
 
-                EpicY = grp.Any(x => x.o != null && x.o.Shop == 5 && x.o.Player == 4) ? "+" : "-",
-                SteamY = grp.Any(x => x.o != null && x.o.Shop == 6 && x.o.Player == 4) ? "+" : "-",
-                UplayY = grp.Any(x => x.o != null && x.o.Shop == 7 && x.o.Player == 4) ? "+" : "-",
-                EpicD = grp.Any(x => x.o != null && x.o.Shop == 5 && x.o.Player == 3) ? "+" : "-",
-                SteamD = grp.Any(x => x.o != null && x.o.Shop == 6 && x.o.Player == 3) ? "+" : "-",
-                UplayD = grp.Any(x => x.o != null && x.o.Shop == 7 && x.o.Player == 3) ? "+" : "-",
+                    Epic = grp.Any(x => x.o != null && x.o.Shop == 5 && x.o.Player == data.UserId) ? "+" : "-",
+                    Steam = grp.Any(x => x.o != null && x.o.Shop == 6 && x.o.Player == data.UserId) ? "+" : "-",
+                    Uplay = grp.Any(x => x.o != null && x.o.Shop == 7 && x.o.Player == data.UserId) ? "+" : "-",
 
-                GradeY = _context.grade
-                        .Where(q => q.Id_Game == grp.Key.Id && q.Player == 4)
-                        .Select(q => q.Grade_Value)
-                        .FirstOrDefault(),
+                    Grade = _context.grade
+                            .Where(q => q.Id_Game == grp.Key.Id && q.Player == data.UserId)
+                            .Select(q => q.Grade_Value)
+                            .FirstOrDefault()
+                };
 
-                GradeD = _context.grade
-                        .Where(q => q.Id_Game == grp.Key.Id && q.Player == 3)
-                        .Select(q => q.Grade_Value)
-                        .FirstOrDefault()
-            };
-
-            var result = await query.ToListAsync();
-
-            return result;
+            return await query.ToListAsync();
         }
 
         public List<CompanyDto> GetListOfCompanies()

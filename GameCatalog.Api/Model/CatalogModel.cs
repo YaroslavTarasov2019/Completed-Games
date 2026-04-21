@@ -10,13 +10,9 @@ namespace GameCatalog.Api.Model
         public int Serie { get; set; }
         public int Year { get; set; }
         public int Count { get; set; }
-        public string EpicY { get; set; } = string.Empty;
-        public string SteamY { get; set; } = string.Empty;
-        public string UplayY { get; set; } = string.Empty;
-        public string EpicD { get; set; } = string.Empty;
-        public string SteamD { get; set; } = string.Empty;
-        public string UplayD { get; set; } = string.Empty;
-        public int GradeY { get; set; }
-        public int GradeD { get; set; }
+        public string Epic { get; set; } = string.Empty;
+        public string Steam { get; set; } = string.Empty;
+        public string Uplay { get; set; } = string.Empty;
+        public int Grade { get; set; }
     }
 }

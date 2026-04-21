@@ -30,20 +30,19 @@
             </h4>
 
             <div class="color-row">
-                <div class="color-block" [style.background]="getColor(oneitem, 'gradeY')"></div>
-                <div class="color-block" [style.background]="getColor(oneitem, 'gradeD')"></div>
+                <div class="color-block" [style.background]="getColor(oneitem, 'grade')"></div>
             </div>
 
             <div class="color-row">
-                <div class="color-block" [style.background]="getColor1(oneitem, 'epicY')"></div>
-                <div class="color-block" [style.background]="getColor2(oneitem, 'steamY')"></div>
-                <div class="color-block" [style.background]="getColor3(oneitem, 'uplayY')"></div>
+                <div class="color-block" [style.background]="getColor1(oneitem, 'epic')"></div>
+                <div class="color-block" [style.background]="getColor2(oneitem, 'steam')"></div>
+                <div class="color-block" [style.background]="getColor3(oneitem, 'uplay')"></div>
             </div>
 
             <div class="color-row">
-                <div class="color-block" [style.background]="getColor1(oneitem, 'epicD')"></div>
-                <div class="color-block" [style.background]="getColor2(oneitem, 'steamD')"></div>
-                <div class="color-block" [style.background]="getColor3(oneitem, 'uplayD')"></div>
+                <div class="color-block" [style.background]="getColor1(oneitem, 'epic')"></div>
+                <div class="color-block" [style.background]="getColor2(oneitem, 'steam')"></div>
+                <div class="color-block" [style.background]="getColor3(oneitem, 'uplay')"></div>
             </div>
 
             <button class="more-btn" (click)="goToSecondComponent(oneitem.id); $event.stopPropagation()">

@@ -1,6 +1,9 @@
 *.vsidx
 
 # Angular
-Client/GameCatalog.Client/.angular/
-Client/GameCatalog.Client/dist/
+GameCatalog.Client/.angular/
+GameCatalog.Client/dist/
+
+GameCatalog.Api/wwwroot/StaticFiles/*
+!GameCatalog.Api/wwwroot/StaticFiles/0.jpg
 

@@ -13,7 +13,7 @@ namespace GameCatalog.Api.Interfaces.Repository
         Task<Grade>? GetById_GameandPlayer_grade_Async(int id_game, int player);
         WannaReplayGame Get_wannaReplayGame_ById_GameandPlayerandStatus(int id_game, int player, string status);
         Grade Get_grade_ById_GameandPlayer(int id_game, int player);
-        CountWalkthrough Get_countWalkthrough_ById_Game(int id_game);
+        CountWalkthrough Get_countWalkthrough_ById_Game(int id_game, int UserId);
         DLC Get_dlc_ByDLC_Id(int dlc_id);
         WishList Get_wishList_ById_GameandPlayerandStatus(int id_game, int player, string status);
         Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_Async(int id_game);

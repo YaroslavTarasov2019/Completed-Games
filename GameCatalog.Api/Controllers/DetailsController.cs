@@ -192,24 +192,30 @@ namespace GameCatalog.Api.Controllers
             return Ok(new { message = "Операция успешно выполнена" });
         }
 
-        [HttpGet("game-details/{id}")]
-        public async Task<IActionResult> GetGameDetails(int id)
+        [HttpPost("game-details")]
+        public async Task<IActionResult> GetGameDetails([FromBody] GameDetailsRequest request)
         {
-            var details = await _detailsService.GetGameDetailsAsync(id);
+            if (request == null || request.id <= 0)
+                return BadRequest("Invalid id");
+
+            var details = await _detailsService.GetGameDetailsAsync(request.id, request.userId);
+
             if (details == null)
                 return NotFound();
 
             return Ok(details);
         }
 
-        [HttpPost("increase-game-count/{id}")]
-        public IActionResult IncreaseCount(int id)
+        [HttpPost("increase-game-count")]
+        public IActionResult IncreaseCount([FromBody] GameIdUserIdDto value)
         {
-            var game = _detailsService.GetOne_countWalkthrough_ById_Game(id);
+            var game = _detailsService.GetOne_countWalkthrough_ById_Game(value.GameId, value.UserId);
             if (game == null)
-                return NotFound();
-            
-            _detailsService.Update_countWalkthrough_Value(game, game.Value + 1);
+                _detailsService.Add_To_countWalkthrough_and_To_countPlayer(value.GameId, value.UserId);
+            else
+            {
+                _detailsService.Update_countWalkthrough_Value(game, game.Value + 1);
+            }
             return Ok(new { message = "Операция успешно выполнена" });
         }
 
@@ -256,5 +262,16 @@ namespace GameCatalog.Api.Controllers
         public int DLCId { get; set; }
     }
 
+    public class GameIdUserIdDto
+    {
+        public int GameId { get; set; }
+        public int UserId { get; set; }
+    }
+
+    public class GameDetailsRequest
+    {
+        public int id { get; set; }
+        public int userId { get; set; }
+    }
 
 }

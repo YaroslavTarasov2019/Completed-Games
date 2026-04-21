@@ -17,13 +17,15 @@ export class CardListComponent implements OnInit {
   @Input() filterText: string = '';
   @Input() minValue: number = 1980;
   @Input() maxValue: number = 2030;
-  @Input() minValueC: number = -1; // Просто одно значение
+  @Input() minValueC: number = -1;
   @Input() countReloads: number = 0;
 
   @Input() data: any = null;
 
   @Input() controller: string = 'Catalog';
   @Input() method: string = 'data-endpoint2';
+
+  @Input() userId: number = -1;
 
   bgColor = 'white';
 
@@ -54,8 +56,8 @@ export class CardListComponent implements OnInit {
   getData2(): void {
     this.cardListService.getData(`${environment.apiUrl}/${this.controller}/${this.method}`, this.data).subscribe(
       (response) => {
-        this.allGames = response.map(item => new Game(item.id, item.name, item.serie, item.year, item.image, item.count, item.gradeY, item.gradeD, 
-          item.epicY, item.steamY, item.uplayY, item.epicD, item.steamD, item.uplayD )); // Преобразуем JSON в массив Game
+        this.allGames = response.map(item => new Game(item.id, item.name, item.serie, item.year, item.image, item.count, item.grade,
+          item.epic, item.steam, item.uplay ));
         this.selectGames = this.allGames;
         this.games = this.selectGames.slice(0, this.amountGamesOnPage);
         this.pageAmount = Math.ceil(this.selectGames.length / this.amountGamesOnPage);
@@ -70,7 +72,7 @@ export class CardListComponent implements OnInit {
   }
 
   goToSecondComponent(id: number) {
-    this.router.navigate(['/main/catalog', id]); // Переход с передачей параметра
+    this.router.navigate(['/main/catalog', id]);
   }
 
   goToPage(i: number) {
@@ -93,19 +95,19 @@ export class CardListComponent implements OnInit {
       );
     else if (this.minValueC == -3)
       this.filtered = this.filtered.filter(game =>
-        typeof game.count === 'number' && game.gradeY !== 0
+        typeof game.count === 'number' && game.grade !== 0
       );
     else if (this.minValueC == -2)
       this.filtered = this.filtered.filter(game =>
-        typeof game.count === 'number' && game.gradeD !== 0
+        typeof game.count === 'number' && game.grade !== 0
       );
     else if (this.minValueC == -5)
       this.filtered = this.filtered.filter(game =>
-        typeof game.count === 'number' && game.gradeY == 0
+        typeof game.count === 'number' && game.grade == 0
       );
     else if (this.minValueC == -4)
       this.filtered = this.filtered.filter(game =>
-        typeof game.count === 'number' && game.gradeD == 0
+        typeof game.count === 'number' && game.grade == 0
       );
 
     // Фильтрация по имени

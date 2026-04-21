@@ -9,6 +9,8 @@ export class CardListServiceService {
   constructor(private http: HttpClient) { }  
 
   getData(apiUrl: string, data: any): Observable<any[]> {
-    return this.http.post<any[]>(apiUrl, data);
+    return this.http.post<any[]>(apiUrl, data, {
+      headers: { 'Content-Type': 'application/json' }
+    });
   }
 }

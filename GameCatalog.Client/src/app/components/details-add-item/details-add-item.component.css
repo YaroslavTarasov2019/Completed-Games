@@ -1,4 +1,11 @@
 /* Контейнер всей страницы */
+h4 {
+  margin: 0 0;
+  text-align: center;
+  color: #007bff;
+  font-size: 20px;
+}
+
 .game-page {
   max-width: 900px;
   margin: 20px auto;
