@@ -11,7 +11,7 @@ export class AppComponent {
   title = 'GameCatalog.Client';
 
   constructor (private themeSwitcherService: ThemeSwitcherService) { 
-    this.themeSwitcherService.applyBrightness();
+    this.themeSwitcherService.setTheme('w');
   }
 
   

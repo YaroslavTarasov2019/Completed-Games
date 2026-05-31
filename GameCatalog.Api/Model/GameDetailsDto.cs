@@ -17,9 +17,6 @@ namespace GameCatalog.Api.Model
         public List<string> gameLanguages { get; set; } = new();
         public List<DLC> dlcs { get; set; } = new();
         public List<Achievement> achievements { get; set; } = new();
-      /*  public List<string> device { get; set; } = new();
-        public List<string> emulator { get; set; } = new();
-        public List<string> version { get; set; } = new();*/
         public List<GameWithPlatform> platform { get; set; } = new();
     }
 }

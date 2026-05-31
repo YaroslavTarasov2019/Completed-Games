@@ -77,8 +77,15 @@ export class CatalogComponent implements OnInit {
     this.isVisible = !this.isVisible;
   }
 
+
+  showCardList = true;
+
   onModeChange() {
-    console.log('Selected mode:', this.selectedMode);
+    this.showCardList = false;
+
+    setTimeout(() => {
+      this.showCardList = true;
+    });
   }
 
   title = 'Catalog';

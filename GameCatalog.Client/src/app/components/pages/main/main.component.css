@@ -1,36 +1,20 @@
-/* ====== Темы ====== */
-.white-body {
-  background-color: #f9f9f9;
-  color: #222;
-  min-height: 100vh;
+.btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
 }
 
-.black-body {
-  background-color: #121212;
-  color: #f1f1f1;
-  min-height: 100vh;
+.btn:hover {
+    background-color: var(--btn-hover);
 }
 
-/* ====== Навигация ====== */
-.white-body .navbar {
-  background-color: #f1f1f1; /* светлый фон */
-  color: #222; /* тёмный текст */
-  border-bottom: 2px solid #ccc;
-}
-
-.black-body .navbar {
-  background-color: #1e1e2f; /* тёмный фон */
-  color: #f1f1f1; /* светлый текст */
-  border-bottom: 2px solid #444;
-}
 
 a.btn,
 button.btn {
-  display: inline-flex; /* ✅ одинаковое поведение */
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 100px; /* или 120px — подбери под общий размер */
+  min-width: 100px;
 }
 
 
@@ -46,12 +30,12 @@ button.btn {
   transition: all 0.3s ease;
   font-size: 14px;
   border: none;
-  min-width: 80px; /* ✅ одинаковая ширина */
+  min-width: 80px;
 }
 
 
 .nav-left {
-  position: relative; /* ✅ теперь подменю будет позиционироваться относительно этого блока */
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -65,7 +49,7 @@ button.btn {
 
 .sub-buttons {
   position: absolute;
-  top: 100%; /* прямо под кнопкой */
+  top: 100%;
   left: 0;
   display: flex;
   flex-direction: column;
@@ -106,44 +90,16 @@ button.btn {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap; /* чтобы на маленьком экране кнопки переносились */
+  flex-wrap: wrap; 
   padding: 10px 20px;
 }
 
-/* ====== Левая и правая часть ====== */
 .nav-left,
 .nav-right {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-}
-
-/* ====== Кнопки ====== */
-.white-body .btn {
-  background-color: #007bff;
-  color: white;
-}
-
-.white-body .btn:hover {
-  background-color: #0056b3;
-}
-
-.white-body .btn:active {
-  background-color: #004085;
-}
-
-.black-body .btn {
-  background-color: #444;
-  color: #f1f1f1;
-}
-
-.black-body .btn:hover {
-  background-color: #666;
-}
-
-.black-body .btn:active {
-  background-color: #333;
 }
 
 .btn {
@@ -165,14 +121,12 @@ button.btn {
   font-size: 13px;
 }
 
-/* ====== Текст пользователя ====== */
 .username {
   margin-left: 15px;
   font-size: 16px;
   font-weight: 500;
 }
 
-/* Кнопка меню (по умолчанию скрыта) */
 .menu-toggle {
   display: none;
   font-size: 22px;
@@ -182,7 +136,6 @@ button.btn {
   padding: 10px;
 }
 
-/* Общий контейнер для меню */
 .nav-content {
   display: flex;
   justify-content: space-between;
@@ -203,7 +156,7 @@ button.btn {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding: 0 12px; /* ✅ одинаковый отступ слева и справа */
+    padding: 0 12px; 
     box-sizing: border-box;
   }
 
@@ -220,8 +173,8 @@ button.btn {
 
   .nav-left {
     
-    padding: 0px 36px 0 0px; /* ✅ добавляем отступ слева и справа */
-    box-sizing: border-box; /* чтобы padding учитывался в width */
+    padding: 0px 36px 0 0px;
+    box-sizing: border-box; 
   }
 
 

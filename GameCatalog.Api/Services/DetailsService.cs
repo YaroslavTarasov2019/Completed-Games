@@ -36,13 +36,8 @@ namespace GameCatalog.Api.Services
 
         public async Task<GameDetailsDto?> GetGameDetailsAsync(int id, int userId)
         {
-            var gameEntity = await _get_One_Repository.FindById_Game_listgame_Async(id);
-            if (gameEntity == null) return null;
-
-            var game = gameEntity;
-            int count = _sum_Repository.Sum_ById_Game_countWalkthrough(id);
-            var gradeY = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4);
-            var gradeD = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3);
+            var game = await _get_One_Repository.FindById_Game_listgame_Async(id);
+            if (game == null) return null;
 
             return new GameDetailsDto
             {
@@ -51,9 +46,9 @@ namespace GameCatalog.Api.Services
                 serie = game!.Serie,
                 year = game!.Year,
                 image = game!.Id,
-                count = count,
-                gradeY = gradeY?.Grade_Value,
-                gradeD = gradeD?.Grade_Value,
+                count = _sum_Repository.Sum_ById_Game_countWalkthrough(id),
+                gradeY = (await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4))?.Grade_Value,
+                gradeD = (await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3))?.Grade_Value,
                 developers = await _get_List_Repository.GetDevelopersById_Game_Async(id),
                 publishers = await _get_List_Repository.GetPublishersById_Game_Async(id),
                 gameLanguages = await _get_List_Repository.GetLanguagesById_Game_Async(id),

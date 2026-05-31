@@ -137,4 +137,18 @@ export class ChangeComponent implements OnInit {
       this.selectedCards = [card];
     }
   }
+
+  isFullName: boolean = false;
+  redrawbord = true;
+
+  NameToFullNameAndBackward() {
+    this.isFullName = !this.isFullName;
+    this.redrawbord = false;
+
+    setTimeout(() => {
+      this.redrawbord = true;
+    });
+
+
+  }
 }

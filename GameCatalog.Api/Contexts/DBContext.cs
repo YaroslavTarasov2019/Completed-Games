@@ -43,37 +43,15 @@ namespace GameCatalog.Api.Contexts
         public DbSet<Note> note { get; set; }
         public DbSet<GameTag> gameTag { get; set; }
 
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //modelBuilder.Entity<GamePlatform>()
-            //    .HasNoKey();
-            
-
-            //modelBuilder.Entity<OwnListGame>()
-            //   .HasNoKey();
+           
         }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    string connectionString = "Server=sql.bsite.net\\MSSQL2016;Database=yaroslav094_;User Id=yaroslav094_;Password=uX2LBe8d76;Pooling=False;Encrypt=True;Trust Server Certificate=True";
-        //    optionsBuilder.UseSqlServer(connectionString);
-        //} 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             string connectionString = "workstation id=yaroslav09.mssql.somee.com;packet size=4096;user id=YaroslavTarasov_SQLLogin_1;pwd=e9GsMDd899;data source=yaroslav09.mssql.somee.com;persist security info=False;initial catalog=yaroslav09;TrustServerCertificate=True";
             optionsBuilder.UseSqlServer(connectionString);
         } 
-    /*    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            string connectionString = "Data Source=YAROSLAV\\MSSQLSERVER01;Initial Catalog=yaroslav094;Integrated Security=True;Pooling=False;Encrypt=True;Trust Server Certificate=True";
-            optionsBuilder.UseSqlServer(connectionString);
-        }
-      */  //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    string connectionString = "server=localhost;user=root;password=ASDFGHJKL12345;database=game";
-        //    optionsBuilder.UseMySql(connectionString, new MariaDbServerVersion(new Version(10, 5, 0)));
-        //}
     }
 }
-

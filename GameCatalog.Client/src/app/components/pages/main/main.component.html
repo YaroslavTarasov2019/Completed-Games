@@ -1,32 +1,59 @@
-<div [ngClass]="brightnessvalue == 'w' ? 'white-body': 'black-body'">
+<div [style.background-color]="theme.background">
   <nav class="navbar">
     <button class="menu-toggle" (click)="isMenuOpen = !isMenuOpen">☰</button>
 
     <div class="nav-content" [ngClass]="{ 'open': isMenuOpen }">
       <div class="nav-left">
-        <a routerLink="home" class="btn">Home</a>
-        <a routerLink="catalog" class="btn">Catalog</a>
-        <a routerLink="diagram" class="btn">Diagram</a>
-        <a routerLink="change" class="btn">Change</a>
-        <a routerLink="statistics" class="btn">Statistics</a>
+        <app-link-to-pages [page]="'home'" [text]="'Home'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'catalog'" [text]="'Catalog'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'diagram'" [text]="'Diagram'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'change'" [text]="'Change'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'statistics'" [text]="'Statistics'" [theme_main]="theme"></app-link-to-pages>
 
         <div class="settings-wrapper"
           (mouseenter)="showSubButtons2 = true"
           (mouseleave)="showSubButtons2 = false">
-          <button class="btn">GOTY</button>
+          <button 
+            class="btn"
+            [ngStyle]="{
+              '--btn-bg': theme.button,
+              '--btn-hover': theme.button_hover,
+              '--btn-text': theme.text_in_button
+            }"
+          >
+            GOTY
+          </button>
           <div class="sub-buttons" *ngIf="showSubButtons2">
-            <a routerLink="byyear" class="btn">By Year</a>
-            <a routerLink="byoneyear" class="btn">By One Year</a>
+            <app-link-to-pages [page]="'byyear'" [text]="'By Year'" [theme_main]="theme"></app-link-to-pages>
+            <app-link-to-pages [page]="'byoneyear'" [text]="'By One Year'" [theme_main]="theme"></app-link-to-pages>
           </div>
         </div>
       </div>
 
       <div class="nav-right">
-        <button class="btn small-btn" (click)="Logout()">Logout</button>
-        <button class="btn small-btn" (click)="Brightness()">
+        <button
+          class="btn small-btn"
+          [ngStyle]="{
+            '--btn-bg': theme.button,
+            '--btn-hover': theme.button_hover,
+            '--btn-text': theme.text_in_button
+          }"
+          (click)="Logout()"
+        >
+          Logout
+        </button>
+        <button
+          class="btn small-btn"
+          [ngStyle]="{
+            '--btn-bg': theme.button,
+            '--btn-hover': theme.button_hover,
+            '--btn-text': theme.text_in_button
+          }"
+          (click)="Brightness()"
+        >
           {{ brightnessvalue }}
         </button>
-        <h3 class="username">Hello, {{ user_name }}</h3>
+        <h3 [style.color]="theme.text" class="username">Hello, {{ user_name }}</h3>
       </div>
     </div>
   </nav>

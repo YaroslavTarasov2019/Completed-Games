@@ -38,6 +38,7 @@ import { DetailsGameHeaderComponent } from './components/details-game-header/det
 import { DetailsInputboxComponent } from './components/details-inputbox/details-inputbox.component';
 import { DetailsTwoBlocksComponent } from './components/details-two-blocks/details-two-blocks.component';
 import { DetailsThreeBlocksComponent } from './components/details-three-blocks/details-three-blocks.component';
+import { LinkToPagesComponent } from './components/pages/main/link-to-pages/link-to-pages.component';
 
 @NgModule({
   declarations: [
@@ -67,7 +68,8 @@ import { DetailsThreeBlocksComponent } from './components/details-three-blocks/d
     DetailsGameHeaderComponent,
     DetailsInputboxComponent,
     DetailsTwoBlocksComponent,
-    DetailsThreeBlocksComponent
+    DetailsThreeBlocksComponent,
+    LinkToPagesComponent
   ],
   imports: [
     BrowserModule,

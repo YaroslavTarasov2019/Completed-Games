@@ -1,4 +1,4 @@
-<div class="wrapper">
+<div *ngIf="pageAmount != 1" class="wrapper">
     <div class="page-button" *ngFor="let i of pages">
         <button [ngClass]="i == pageNumber ? 'flat' : 'default-button'" (click)="goToPage(i)">{{ i }}</button>  
     </div>
@@ -56,7 +56,7 @@
 
 <br>
 
-<div class="wrapper">
+<div *ngIf="pageAmount != 1" class="wrapper">
     <div class="page-button" *ngFor="let i of pages">
         <button [ngClass]="i == pageNumber ? 'flat' : 'default-button'" (click)="goToPage(i)">{{ i }}</button>  
     </div>

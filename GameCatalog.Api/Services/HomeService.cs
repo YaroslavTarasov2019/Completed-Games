@@ -27,7 +27,6 @@ namespace GameCatalog.Api.Services
             if (gameEntity == null) return null;
 
             var game = gameEntity;
-
             var count = await _get_One_Repository.GetById_Game_countWalkthrough_Async(id);
             var gradeY = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4);
             var gradeD = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3);
@@ -47,13 +46,10 @@ namespace GameCatalog.Api.Services
         public async Task<List<WishlistData>> GetGamesinWishList(GetUserIDRequest request)
         {
             List<CatalogModel> entities_all = await _get_List_Repository.GetGamesWithDetailsAsync(request);
-
             var entities = entities_all.OrderBy(e => e.Serie).ThenBy(e => e.Year).ToList();
-
             entities = (from e in entities
                           join g in _get_List_Repository.GetTable_Wishlist_ByPlayer(request.UserId) on e.Id equals g.Id_Game where g.Status == "OPEN"
                           select e).ToList();
-
             return entities.Select(game => new WishlistData
             {
                 Id = game.Id,

@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { CookieHelperService } from '../../../services/cookie/cookie-helper.service';
 import { Router } from '@angular/router';
+import { WHITE_THEME_MAIN } from '../../../../themes/white';
+import { BLACK_THEME_MAIN } from '../../../../themes/black';
+import { CONFUSED_TRAVEL_THEME_MAIN } from '../../../../themes/confused_travel';
+import { THEME_MAIN } from '../../../../themes/theme';
 import { ThemeSwitcherService } from '../../../services/theme-switcher/theme-switcher.service';
 
 @Component({
@@ -10,6 +14,7 @@ import { ThemeSwitcherService } from '../../../services/theme-switcher/theme-swi
   styleUrl: './main.component.css'
 })
 export class MainComponent {
+  theme: THEME_MAIN = WHITE_THEME_MAIN;
 
   user_name: string = "";
 
@@ -20,7 +25,7 @@ export class MainComponent {
 
   constructor (private cookieHelper: CookieHelperService, private router: Router, private themeSwitcherService: ThemeSwitcherService) {
     const userId = this.cookieHelper.getCookie('id_user');
-    const brightness = this.cookieHelper.getCookie('brightness');
+    const brightness = this.cookieHelper.getCookie('theme');
     this.brightnessvalue = brightness ?? 'w'; // если 'w' — белая тема
 
     if (!userId) {
@@ -42,11 +47,18 @@ export class MainComponent {
   Brightness() {
     if (this.brightnessvalue == "w") {
       this.brightnessvalue = "b";
-      this.themeSwitcherService.setBrightness('b');
+      this.theme = BLACK_THEME_MAIN;
+      this.themeSwitcherService.setTheme('b');
     }
     else if (this.brightnessvalue == "b") {
+      this.brightnessvalue = "ct";
+      this.theme = CONFUSED_TRAVEL_THEME_MAIN;
+      this.themeSwitcherService.setTheme('ct');
+    }
+    else if (this.brightnessvalue == "ct") {
       this.brightnessvalue = "w";
-      this.themeSwitcherService.setBrightness('w');
+      this.theme = WHITE_THEME_MAIN;
+      this.themeSwitcherService.setTheme('w');
     }
 
   }

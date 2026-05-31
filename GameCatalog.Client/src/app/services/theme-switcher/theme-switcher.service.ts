@@ -1,31 +1,31 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 import { CookieHelperService } from '../cookie/cookie-helper.service';
+
+type Theme = 'b' | 'w' | 'ct';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeSwitcherService {
 
-  constructor(private cookieHelper: CookieHelperService) { }
+  private themeSubject: BehaviorSubject<Theme>;
 
+  theme$;
 
-  applyBrightness(): void {
-    const brightness = this.cookieHelper.getCookie('brightness');
-    if (brightness === 'b') {
-      document.body.classList.add('black-body');
-      document.body.classList.remove('white-body');
-    } else {
-      document.body.classList.add('white-body');
-      document.body.classList.remove('black-body');
-    }
+  constructor(private cookieHelper: CookieHelperService) {
+    const saved = (this.cookieHelper.getCookie('theme') as Theme) || 'w';
+
+    this.themeSubject = new BehaviorSubject<Theme>(saved);
+    this.theme$ = this.themeSubject.asObservable();
   }
 
-   setBrightness(value: 'b' | 'w'): void {
-    this.cookieHelper.setCookie('brightness', value);
-    this.applyBrightness();
+  setTheme(value: Theme): void {
+    this.cookieHelper.setCookie('theme', value);
+    this.themeSubject.next(value); 
   }
 
-  getBrightness(): 'b' | 'w' {
-    return this.cookieHelper.getCookie('brightness') as 'b' | 'w' || 'w';
+  getTheme(): Theme {
+    return this.themeSubject.value;
   }
 }

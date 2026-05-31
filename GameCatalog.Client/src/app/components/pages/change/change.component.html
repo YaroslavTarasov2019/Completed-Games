@@ -2,39 +2,41 @@
 
 
 <app-content-block>
-<div *ngIf="isMobile">
-  <p>Сравнение доступно только на ПК (экран слишком маленький).</p>
-</div>
+  <div *ngIf="isMobile">
+    <p>Сравнение доступно только на ПК (экран слишком маленький).</p>
+  </div>
 
-<div *ngIf="!isMobile">
-  <button (click)="applyChanges()">Применить</button>
-  <br>
-  <br>
-  <input type="text" [(ngModel)]="group_name">
-  <button (click)="groupGames()">Group games</button>
-  <div class="board">
-    <div *ngFor="let line of lines; let i = index" class="line">
-      <h3>{{ i + 1 }}</h3>
-      <div
-        cdkDropList
-        [id]="'line-' + (i + 1)"
-        [cdkDropListData]="line"
-        [cdkDropListConnectedTo]="getConnectedListIds(i)"
-        (cdkDropListDropped)="drop($event)"
-        class="drop-zone"
-      >
-        <div class="tooltip-container"
-          *ngFor="let card of line"
-          cdkDrag
-          class="card"
-          [class.selected]="selectedCards.includes(card)"
-          [ngStyle]="{ 'background-color': card.line === card.line_new ? 'lightblue' : 'orange' }"
-          (click)="onCardClick(card, $event)">
-          {{ card.name }}
+  <div *ngIf="!isMobile">
+    <button (click)="applyChanges()">Применить</button>
+    <br>
+    <br>
+    <input type="text" [(ngModel)]="group_name">
+    <button (click)="groupGames()">Group games</button>
+    <br><br>
+    <button (click)="NameToFullNameAndBackward()">Name - FullName</button>
+    <div class="board">
+      <div *ngFor="let line of lines; let i = index" class="line">
+        <h3>{{ i + 1 }}</h3>
+        
+        <div
+          cdkDropList
+          [id]="'line-' + (i + 1)"
+          [cdkDropListData]="line"
+          [cdkDropListConnectedTo]="getConnectedListIds(i)"
+          (cdkDropListDropped)="drop($event)"
+          class="drop-zone"
+        >
+          <div class="tooltip-container"
+            *ngFor="let card of line"
+            cdkDrag
+            class="card"
+            [class.selected]="selectedCards.includes(card)"
+            [ngStyle]="{ 'background-color': card.line === card.line_new ? 'lightblue' : 'orange' }"
+            (click)="onCardClick(card, $event)">
+            {{ isFullName ? card.fullname : card.name }}
+          </div>
         </div>
       </div>
     </div>
   </div>
-  
-</div>
 </app-content-block>

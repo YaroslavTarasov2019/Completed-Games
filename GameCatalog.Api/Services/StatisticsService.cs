@@ -23,53 +23,40 @@ namespace GameCatalog.Api.Services
 
         public int AverageAmountMoneyOnGamesByPlayer(int userId)
         {
-            int count_game = _get_Count_Repository.GetCount_own_ByPlayer(userId);
-            double sum_game = _sum_Repository.Sum_own_price_ByPlayer(userId);
-            if (count_game > 0)
-            {
-                return Convert.ToInt32(sum_game / count_game);
-            }
-            return 0;
+            return Check_and_return(_get_Count_Repository.GetCount_own_ByPlayer(userId), _sum_Repository.Sum_own_price_ByPlayer(userId));
         }
 
         public int AverageAmountMoneyOnGamesByPlayerandShop(int userId, int shop)
         {
-            int count_game = _get_Count_Repository.GetCount_own_ByPlayerandShop(userId, shop);
-            double sum_game = _sum_Repository.Sum_own_price_ByPlayerandShop(userId, shop);
-            if (count_game > 0)
-            {
-                return Convert.ToInt32(sum_game / count_game);
-            }
-            return 0;
+            return Check_and_return(_get_Count_Repository.GetCount_own_ByPlayerandShop(userId, shop), _sum_Repository.Sum_own_price_ByPlayerandShop(userId, shop));
         }
 
         public int AmountofDifferentGamesDoneByPlayer(int userId)
         {
-            int count_game = _get_Count_Repository.GetCountDoneDifferentGamesByPlayer(userId);
-            if (count_game > 0)
-            {
-                return count_game;
-            }
-            return 0;
+            return Check_and_return(_get_Count_Repository.GetCountDoneDifferentGamesByPlayer(userId));
         }
 
         public int AmountofDifferentGamesDoneByAllPlayers()
         {
-            int count_game = _get_Count_Repository.GetCountDoneDifferentGamesByAllPlayers();
-            if (count_game > 0)
-            {
-                return count_game;
-            }
-            return 0;
+            return Check_and_return(_get_Count_Repository.GetCountDoneDifferentGamesByAllPlayers());
         }
 
         public int AmountofWalkthrough()
         {
-            int count_game = _sum_Repository.Sum_walkthrough_count();
+            return Check_and_return(_sum_Repository.Sum_walkthrough_count());
+        }
+
+        private int Check_and_return(int count_game)
+        {
             if (count_game > 0)
-            {
-                return count_game;
-            }
+                return count_game;      
+            return 0;
+        }
+
+        private int Check_and_return(int count_game, double sum_game)
+        {
+            if (count_game > 0)
+                return Convert.ToInt32(sum_game / count_game);        
             return 0;
         }
     }
