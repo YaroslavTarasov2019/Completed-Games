@@ -335,21 +335,34 @@ namespace GameCatalog.Api.Repository
 
         public async Task<List<CatalogModel>> GetReplayGames_Async(int player)
         {
-            return await (from listgame in _context.listgame
-                          join details in _context.countWalkthrough on listgame.Id equals details.Id_Game
-                          join details2 in _context.grade on listgame.Id equals details2.Id_Game
-                          join details3 in _context.wannaReplayGame on listgame.Id equals details3.Id_Game
-                          where details2.Player == player && details2.Grade_Value > 0
-                          && details3.Status == "OPEN" && details3.Player == player
-                          select new CatalogModel
-                          {
-                              Id = listgame.Id,
-                              Name = listgame.Name,
-                              ImagePath = listgame.Id,
-                              Serie = listgame.Serie,
-                              Year = listgame.Year,
-                              Count = details.Value
-                          }).ToListAsync();
+            return await _context.listgame
+                .Where(g =>
+                    _context.grade.Any(gr =>
+                        gr.Id_Game == g.Id &&
+                        gr.Player == player &&
+                        gr.Grade_Value > 0
+                    )
+                    &&
+                    _context.wannaReplayGame.Any(w =>
+                        w.Id_Game == g.Id &&
+                        w.Player == player &&
+                        w.Status == "OPEN"
+                    )
+                )
+                .Select(g => new CatalogModel
+                {
+                    Id = g.Id,
+                    Name = g.Name,
+                    ImagePath = g.Id,
+                    Serie = g.Serie,
+                    Year = g.Year,
+
+                    Count = _context.countWalkthrough
+                        .Where(c => c.Id_Game == g.Id)
+                        .Select(c => c.Value)
+                        .FirstOrDefault()
+                })
+                .ToListAsync();
         }
 
         public async Task<IEnumerable<Card>> GetCardsForChange_Async(int player)

@@ -29,11 +29,13 @@ export class CardListComponent implements OnInit {
 
   bgColor = 'white';
 
-  amountGamesOnPage: number = 60;
+  amountGamesOnPage: number = 90;
   pageNumber: number = 1;
   pageAmount: number = 0;
   pages: number[] = [];
   isBrowser: boolean;
+
+  startPageNumber: number = 1;
 
   public allGames: Game[] = [];
   public selectGames: Game[] = [];
@@ -56,7 +58,7 @@ export class CardListComponent implements OnInit {
   getData2(): void {
     this.cardListService.getData(`${environment.apiUrl}/${this.controller}/${this.method}`, this.data).subscribe(
       (response) => {
-        this.allGames = response.map(item => new Game(item.id, item.name, item.serie, item.year, item.image, item.count, item.grade,
+        this.allGames = response.map(item => new Game(item.id, item.name, item.serie, item.year, item.id, item.count, item.grade,
           item.epic, item.steam, item.uplay ));
         this.selectGames = this.allGames;
         this.games = this.selectGames.slice(0, this.amountGamesOnPage);
@@ -64,6 +66,7 @@ export class CardListComponent implements OnInit {
         this.pages = Array.from({ length: this.pageAmount }, (_, index) => index + 1);
         if (this.countReloads > 0)
           this.applyFilters();
+        this.goToPage(this.startPageNumber);
       },
       (error) => {
         console.error('Error fetching data', error);
@@ -124,34 +127,5 @@ export class CardListComponent implements OnInit {
     this.games = this.selectGames.slice(0, this.amountGamesOnPage);
   }
 
-  getGradient(oneitem: any, field: string): string {
-    return oneitem[field] > 0 ? "#3bf35aff" : "#d8d8d8";
-  }
-
-  getColor(oneitem: any, field: string): string {
-    return oneitem[field] ? "#3bf35aff" : "#d8d8d8";
-  }
-
-  getColor1(oneitem: any, field: string): string {
-    return oneitem[field] ? "#212121" : "#d8d8d8";
-  }
-
-  getColor2(oneitem: any, field: string): string {
-    return oneitem[field] ? "#031a3e" : "#d8d8d8";
-  }
-
-  getColor3(oneitem: any, field: string): string {
-    return oneitem[field] ? "#1d5a7c" : "#d8d8d8";
-  }
-
-
   title = 'aspgameang.client';
-
-  flipState: { [id: number]: boolean } = {};
-
-  toggleFlip(item: Game) {
-    this.flipState[item.id] = !this.flipState[item.id];
-  }
-
-
 }

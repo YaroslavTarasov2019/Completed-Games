@@ -18,5 +18,8 @@ namespace GameCatalog.Api.Interfaces.Repository
         WishList Get_wishList_ById_GameandPlayerandStatus(int id_game, int player, string status);
         Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_Async(int id_game);
         CommentForGame Get_commentforgame_ById_GameandPlayer(int id_game, int player);
+
+        Task Fire_games_from_group(int id_group);
+        Task Delete_Group(int id_group);
     }
 }

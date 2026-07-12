@@ -29,6 +29,13 @@ namespace GameCatalog.Api.Controllers
             return Ok();
         }
 
+        [HttpPost("delete-group")]
+        public async Task<ActionResult> DeleteGroup([FromBody] GroupIDRequest request)
+        {
+            await _changeService.DeleteGroup(request);
+            return Ok();
+        }
+
         [HttpPut("update-cards")]
         public async Task<IActionResult> UpdateCards([FromBody] List<Card> cards)
         {

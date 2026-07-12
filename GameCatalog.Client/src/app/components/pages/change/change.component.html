@@ -13,6 +13,8 @@
     <input type="text" [(ngModel)]="group_name">
     <button (click)="groupGames()">Group games</button>
     <br><br>
+    <button (click)="destroyGroup()">Destroy group</button>
+    <br><br>
     <button (click)="NameToFullNameAndBackward()">Name - FullName</button>
     <div class="board">
       <div *ngFor="let line of lines; let i = index" class="line">

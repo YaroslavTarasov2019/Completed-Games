@@ -32,6 +32,6 @@ export const WHITE_THEME_MAIN: THEME_MAIN = {
 };
 
 export const WHITE_THEME_BREADCRUMBS: THEME_BREADCRUMBS = {
-    background: '#ff0000',
+    background: '#aba9a9',
     text_with_link: '#343434'
 };

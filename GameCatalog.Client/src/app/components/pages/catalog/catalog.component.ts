@@ -77,7 +77,6 @@ export class CatalogComponent implements OnInit {
     this.isVisible = !this.isVisible;
   }
 
-
   showCardList = true;
 
   onModeChange() {

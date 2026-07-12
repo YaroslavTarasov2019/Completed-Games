@@ -7,47 +7,16 @@
 <br>
 
 <div class="container">
-  <div class="flip-card" *ngFor="let oneitem of games" (click)="toggleFlip(oneitem)">
-    <div class="flip-card-inner" [class.flipped]="flipState[oneitem.id]">
-        <div class="flip-card-front">
-            <div class="image-wrapper">
-                <img 
-                    [src]="'http://yaroslav09.somee.com/static/' + oneitem.image + '.jpg'"
-                    [alt]="oneitem.name"
-                    (error)="oneitem.image = '0'"
-                >
-                
-                <div class="no-image-text" *ngIf="oneitem.image === '0'">
-                    {{ oneitem.name }}
-                </div>
-            </div>
-
-        </div>
-
-        <div class="flip-card-back">
-            <h4 class="scroll-text">
-                <span>{{ oneitem.name }}</span>
-            </h4>
-
-            <div class="color-row">
-                <div class="color-block" [style.background]="getColor(oneitem, 'grade')"></div>
-            </div>
-
-            <div class="color-row">
-                <div class="color-block" [style.background]="getColor1(oneitem, 'epic')"></div>
-                <div class="color-block" [style.background]="getColor2(oneitem, 'steam')"></div>
-                <div class="color-block" [style.background]="getColor3(oneitem, 'uplay')"></div>
-            </div>
-
-            <div class="color-row">
-                <div class="color-block" [style.background]="getColor1(oneitem, 'epic')"></div>
-                <div class="color-block" [style.background]="getColor2(oneitem, 'steam')"></div>
-                <div class="color-block" [style.background]="getColor3(oneitem, 'uplay')"></div>
-            </div>
-
-            <button class="more-btn" (click)="goToSecondComponent(oneitem.id); $event.stopPropagation()">
-                More
-            </button>
+  <div class="flip-card" *ngFor="let oneitem of games" (click)="goToSecondComponent(oneitem.id); $event.stopPropagation()">
+    <div class="image-wrapper">
+        <img 
+            [src]="'http://yaroslav09.somee.com/static/' + oneitem.image + '.jpg'"
+            [alt]="oneitem.name"
+            (error)="oneitem.image = '0'"
+        >
+        
+        <div class="no-image-text" *ngIf="oneitem.image === '0'">
+            {{ oneitem.name }}
         </div>
     </div>
   </div>

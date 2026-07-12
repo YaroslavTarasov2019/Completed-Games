@@ -8,5 +8,6 @@ namespace GameCatalog.Api.Interfaces.Services
         Task UpdateCardsAsync(List<Card> cards);
 
         Task CreateGroup(GetGroupGames request);
+        Task DeleteGroup(GroupIDRequest request);
     }
 }

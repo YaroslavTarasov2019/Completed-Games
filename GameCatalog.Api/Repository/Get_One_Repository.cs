@@ -103,5 +103,40 @@ namespace GameCatalog.Api.Repository
                         };
             return await query.ToListAsync();
         }
+
+
+
+
+
+
+
+        // Move to new file
+        public async Task Fire_games_from_group(int id_group)
+        {
+            var group = await _context.customRatingGroupListGame
+                .Where(u => u.CustomRatingGroupId == id_group)
+                .ToListAsync();
+
+            if (group == null)
+                return; // или throw
+
+            _context.RemoveRange(group);
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task Delete_Group(int id_group)
+        {
+            var group = await _context.customRatingGroup
+                .Where(u => u.ID == id_group)
+                .FirstOrDefaultAsync();
+
+            if (group == null)
+                return; // или throw
+
+            _context.Remove(group);
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

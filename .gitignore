@@ -7,3 +7,6 @@ GameCatalog.Client/dist/
 GameCatalog.Api/wwwroot/StaticFiles/*
 !GameCatalog.Api/wwwroot/StaticFiles/0.jpg
 
+
+GameCatalog.Mobile
+GameCatalog.CLI

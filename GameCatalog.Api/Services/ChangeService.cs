@@ -39,6 +39,13 @@ namespace GameCatalog.Api.Services
             return Task.CompletedTask;
         }
 
+        public async Task DeleteGroup(GroupIDRequest request)
+        {
+            await _get_One_Repository.Fire_games_from_group(request.GroupId);
+            await _get_One_Repository.Delete_Group(request.GroupId);
+            
+        }
+
         public async Task UpdateCardsAsync(List<Card> cards)
         {
             if (cards == null || cards.Count == 0)

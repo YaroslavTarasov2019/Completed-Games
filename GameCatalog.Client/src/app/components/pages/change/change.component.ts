@@ -115,6 +115,22 @@ export class ChangeComponent implements OnInit {
     }    
   }
 
+  destroyGroup() {
+    if (this.selectedCards.length == 1 && this.selectedCards[0].id_Game < 0)
+    {
+      const data = { GroupId: this.selectedCards[0].id_Game * -1 };
+
+      this.http.post(this.apiUrl + "/delete-group", data).subscribe(
+        response => {
+          console.log('Успешно:', response);
+        },
+        error => {
+          console.error('Ошибка:', error);
+        }
+      );
+    }
+  }
+
   onCardClick(card: Card, event: MouseEvent) {
     card.name = card.fullname;
     
@@ -133,8 +149,10 @@ export class ChangeComponent implements OnInit {
       } else {
         this.selectedCards.splice(index, 1);
       }
+      console.log(this.selectedCards);
     } else {
       this.selectedCards = [card];
+      console.log(this.selectedCards);
     }
   }
 

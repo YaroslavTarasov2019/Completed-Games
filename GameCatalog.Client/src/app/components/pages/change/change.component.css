@@ -1,6 +1,6 @@
 .board {
   display: grid;
-  grid-template-columns: repeat(8, 1fr); /* 8 равных колонок */
+  grid-template-columns: repeat(8, 1fr);
   gap: 5px;
   width: 100%;
 }
@@ -13,7 +13,7 @@
   gap: 5px;
   min-height: 300px;
   box-sizing: border-box;
-  overflow-y: auto; /* скролл, если карточек много */
+  overflow-y: auto; 
 }
 
 .card {
@@ -22,7 +22,7 @@
   font-size: 11px;
   border-radius: 5px;
   cursor: grab;
-  word-wrap: break-word; /* текст не растягивает */
+  word-wrap: break-word; 
 }
 
 .card.selected {

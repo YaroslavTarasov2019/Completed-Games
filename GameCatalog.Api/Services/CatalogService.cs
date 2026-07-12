@@ -23,7 +23,6 @@ namespace GameCatalog.Api.Services
                 Name = game.Name,
                 Serie = game.Serie,
                 Year = game.Year,
-                Image = game.Id,
                 Count = game.Count,
                 Epic = true ? game.Epic == "+": false,
                 Steam = true ? game.Steam == "+" : false,
