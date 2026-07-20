@@ -20,5 +20,11 @@ namespace GameCatalog.Api.Controllers
         {
             return Ok(await _catalogService.GetGamesAsync(data));
         }
+
+        [HttpPost("get-games-light")]
+        public async Task<ActionResult<IEnumerable<string>>> GetGamesLight([FromBody] GetUserIDRequest data)
+        {
+            return Ok(await _catalogService.GetGamesLightAsync(data));
+        }
     }
 }
