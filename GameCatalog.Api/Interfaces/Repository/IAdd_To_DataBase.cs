@@ -7,7 +7,7 @@ namespace GameCatalog.Api.Interfaces.Repository
     public interface IAdd_To_DataBase
     {
         void Add<TEntity>(TEntity entity) where TEntity : class;
-        void Add_To(MyModel model);
+        void Add_To(TableRow model);
 
         void Add_To_commentforgame(int id_game, int player, string text, DateTime created_at, DateTime updated_at);
         

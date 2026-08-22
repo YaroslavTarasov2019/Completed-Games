@@ -16,9 +16,9 @@ namespace GameCatalog.Api.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] UserLoginData model)
+        public IActionResult Login([FromBody] UserLoginData model)
         {
-            var result = await _authService.LoginAsync(model);
+            var result = _authService.Login(model);
             if (result == null)
                 return BadRequest(new { message = "Error" });
 

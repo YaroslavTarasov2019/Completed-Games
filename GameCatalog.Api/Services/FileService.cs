@@ -15,7 +15,7 @@ namespace GameCatalog.Api.Services
             _get_List_Repository = get_List_Repository;
             _staticFilesRoot = Path.Combine(env.WebRootPath, "StaticFiles");
         }
-
+/*
         public static void ResizeAndCompressImage(string inputPath, string outputPath, int width = 928, int height = 522, long quality = 80L)
         {
             using var original = Image.FromFile(inputPath);
@@ -74,5 +74,6 @@ namespace GameCatalog.Api.Services
 
             return listofimage.Count;
         }
+        */
     }
 }

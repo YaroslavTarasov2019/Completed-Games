@@ -41,14 +41,15 @@ namespace GameCatalog.Api.Interfaces.Repository
         void Update_grade_ById_Game(Grade grade, int Id_Game);
         void Update_grade_ByPlayer(Grade grade, int Player);
         void Update_grade_ByGrade_Value(Grade grade, int Grade_Value);
+        Task Update_grade_ByGrade_Value_Async(Grade grade, int Grade_Value);
 
         void Update_importantword_ByWord(ImportantWord importantWord, string Word);
 
         void Update_language_ByName(Language language, string Name);
 
-        void Update_listgame_ByName(ListGame listGame, string Name);
-        void Update_listgame_BySerie(ListGame listGame, int Serie);
-        void Update_listgame_ByYear(ListGame listGame, int Year);
+        void Update_game_ByName(Game Game, string Name);
+        void Update_game_BySerie(Game Game, int Serie);
+        void Update_game_ByYear(Game Game, int Year);
 
         void Update_own_ByGame(Own own, string Game);
         void Update_own_ByShop(Own own, int Shop);

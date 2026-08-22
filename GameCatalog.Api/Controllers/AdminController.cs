@@ -82,7 +82,7 @@ namespace GameCatalog.Api.Controllers
             List<IDictionary<string, object>> a18 = _genericTableRepository.GetTable<ImageFile>();
             List<IDictionary<string, object>> a19 = _genericTableRepository.GetTable<ImportantWord>();
             List<IDictionary<string, object>> a20 = _genericTableRepository.GetTable<Language>();
-            List<IDictionary<string, object>> a21 = _genericTableRepository.GetTable<ListGame>();
+            List<IDictionary<string, object>> a21 = _genericTableRepository.GetTable<Game>();
             List<IDictionary<string, object>> a22 = _genericTableRepository.GetTable<Note>();
             List<IDictionary<string, object>> a23 = _genericTableRepository.GetTable<Own>();
             List<IDictionary<string, object>> a24 = _genericTableRepository.GetTable<OwnListGame>();

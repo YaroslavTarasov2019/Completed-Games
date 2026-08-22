@@ -26,17 +26,18 @@ namespace GameCatalog.Api.Services
 
         public void AddDeveloperToGame(SubmitDeveloperDto data)
         {
-            _add_To_DataBase.Add_To(new MyModel { Table= "developerandpublisher", Value1= data.GameId.ToString(), Value2= 1.ToString(), Value3= data.NewDeveloperId.ToString(), Value4= null, Value5= null, Value6= null });
+            _add_To_DataBase.Add_To(new TableRow { Table= "developerandpublisher", Value1= data.GameId.ToString(), Value2= 1.ToString(), Value3= data.NewDeveloperId.ToString(), Value4= null, Value5= null, Value6= null });
         }
 
         public void AddPublisherToGame(SubmitPublisherDto data)
         {
-            _add_To_DataBase.Add_To(new MyModel { Table= "developerandpublisher", Value1= data.GameId.ToString(), Value2= 2.ToString(), Value3= data.NewPublisherId.ToString(), Value4= null, Value5= null, Value6= null } );
+            _add_To_DataBase.Add_To(new TableRow { Table= "developerandpublisher", Value1= data.GameId.ToString(), Value2= 2.ToString(), Value3= data.NewPublisherId.ToString(), Value4= null, Value5= null, Value6= null } );
         }
 
         public async Task<GameDetailsDto?> GetGameDetailsAsync(int id, int userId)
         {
-            var game = await _get_One_Repository.FindById_Game_listgame_Async(id);
+
+            var game = await _get_One_Repository.FindById_Game_game_Async(id);
             if (game == null) return null;
 
             return new GameDetailsDto
@@ -47,8 +48,8 @@ namespace GameCatalog.Api.Services
                 year = game!.Year,
                 image = game!.Id,
                 count = _sum_Repository.Sum_ById_Game_countWalkthrough(id),
-                gradeY = (await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4))?.Grade_Value,
-                gradeD = (await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3))?.Grade_Value,
+                gradeY = (await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 2))?.Grade_Value ?? 0,
+                gradeD = (await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 1))?.Grade_Value ?? 0,
                 developers = await _get_List_Repository.GetDevelopersById_Game_Async(id),
                 publishers = await _get_List_Repository.GetPublishersById_Game_Async(id),
                 gameLanguages = await _get_List_Repository.GetLanguagesById_Game_Async(id),
@@ -58,24 +59,29 @@ namespace GameCatalog.Api.Services
             };
         }
 
+        public void Add_grade(int game_id, int grade, int playerId)
+        {
+            _add_To_DataBase.Add_To(new TableRow { Table= "grade", Value1= game_id.ToString(), Value2= playerId.ToString(), Value3= grade.ToString(), Value4= null, Value5= null, Value6= null });
+        }
+
         public void SubmitNewLanguage(SubmitLanguageDto data)
         {
-            _add_To_DataBase.Add_To(new MyModel { Table= "gamelanguage", Value1= data.GameId.ToString(), Value2= data.NewLanguageId.ToString(), Value3= null, Value4= null, Value5= null, Value6= null });
+            _add_To_DataBase.Add_To(new TableRow { Table= "gamelanguage", Value1= data.GameId.ToString(), Value2= data.NewLanguageId.ToString(), Value3= null, Value4= null, Value5= null, Value6= null });
         }
 
         public void SubmitNewPlatform(SubmitPlatformDto data)
         {
-            _add_To_DataBase.Add_To(new MyModel { Table= "gameplatform", Value1= data.GameId.ToString(), Value2= data.NewPlatformId.ToString(), Value3= null, Value4= null, Value5= null, Value6= null });
+            _add_To_DataBase.Add_To(new TableRow { Table= "gameplatform", Value1= data.GameId.ToString(), Value2= data.NewPlatformId.ToString(), Value3= null, Value4= null, Value5= null, Value6= null });
         }
 
         public void SubmitNewDLC(SubmitDLCDto data)
         {
-            _add_To_DataBase.Add_To(new MyModel { Table= "dlc", Value1= data.GameId.ToString(), Value2= data.UserId.ToString(), Value3= data.Value.ToString(), Value4= 1.ToString(), Value5= null, Value6= null } );
+            _add_To_DataBase.Add_To(new TableRow { Table= "dlc", Value1= data.GameId.ToString(), Value2= data.UserId.ToString(), Value3= data.Value.ToString(), Value4= 1.ToString(), Value5= null, Value6= null } );
         }
 
         public void SubmitNewAchievement(SubmitAchievementDto data)
         {
-            _add_To_DataBase.Add_To(new MyModel { Table= "achievement", Value1= data.GameId.ToString(), Value2= data.UserId.ToString(), Value3= data.Value.ToString(), Value4= null, Value5= null, Value6= null });
+            _add_To_DataBase.Add_To(new TableRow { Table= "achievement", Value1= data.GameId.ToString(), Value2= data.UserId.ToString(), Value3= data.Value.ToString(), Value4= null, Value5= null, Value6= null });
         }
 
         public void SubmitNewCommentForGame(SubmitCommentForGameDto data)

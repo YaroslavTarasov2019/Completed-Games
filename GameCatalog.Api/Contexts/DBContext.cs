@@ -6,7 +6,7 @@ namespace GameCatalog.Api.Contexts
     public class DBContext : DbContext
     {
         public DbSet<Achievement> achievement { get; set; }
-        public DbSet<ListGame> listgame { get; set; }
+        public DbSet<Game> game { get; set; }
         public DbSet<Country> country { get; set; }
         public DbSet<Company> company { get; set; }
         public DbSet<Setting> setting { get; set; }
@@ -26,10 +26,7 @@ namespace GameCatalog.Api.Contexts
         public DbSet<WannaReplayGame> wannaReplayGame { get; set; }
         public DbSet<WishList> wishList { get; set; }
         public DbSet<GameOfTheYear> gameOfTheYear { get; set; }
-        public DbSet<ImageFile> imageFile { get; set; }
         public DbSet<Abbreviation> abbreviation { get; set; }
-        public DbSet<CustomGroup> customGroup { get; set; }
-        public DbSet<CustomGroupListGameTierList> customGroupListGameTierList { get; set; }
         public DbSet<CustomRatingGroup> customRatingGroup { get; set; }
         public DbSet<CustomRatingGroupListGame> customRatingGroupListGame { get; set; }
         public DbSet<CommentForGame> commentForGame { get; set; }

@@ -16,11 +16,11 @@ namespace GameCatalog.Api.Controllers
         }
 
         [HttpPost("submitNewTableData")]
-        public IActionResult SubmitNewTableData([FromBody] MyModel data)
+        public IActionResult SubmitNewTableData([FromBody] TableRowDto data)
         {
             if (ModelState.IsValid)
             {
-                _tableService.AddRowDB(data);
+                _tableService.AddRowDB(new TableRow { Table = data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = data.Value4, Value5 = data.Value5, Value6 = data.Value6 });
                 return Ok(new { message = "Данные успешно получены!" });
             }
             return BadRequest("Некорректные данные.");

@@ -1,11 +1,13 @@
-﻿using Microsoft.Extensions.FileProviders;
-using GameCatalog.Api.Contexts;
+﻿using GameCatalog.Api.Contexts;
+using GameCatalog.Api.Interfaces.Queries;
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Interfaces.Utility;
 using GameCatalog.Api.Repository;
 using GameCatalog.Api.Services;
 using GameCatalog.Api.Utility;
+using GameCatalog.Api.Queries;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +36,11 @@ builder.Services.AddScoped<IUpdate_Repository, Update_Repository>();
 builder.Services.AddScoped<IUpdate_Many_Repository, Update_Many_Repository>();
 builder.Services.AddScoped<ISum_Repository, Sum_Repository>();
 builder.Services.AddScoped<IGenericTableRepository, GenericTableRepository>();
+
+
+builder.Services.AddScoped<IGroupBy_func, GroupBy_func>();
+builder.Services.AddScoped<ISelect_func, Select_func>();
+builder.Services.AddScoped<IWhere_func, Where_func>();
 
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();

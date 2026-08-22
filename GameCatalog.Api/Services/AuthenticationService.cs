@@ -12,8 +12,8 @@ namespace GameCatalog.Api.Services
 
         private Dictionary<string, List<string>> userData = new Dictionary<string, List<string>>()
         {
-            { "Yaroslav", new List<string> { "101010", "4" } },
-            { "Denys", new List<string> { "111111", "3" } }
+            { "Yaroslav", new List<string> { "101010", "2" } },
+            { "Denys", new List<string> { "111111", "1" } }
         };
 
         public AuthenticationService()
@@ -21,12 +21,12 @@ namespace GameCatalog.Api.Services
             
         }
 
-        public async Task<int?> LoginAsync(UserLoginData model)
+        public int? Login(UserLoginData model)
         {
             foreach (var pair in userData)
                 if (pair.Key == model.Email && pair.Value[0] == model.Password)
                     return Convert.ToInt32(pair.Value[1]);
-                
+
             return null;
         }
     }

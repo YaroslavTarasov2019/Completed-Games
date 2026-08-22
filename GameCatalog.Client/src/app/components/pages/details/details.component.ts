@@ -25,7 +25,7 @@ export class DetailsComponent implements OnInit {
   private apiUrl = `${environment.apiUrl}/Details`;
   userId: number = -1;
 
-  adminId: number = 4;
+  adminId: number = 2;
 
   constructor(private cookieHelper: CookieHelperService, private router: Router, private route: ActivatedRoute, private http: HttpClient, private detailsService: DetailsService) { 
     const userId = this.cookieHelper.getCookie('id_user');
@@ -90,14 +90,6 @@ export class DetailsComponent implements OnInit {
         console.error('Error fetching game details', error);
       }
     );*/
-
-    this.http.post(`${this.apiUrl}/game-details`, { id }, {
-      observe: 'response',
-      responseType: 'text'
-    }).subscribe(res => {
-      console.log("STATUS:", res.status);
-      console.log("BODY:", res.body);
-    });
 
     this.http.post<GameInDetail>(`${this.apiUrl}/game-details`, {
       id: id,

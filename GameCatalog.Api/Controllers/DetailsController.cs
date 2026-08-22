@@ -235,9 +235,12 @@ namespace GameCatalog.Api.Controllers
         {
             var game = _detailsService.GetOne_grade_ById_GameandPlayer(id, player);
             if (game == null)
-                return NotFound();
+                _detailsService.Add_grade(id, grade, player);
+            else
+            {
+                _detailsService.Update_grade_Grade_Value(game, grade);
+            }
             
-            _detailsService.Update_grade_Grade_Value(game, grade);
             return Ok(new { message = "Операция успешно выполнена" });
         }
 

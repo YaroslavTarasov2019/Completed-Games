@@ -2,7 +2,7 @@
 
 namespace GameCatalog.Api.DataBaseModel
 {
-    public class ListGame
+    public class Game
     {
         [Key]
         public int Id { get; set; }

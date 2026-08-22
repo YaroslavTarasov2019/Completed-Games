@@ -49,8 +49,8 @@ namespace GameCatalog.Api.Utility
 		{
             return new List<DataPoint>()
             {
-                new DataPoint("Yaroslav", _get_Count_Repository.GetCountGamesForGradeByPlayer(4), 0),
-                new DataPoint("Denys", _get_Count_Repository.GetCountGamesForGradeByPlayer(3), 0)
+                new DataPoint("Yaroslav", _get_Count_Repository.GetCountGamesForGradeByPlayer(2), 0),
+                new DataPoint("Denys", _get_Count_Repository.GetCountGamesForGradeByPlayer(1), 0)
             };
         }
 
@@ -100,7 +100,7 @@ namespace GameCatalog.Api.Utility
 		public List<DataPoint> Diagram_Serie_Count()
 		{
 			List<DataPoint> x = new List<DataPoint>();			
-			var listgame = _get_List_Repository.GetTable_listgame();
+			var listgame = _get_List_Repository.GetTable_game();
 			int count = _get_Count_Repository.GetCount_serie();
 
 			for (int i = 1; i < count; i++)

@@ -161,6 +161,12 @@ namespace GameCatalog.Api.Repository
             _context.SaveChanges();
         }
 
+        public async Task Update_grade_ByGrade_Value_Async(Grade grade, int Grade_Value)
+        {
+            grade.Grade_Value = Grade_Value;
+            await _context.SaveChangesAsync();
+        }
+
         public void Update_importantword_ByWord(ImportantWord importantWord, string Word)
         {
             importantWord.Word = Word;
@@ -173,19 +179,19 @@ namespace GameCatalog.Api.Repository
             _context.SaveChanges();
         }
 
-        public void Update_listgame_ByName(ListGame listGame, string Name)
+        public void Update_game_ByName(Game game, string Name)
         {
-            listGame.Name = Name;
+            game.Name = Name;
             _context.SaveChanges();
         }
-        public void Update_listgame_BySerie(ListGame listGame, int Serie)
+        public void Update_game_BySerie(Game game, int Serie)
         {
-            listGame.Serie = Serie;
+            game.Serie = Serie;
             _context.SaveChanges();
         }
-        public void Update_listgame_ByYear(ListGame listGame, int Year)
+        public void Update_game_ByYear(Game game, int Year)
         {
-            listGame.Year = Year;
+            game.Year = Year;
             _context.SaveChanges();
         }
 

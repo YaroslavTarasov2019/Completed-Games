@@ -10,7 +10,7 @@ import { environment } from '../../../../environments/environment';
 })
 export class LoginService {
 
-  private apiUrl = `${environment.apiUrl}/Authentication/login`; // Путь к вашему API
+  private apiUrl = `${environment.apiUrl}/Authentication/login`;
 
   constructor(private http: HttpClient) {}
 

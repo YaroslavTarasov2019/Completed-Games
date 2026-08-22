@@ -13,6 +13,8 @@
 #include "../../model/GameInfoLight.h"
 #include "../../model/GameInDetail.h"
 
+#include "../../model/internal/FilterCatalog.h"
+
 #include <wchar.h>
 using json = nlohmann::json;
 

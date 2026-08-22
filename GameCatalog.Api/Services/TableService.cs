@@ -20,49 +20,46 @@ namespace GameCatalog.Api.Services
             _genericTableRepository = genericTableRepository;
         }
 
-        private void AddListGame(MyModel m)
+        private void AddListGame(TableRow data)
         {
-            _add_To_DataBase.Add_To(new MyModel {Table= m.Table, Value1 = m.Value1, Value2 = m.Value2, Value3 = m.Value3, Value4 = null, Value5 = null, Value6 = null });
-            int gameId = _get_One_Repository.GetIdOfGameByName(m.Value1);
-            _add_To_DataBase.Add_To(new MyModel {Table= "grade", Value1 = gameId.ToString(), Value2 = 3.ToString(), Value3 = 0.ToString(), Value4 = null, Value5 = null, Value6 = null } );
-            _add_To_DataBase.Add_To(new MyModel {Table= "grade", Value1 = gameId.ToString(), Value2 = 4.ToString(), Value3 = 0.ToString(), Value4 = null, Value5 = null, Value6 = null } );
+            _add_To_DataBase.Add_To(new TableRow {Table= data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = null, Value5 = null, Value6 = null });
         }
 
         private static int ToInt(string s) => int.TryParse(s, out var i) ? i : 0;
 
-        public void AddRowDB(MyModel model)
+        public void AddRowDB(TableRow data)
         {
-            Dictionary<string, Action<MyModel>> _addActions = new Dictionary<string, Action<MyModel>>(StringComparer.OrdinalIgnoreCase)
+            Dictionary<string, Action<TableRow>> _addActions = new Dictionary<string, Action<TableRow>>(StringComparer.OrdinalIgnoreCase)
             {
                 ["listgame"] = AddListGame,
-                ["country"] = m => _add_To_DataBase.Add_To(model),
-                ["developerandpublisher"] = m => _add_To_DataBase.Add_To(model),
-                ["dlc"] = m => _add_To_DataBase.Add_To(model),
-                ["gameplatform"] = m => _add_To_DataBase.Add_To(model),
-                ["own"] = m => _add_To_DataBase.Add_To(model),
-                ["ownListGame"] = m => _add_To_DataBase.Add_To(model),
-                ["platform"] = m => _add_To_DataBase.Add_To(model),
-                ["setting"] = m => _add_To_DataBase.Add_To(model),
-                ["comment"] = m => _add_To_DataBase.Add_To(model),
-                ["language"] = m => _add_To_DataBase.Add_To(model),
-                ["company"] = m => _add_To_DataBase.Add_To(model),
-                ["gamelanguage"] = m => _add_To_DataBase.Add_To(model),
-                ["grade"] = m => _add_To_DataBase.Add_To(model),
-                ["countWalktrough"] = m => _add_To_DataBase.Add_To(model),
-                ["serie"] = m => _add_To_DataBase.Add_To(model),
-                ["importantWord"] = m => _add_To_DataBase.Add_To(model),
-                ["achievement"] = m => _add_To_DataBase.Add_To(model),
+                ["country"] = m => _add_To_DataBase.Add_To(data),
+                ["developerandpublisher"] = m => _add_To_DataBase.Add_To(data),
+                ["dlc"] = m => _add_To_DataBase.Add_To(data),
+                ["gameplatform"] = m => _add_To_DataBase.Add_To(data),
+                ["own"] = m => _add_To_DataBase.Add_To(data),
+                ["ownListGame"] = m => _add_To_DataBase.Add_To(data),
+                ["platform"] = m => _add_To_DataBase.Add_To(data),
+                ["setting"] = m => _add_To_DataBase.Add_To(data),
+                ["comment"] = m => _add_To_DataBase.Add_To(data),
+                ["language"] = m => _add_To_DataBase.Add_To(data),
+                ["company"] = m => _add_To_DataBase.Add_To(data),
+                ["gamelanguage"] = m => _add_To_DataBase.Add_To(data),
+                ["grade"] = m => _add_To_DataBase.Add_To(data),
+                ["countWalktrough"] = m => _add_To_DataBase.Add_To(data),
+                ["serie"] = m => _add_To_DataBase.Add_To(data),
+                ["importantWord"] = m => _add_To_DataBase.Add_To(data),
+                ["achievement"] = m => _add_To_DataBase.Add_To(data),
             };
 
-            if (_addActions.TryGetValue(model.Table.ToString(), out var action))
-                action(model);    
+            if (_addActions.TryGetValue(data.Table.ToString(), out var action))
+                action(data);    
         }
 
         public IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton)
         {
             var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
             {
-                ["listgame"] = _genericTableRepository.GetTable<ListGame>,
+                ["listgame"] = _genericTableRepository.GetTable<Game>,
                 ["country"] = _genericTableRepository.GetTable<Country>,
                 ["developerandpublisher"] = _genericTableRepository.GetTable<DeveloperAndPublisher>,
                 ["dlc"] = _genericTableRepository.GetTable<DLC>,
@@ -74,7 +71,6 @@ namespace GameCatalog.Api.Services
                 ["comment"] = _genericTableRepository.GetTable<Comment>,
                 ["company"] = _genericTableRepository.GetTable<Company>,
                 ["language"] = _genericTableRepository.GetTable<Language>,
-       //         ["imagefile"] = _genericTableRepository.GetTable<Company>, // ошибка
                 ["gamelanguage"] = _genericTableRepository.GetTable<GameLanguage>,
                 ["grade"] = _genericTableRepository.GetTable<Grade>,
                 ["countWalktrough"] = _genericTableRepository.GetTable<CountWalkthrough>,
@@ -94,7 +90,7 @@ namespace GameCatalog.Api.Services
         {
             var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
             {
-                ["listgame"] = _get_List_Repository.ListGame_ModelRetCropped,
+                ["listgame"] = _get_List_Repository.Game_ModelRetCropped,
                 ["own"] = _get_List_Repository.Own_ModelRetCropped
             };
 

@@ -22,6 +22,62 @@ namespace GameCatalog.Api.Controllers
             return Ok(cards);
         }
 
+        [HttpPost("getcards-g1")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG1([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 1);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g2")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG2([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 2);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g3")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG3([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 3);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g4")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG4([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 4);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g5")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG5([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 5);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g6")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG6([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 6);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g7")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG7([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 7);
+            return Ok(cards);
+        }
+
+        [HttpPost("getcards-g8")]
+        public async Task<ActionResult<IEnumerable<Card>>> GetCardsG8([FromBody] GetUserIDRequest request)
+        {
+            var cards = await _changeService.GetCards(Convert.ToInt32(request.UserId), 8);
+            return Ok(cards);
+        }
+
         [HttpPost("create-group")]
         public async Task<ActionResult> CreateGroup([FromBody] GetGroupGames request)
         {
@@ -54,6 +110,27 @@ namespace GameCatalog.Api.Controllers
             catch (Exception)
             {
                 return StatusCode(500, "An error occurred while updating cards.");
+            }
+        }
+
+        [HttpPost("change-grade-for-one-card")]
+        public async Task<IActionResult> UpdateCard([FromBody] CardData card)
+        {
+            if (card == null)
+                return BadRequest("No card provided.");
+
+            try
+            {
+                await _changeService.UpdateCardAsync(card);
+                return Ok(new { message = "Card updated successfully!" });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "An error occurred while updating card.");
             }
         }
     }

@@ -7,15 +7,16 @@ namespace GameCatalog.Api.Interfaces.Repository
     {
         string? GetNameOfSerieByID(int id);
         int GetIdOfGameByName(string name);
-        ListGame? GetGameByName(string name);
-        Task<ListGame>? FindById_Game_listgame_Async(int id_game);
+        Game? GetGameByName(string name);
+        Task<Game>? FindById_Game_game_Async(int id_game);
         Task<CountWalkthrough>? GetById_Game_countWalkthrough_Async(int id_game);
         Task<Grade>? GetById_GameandPlayer_grade_Async(int id_game, int player);
         WannaReplayGame Get_wannaReplayGame_ById_GameandPlayerandStatus(int id_game, int player, string status);
-        Grade Get_grade_ById_GameandPlayer(int id_game, int player);
-        CountWalkthrough Get_countWalkthrough_ById_Game(int id_game, int UserId);
-        DLC Get_dlc_ByDLC_Id(int dlc_id);
-        WishList Get_wishList_ById_GameandPlayerandStatus(int id_game, int player, string status);
+        Grade? Get_grade_ById_GameandPlayer(int id_game, int player);
+        Task<Grade>? Get_grade_ById_GameandPlayer_Async(int id_game, int player);
+        CountWalkthrough? Get_countWalkthrough_ById_Game(int id_game, int UserId);
+        DLC? Get_dlc_ByDLC_Id(int dlc_id);
+        WishList? Get_wishList_ById_GameandPlayerandStatus(int id_game, int player, string status);
         Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_Async(int id_game);
         CommentForGame Get_commentforgame_ById_GameandPlayer(int id_game, int player);
 

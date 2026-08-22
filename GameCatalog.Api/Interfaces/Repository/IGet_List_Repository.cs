@@ -10,7 +10,7 @@ namespace GameCatalog.Api.Interfaces.Repository
         List<CountryDeveloperCount> GetCountriesWithDevelopersCount(int minDevelopers);
         List<PlayerGradeCount> GetGradeWithGameCountByPlayer(int player);
         List<PlatformInfoCount> GetPlatformWithGameCountByPlayer();
-        List<ListGame> GetTable_listgame();
+        List<Game> GetTable_game();
         List<Language> GetTable_language();
         List<YearGameCount> GetOneDecadeWithGameCount(int decade);
         List<DecadeGameCount> GetDecadesWithGameCount();
@@ -24,14 +24,15 @@ namespace GameCatalog.Api.Interfaces.Repository
         Task<List<CatalogModel>> GetGamesWithDetailsAsync(GetUserIDRequest data);
         List<CompanyDto> GetListOfCompanies();
         List<PlatformDto> GetListOfPlatforms();
-        List<ImageFile> GetListOfImageFile_StartWithValue_NameFile(int value);
+   //     List<ImageFile> GetListOfImageFile_StartWithValue_NameFile(int value);
         Task<List<CatalogModel>> GetReplayGames_Async(int player);
         Task<IEnumerable<Card>> GetCardsForChange_Async(int player);
+        Task<IEnumerable<Card>> GetCardsForChange_Async(int player, int grade_Value);
 
         
         List<IDictionary<string, object>> Ownership_ModelRet();
 
-        List<IDictionary<string, object>> ListGame_ModelRetCropped();
+        List<IDictionary<string, object>> Game_ModelRetCropped();
         List<IDictionary<string, object>> Own_ModelRetCropped();
 
         List<WishList> GetTable_Wishlist_ByPlayer(int player);

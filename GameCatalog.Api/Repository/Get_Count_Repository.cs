@@ -26,7 +26,7 @@ namespace GameCatalog.Api.Repository
 
         public int GetGameCountForDecade(int decade)
         {
-            return _context.listgame.Count(game => game.Year >= decade - 9 && game.Year <= decade);
+            return _context.game.Count(game => game.Year >= decade - 9 && game.Year <= decade);
         }
 
         public int GetCount_serie()
@@ -61,7 +61,7 @@ namespace GameCatalog.Api.Repository
 
         public int GetGameCount()
         {
-            return _context.listgame.Count();
+            return _context.game.Count();
         }
     }
 }

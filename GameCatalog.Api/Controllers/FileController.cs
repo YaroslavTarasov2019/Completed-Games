@@ -14,7 +14,7 @@ namespace GameCatalog.Api.Controllers
             _fileService = fileService;
         }
 
-        [HttpPost("upload")]
+   /*    [HttpPost("upload")]
         public async Task<IActionResult> Upload([FromForm] IFormFile file, [FromForm] int gameId)
         {
             try
@@ -34,5 +34,7 @@ namespace GameCatalog.Api.Controllers
             var count = _fileService.CountImagesStartingWithGameId(id);
             return Ok(new { count });
         }
+
+        */
     }
 }

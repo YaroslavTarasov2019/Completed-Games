@@ -32,8 +32,8 @@ export class MainComponent {
       this.router.navigate(['/auth']);
     }
 
-    if (Number(userId) == 4)  this.user_name = "Yaroslav";
-    else if (Number(userId) == 3)  this.user_name = "Denys";
+    if (Number(userId) == 2)  this.user_name = "Yaroslav";
+    else if (Number(userId) == 1)  this.user_name = "Denys";
     else this.user_name = "";
   }
 

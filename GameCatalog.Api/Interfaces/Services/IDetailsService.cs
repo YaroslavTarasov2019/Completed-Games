@@ -31,5 +31,6 @@ namespace GameCatalog.Api.Interfaces.Services
         void Update_grade_Grade_Value(Grade grade, int grade_value);
         void Update_countWalkthrough_Value(CountWalkthrough countWalkthrough, int newValue);
         void Update_dlc_Count(DLC dlc, int newValue);
+        void Add_grade(int game_id, int grade, int playerId);
     }
 }

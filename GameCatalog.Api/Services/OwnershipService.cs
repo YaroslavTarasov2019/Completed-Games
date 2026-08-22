@@ -28,12 +28,12 @@ namespace GameCatalog.Api.Services
             {
                 foreach (var game in data.ListOfGames)
                 {
-                    _add_to_database.Add_To(new MyModel { Table= "ownListGame", Value1= game.ToString(), Value2= 20.ToString(), Value3= operationId.ToString(), Value4= null, Value5= null, Value6= null } );
+                    _add_to_database.Add_To(new TableRow { Table= "ownListGame", Value1= game.ToString(), Value2= 20.ToString(), Value3= operationId.ToString(), Value4= null, Value5= null, Value6= null } );
                 }
             }
             else if (data.ListOfGames.Length == 1)
             {
-                _add_to_database.Add_To(new MyModel { Table= "ownListGame", Value1= data.ListOfGames[0].ToString(), Value2= 19.ToString(), Value3= operationId.ToString(), Value4= null, Value5= null, Value6= null } );
+                _add_to_database.Add_To(new TableRow { Table= "ownListGame", Value1= data.ListOfGames[0].ToString(), Value2= 19.ToString(), Value3= operationId.ToString(), Value4= null, Value5= null, Value6= null } );
             }
             else
             {
@@ -47,12 +47,12 @@ namespace GameCatalog.Api.Services
             {
                 foreach (var game in data.ListOfGames)
                 {
-                    _add_to_database.Add_To(new MyModel { Table= "ownListGame", Value1= game.ToString(), Value2= data.Type.ToString(), Value3= data.Own[0].ToString(), Value4= null, Value5= null, Value6= null });
+                    _add_to_database.Add_To(new TableRow { Table= "ownListGame", Value1= game.ToString(), Value2= data.Type.ToString(), Value3= data.Own[0].ToString(), Value4= null, Value5= null, Value6= null });
                 }
             }
             else if (data.ListOfGames.Length == 1)
             {
-                _add_to_database.Add_To(new MyModel { Table= "ownListGame", Value1= data.ListOfGames[0].ToString(), Value2= data.Type.ToString(), Value3= data.Own[0].ToString(), Value4= null, Value5= null, Value6= null });
+                _add_to_database.Add_To(new TableRow { Table= "ownListGame", Value1= data.ListOfGames[0].ToString(), Value2= data.Type.ToString(), Value3= data.Own[0].ToString(), Value4= null, Value5= null, Value6= null });
             }
             else
             {

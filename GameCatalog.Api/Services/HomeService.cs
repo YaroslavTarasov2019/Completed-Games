@@ -23,13 +23,13 @@ namespace GameCatalog.Api.Services
 
         public async Task<GameDetailsSmallDto?> GetGameDetailsSmallAsync(int id)
         {
-            var gameEntity = await _get_One_Repository.FindById_Game_listgame_Async(id);
+            var gameEntity = await _get_One_Repository.FindById_Game_game_Async(id);
             if (gameEntity == null) return null;
 
             var game = gameEntity;
             var count = await _get_One_Repository.GetById_Game_countWalkthrough_Async(id);
-            var gradeY = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 4);
-            var gradeD = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 3);
+            var gradeY = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 2);
+            var gradeD = await _get_One_Repository.GetById_GameandPlayer_grade_Async(id, 1);
 
             return new GameDetailsSmallDto
             {

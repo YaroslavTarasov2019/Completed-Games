@@ -21,7 +21,7 @@ namespace GameCatalog.Api.Repository
             _context.SaveChanges();
         }
 
-        public void Add_To(MyModel model)
+        public void Add_To(TableRow model)
         {
             switch(model.Table){
                 case "grade":
@@ -38,8 +38,8 @@ namespace GameCatalog.Api.Repository
                             Name = model.Value1
                         });
                     break;
-                case "listgame":
-                    Add(new ListGame
+                case "Game":
+                    Add(new Game
                         {
                             Name = model.Value1,
                             Serie = Convert.ToInt32(model.Value2),

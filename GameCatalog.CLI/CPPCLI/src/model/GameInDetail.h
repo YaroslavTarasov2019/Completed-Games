@@ -36,11 +36,23 @@ struct GameInDetail {
     int count;
     int gradeY;
     int gradeD;
-/*
-    std::string[] developers;
-    std::string[] publishers;
-    std::string[] gameLanguages;
 
+    std::vector<std::string> developers;
+    std::vector<std::string> publishers;
+    std::vector<std::string> gameLanguages;
+
+
+/*
+    developers = await _get_List_Repository.GetDevelopersById_Game_Async(id),
+                publishers = await _get_List_Repository.GetPublishersById_Game_Async(id),
+                gameLanguages = await _get_List_Repository.GetLanguagesById_Game_Async(id),
+                dlcs = await _get_List_Repository.GetDLCById_GameandPlayer_Async(id, userId),
+                achievements = await _get_List_Repository.GetAchievementsById_GameandPlayer_Async(id, userId),
+                platform = await _get_One_Repository.GetById_Game_gameplatform_and_platform_Async(id)
+                */
+/*    std::string[] developers;
+    std::string[] publishers;
+    
     DLC[] dlcs;
     Achivment[] achievements;
 

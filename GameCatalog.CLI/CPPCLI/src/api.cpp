@@ -1,4 +1,5 @@
 #include "header/api.h"
+#include <iostream>
 
 size_t WriteCallback(
     void* contents,
@@ -11,6 +12,9 @@ size_t WriteCallback(
     return total;
 }
 
+// string path_to_api = "http://192.168.50.20/api/";
+
+string path_to_api = "http://localhost:5137/api/";
 
 string getData(string path, string body)
 {
@@ -77,24 +81,127 @@ string getData(string path, string body)
     return response;
 }
 
+int playerId = 4;
+
 string getAllGamesList()
 {
-    string path = "http://192.168.50.20/api/Catalog/get-games-light";
+    string path = path_to_api + "Catalog/get-games-light";
     string body = R"({
-        "UserId": 4
-    })";
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
     return getData(path, body);
 }
 
 string getOneGameData(int choosed_game_id)
 {
-    string path = "http://192.168.50.20/api/Details/game-details";
+    string path = path_to_api + "Details/game-details";
     string body = R"({
         "id": )" 
         + std::to_string(choosed_game_id) +
         R"(,
-        "userId": 4
-    })";
+        "userId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G1()
+{
+    string path = path_to_api + "Change/getcards-g1";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G2()
+{
+    string path = path_to_api + "Change/getcards-g2";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G3()
+{
+    string path = path_to_api + "Change/getcards-g3";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G4()
+{
+    string path = path_to_api + "Change/getcards-g4";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G5()
+{
+    string path = path_to_api + "Change/getcards-g5";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G6()
+{
+    string path = path_to_api + "Change/getcards-g6";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G7()
+{
+    string path = path_to_api + "Change/getcards-g7";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getCards_G8()
+{
+    string path = path_to_api + "Change/getcards-g8";
+    string body = R"({
+        "UserId": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string changeGradeForOneCard(int id_game, int old_Grade, int new_Grade)
+{
+    string path = path_to_api + "Change/change-grade-for-one-card";
+    string body = R"({"id_Game": )" + std::to_string(id_game) +
+    R"(, "old_Grade": )" + std::to_string(old_Grade) +
+    R"(, "new_Grade": )" + std::to_string(new_Grade) +
+    R"(, "player_Id": )" + std::to_string(playerId) +
+    R"(})";
+
+    return getData(path, body);
+}
+
+string getDiagram(string name_diagram)
+{
+    string path = path_to_api + "Diagram/getDia";
+    string body = R"({"diagram": ")" + name_diagram +
+    R"("})";
 
     return getData(path, body);
 }

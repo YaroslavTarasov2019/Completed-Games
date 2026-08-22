@@ -11,7 +11,7 @@ import { map } from 'rxjs';
 export class HomeServiceService {
   constructor(private http: HttpClient) { }
 
-  private apiUrl2 = `${environment.apiUrl}/Home`; // URL к вашему API
+  private apiUrl2 = `${environment.apiUrl}/Home`;
 
   getGameDetails(id: number): Observable<any> {
     return this.http.get<GameInDetailSmall>(`${this.apiUrl2}/gameidname/${id}`);

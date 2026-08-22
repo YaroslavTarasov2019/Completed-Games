@@ -6,6 +6,7 @@
 
 #include "header/page/catalog.h"
 #include "header/page/diagram.h"
+#include "header/page/change.h"
 
 
 
@@ -28,6 +29,8 @@ ScreenInfo getScreenInfo()
     timeout(50);
     keypad(stdscr, true);
     mousemask(ALL_MOUSE_EVENTS, nullptr);
+    start_color();
+    use_default_colors();
 
     int rows, cols;
     getmaxyx(stdscr, rows, cols);
@@ -35,8 +38,8 @@ ScreenInfo getScreenInfo()
     return {
         rows, 
         cols, 
-        rows / 10, 
-        rows - rows / 10
+        rows / 20, 
+        rows - rows / 20
     };
 }
 
@@ -51,7 +54,7 @@ int main()
         return -1;
     }
 
-    int page_type = 1;
+    int page_type = 2;
     
 
     WINDOW* top = newwin(top_h, cols, 0, 0);
@@ -70,6 +73,8 @@ int main()
             page_type = Catalog(top, rows, cols, bottom_h, top_h);
         else if (page_type == 2)
             page_type = Diagram(top, rows, cols, bottom_h, top_h);
+        else if (page_type == 3)
+            page_type = Change(top, rows, cols, bottom_h, top_h);
     }
     delwin(top);
 

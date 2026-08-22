@@ -15,6 +15,16 @@ using json = nlohmann::json;
 
 string getAllGamesList();
 string getOneGameData(int choosed_game_id);
+string getCards_G1();
+string getCards_G2();
+string getCards_G3();
+string getCards_G4();
+string getCards_G5();
+string getCards_G6();
+string getCards_G7();
+string getCards_G8();
+string changeGradeForOneCard(int id_game, int old_Grade, int new_Grade);
+string getDiagram(string name_diagram);
 
 
 
