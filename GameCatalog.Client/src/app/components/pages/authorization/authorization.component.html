@@ -1,8 +1,8 @@
 <div class="login-container">
   <form *ngIf="showLoginForm" (ngSubmit)="onSubmit()">
     <div class="input-group">
-      <label for="email">Email</label>
-      <input id="email" type="text" [(ngModel)]="loginForm.Email" name="email" required placeholder="Ваш email" />
+      <label for="name">Name</label>
+      <input id="name" type="text" [(ngModel)]="loginForm.Name" name="name" required placeholder="Ваш name" />
     </div>
 
     <div class="input-group">

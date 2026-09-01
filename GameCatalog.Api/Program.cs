@@ -1,17 +1,44 @@
-﻿using GameCatalog.Api.Contexts;
+﻿using System.Text;
+using GameCatalog.Api.Contexts;
 using GameCatalog.Api.Interfaces.Queries;
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Interfaces.Utility;
+using GameCatalog.Api.Queries;
 using GameCatalog.Api.Repository;
 using GameCatalog.Api.Services;
 using GameCatalog.Api.Utility;
-using GameCatalog.Api.Queries;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(
+                    builder.Configuration["Jwt:Key"]!
+                )
+            ),
+
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ValidateLifetime = true
+        };
+    });
+
+builder.Services.AddAuthorization();
+
 // Add services to the container.
+builder.Services.AddScoped<TokenService>();
+
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IDiagramService, DiagramService>();
 builder.Services.AddScoped<ITableService, TableService>();
@@ -106,6 +133,7 @@ app.UseCors("AllowFrontends");
 
 //app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

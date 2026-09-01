@@ -58,7 +58,7 @@ namespace GameCatalog.Api.Queries
                 Serie = g.Serie,
                 Year = g.Year,
 
-                Count = _context.countWalkthrough
+                Count = _context.CountWalkthrough
                     .Where(c => c.Id_Game == g.Id)
                     .Select(c => c.Value)
                     .FirstOrDefault()
@@ -113,7 +113,7 @@ namespace GameCatalog.Api.Queries
                     .Where(g => g.Id_Game == game.Id && g.Player == userId)
                     .OrderByDescending(g => g.Id)
                     .FirstOrDefault(),
-                Goty = _context.gameOfTheYear
+                Goty = _context.GameOfTheYear
                     .Where(g => g.Id_Game == game.Id && g.Player == userId)
                     .OrderByDescending(g => g.Id)
                     .FirstOrDefault()

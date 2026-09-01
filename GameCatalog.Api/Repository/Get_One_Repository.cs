@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using GameCatalog.Api.Contexts;
+﻿using GameCatalog.Api.Contexts;
 using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Model;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameCatalog.Api.Repository
 {
@@ -17,12 +17,12 @@ namespace GameCatalog.Api.Repository
 
         public string? GetNameOfSerieByID(int id)
         {
-            return _context.serie.Where(e => e.ID == id).Select(e => e.Value).FirstOrDefault();
+            return _context.Serie.Where(e => e.ID == id).Select(e => e.Value).FirstOrDefault();
         }
 
         public int GetIdOfGameByName(string name)
         {
-            return _context.game
+            return _context.Game
                 .Where(g => g.Name == name)
                 .Select(e => e.Id)
                 .FirstOrDefault();
@@ -30,19 +30,19 @@ namespace GameCatalog.Api.Repository
 
         public Game? GetGameByName(string name)
         {
-            return _context.game
+            return _context.Game
                 .Where(g => g.Name == name)
                 .FirstOrDefault();
         }
 
         public async Task<Game>? FindById_Game_game_Async(int id_game)
         {
-            return await _context.game.FindAsync(id_game);
+            return await _context.Game.FindAsync(id_game);
         }
 
         public async Task<CountWalkthrough>? GetById_Game_countWalkthrough_Async(int id_game)
         {
-            return await _context.countWalkthrough.FirstOrDefaultAsync(x => x.Id_Game == id_game);
+            return await _context.CountWalkthrough.FirstOrDefaultAsync(x => x.Id_Game == id_game);
         }
 
         public async Task<Grade>? GetById_GameandPlayer_grade_Async(int id_game, int player)
@@ -50,9 +50,14 @@ namespace GameCatalog.Api.Repository
             return await _context.grade.FirstOrDefaultAsync(x => x.Id_Game == id_game && x.Player == player);
         }
 
+        public async Task<Player>? GetByNameandPassword_player_Async(string name, string password)
+        {
+            return await _context.Player.FirstOrDefaultAsync(x => x.Name == name && x.Password == password);
+        }
+
         public WannaReplayGame Get_wannaReplayGame_ById_GameandPlayerandStatus(int id_game, int player, string status)
         {
-            return _context.wannaReplayGame.Where(item => item.Id_Game == id_game && item.Player == player && item.Status == status).FirstOrDefault();
+            return _context.WannaReplayGame.Where(item => item.Id_Game == id_game && item.Player == player && item.Status == status).FirstOrDefault();
         }
 
         public Grade? Get_grade_ById_GameandPlayer(int id_game, int player)
@@ -67,10 +72,10 @@ namespace GameCatalog.Api.Repository
 
         public CountWalkthrough? Get_countWalkthrough_ById_Game(int id_game, int UserId)
         {
-            return _context.countWalkthrough
+            return _context.CountWalkthrough
                 .Where(cw => cw.Id_Game == id_game 
                         && cw.Type == "SINGLE"
-                        && _context.countPlayer.Any(cp => cp.CountId == cw.Id 
+                        && _context.CountPlayer.Any(cp => cp.CountId == cw.Id 
                                                         && cp.Player == UserId))
                 .FirstOrDefault();
         }
@@ -82,12 +87,12 @@ namespace GameCatalog.Api.Repository
         
         public WishList? Get_wishList_ById_GameandPlayerandStatus(int id_game, int player, string status)
         {
-            return _context.wishList.Where(item => item.Id_Game == id_game && item.Player == player && item.Status == status).FirstOrDefault();
+            return _context.WishList.Where(item => item.Id_Game == id_game && item.Player == player && item.Status == status).FirstOrDefault();
         }
 
         public CommentForGame? Get_commentforgame_ById_GameandPlayer(int id_game, int player)
         {
-            return _context.commentForGame
+            return _context.CommentForGame
                 .Where(item => item.GameId == id_game && item.Player == player)
                 .OrderByDescending(item => item.ID)
                 .FirstOrDefault();
@@ -118,7 +123,7 @@ namespace GameCatalog.Api.Repository
         // Move to new file
         public async Task Fire_games_from_group(int id_group)
         {
-            var group = await _context.customRatingGroupListGame
+            var group = await _context.CustomRatingGroupListGame
                 .Where(u => u.CustomRatingGroupId == id_group)
                 .ToListAsync();
 
@@ -132,7 +137,7 @@ namespace GameCatalog.Api.Repository
 
         public async Task Delete_Group(int id_group)
         {
-            var group = await _context.customRatingGroup
+            var group = await _context.CustomRatingGroup
                 .Where(u => u.ID == id_group)
                 .FirstOrDefaultAsync();
 

@@ -5,9 +5,12 @@ namespace GameCatalog.Api.Contexts
 {
     public class DBContext : DbContext
     {
-        public DbSet<Achievement> achievement { get; set; }
-        public DbSet<Game> game { get; set; }
-        public DbSet<Country> country { get; set; }
+        public DbSet<Achievement> Achievement { get; set; }
+        public DbSet<AchievementHighDifficulty> achievementHighDifficulty { get; set; }
+        public DbSet<AchievementPercentInShop> achievementPercentInShop { get; set; }
+        public DbSet<AchievementPercentInGame> achievementPercentInGame { get; set; }
+        public DbSet<Game> Game { get; set; }
+        public DbSet<Country> Country { get; set; }
         public DbSet<Company> company { get; set; }
         public DbSet<Setting> setting { get; set; }
         public DbSet<DeveloperAndPublisher> developerandpublisher { get; set; }
@@ -20,18 +23,19 @@ namespace GameCatalog.Api.Contexts
         public DbSet<Language> language { get; set; }
         public DbSet<GameLanguage> gamelanguage { get; set; }
         public DbSet<Grade> grade { get; set; }
-        public DbSet<CountWalkthrough> countWalkthrough { get; set; }
-        public DbSet<Serie> serie { get; set; }
-        public DbSet<ImportantWord> importantWord { get; set; }
-        public DbSet<WannaReplayGame> wannaReplayGame { get; set; }
-        public DbSet<WishList> wishList { get; set; }
-        public DbSet<GameOfTheYear> gameOfTheYear { get; set; }
-        public DbSet<Abbreviation> abbreviation { get; set; }
-        public DbSet<CustomRatingGroup> customRatingGroup { get; set; }
-        public DbSet<CustomRatingGroupListGame> customRatingGroupListGame { get; set; }
-        public DbSet<CommentForGame> commentForGame { get; set; }
-        public DbSet<CountPlayer> countPlayer { get; set; }
-        public DbSet<Player> player { get; set; }
+        public DbSet<CountWalkthrough> CountWalkthrough { get; set; }
+        public DbSet<Serie> Serie { get; set; }
+        public DbSet<ImportantWord> ImportantWord { get; set; }
+        public DbSet<WannaReplayGame> WannaReplayGame { get; set; }
+        public DbSet<WishList> WishList { get; set; }
+        public DbSet<GameOfTheYear> GameOfTheYear { get; set; }
+        public DbSet<Abbreviation> Abbreviation { get; set; }
+        public DbSet<CustomRatingGroup> CustomRatingGroup { get; set; }
+        public DbSet<CustomRatingGroupListGame> CustomRatingGroupListGame { get; set; }
+        public DbSet<CommentForGame> CommentForGame { get; set; }
+        public DbSet<CountPlayer> CountPlayer { get; set; }
+        public DbSet<Player> Player { get; set; }
+        public DbSet<News> News { get; set; }
 
 
         // tables below is not finished yet

@@ -1,9 +1,10 @@
 ﻿using GameCatalog.Api.Model.Authentication;
+using GameCatalog.Api.DataBaseModel;
 
 namespace GameCatalog.Api.Interfaces.Services
 {
     public interface IAuthenticationService
     {
-        int? Login(UserLoginData model);
+        Task<Player?> Login(UserLoginData model);
     }
 }

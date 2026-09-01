@@ -7,6 +7,7 @@ import { DLC } from '../../../models/dlc.model';
 import { Achivment } from '../../../models/achivment.model';
 import { CookieHelperService } from '../../../services/cookie/cookie-helper.service';
 import { DetailsService } from '../../../services/details/details.service';
+import { Observable } from 'rxjs';
 
 interface Company {
   id: number;
@@ -40,7 +41,7 @@ export class DetailsComponent implements OnInit {
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
-      this.http.get<Company[]>(`${this.apiUrl}/getListOfCompanies`).subscribe(
+      this.send_get<Company[]>(`${this.apiUrl}/getListOfCompanies`).subscribe(
         (response) => {
           this.companies = response.map(c => ({ id: c.id, name: c.name.trim() }));
         },
@@ -49,7 +50,7 @@ export class DetailsComponent implements OnInit {
         }
       );
 
-      this.http.get<PlatformDto[]>(`${this.apiUrl}/getListOfPlatforms`).subscribe(
+      this.send_get<PlatformDto[]>(`${this.apiUrl}/getListOfPlatforms`).subscribe(
         (response) => {
           this.platforms = response.map(p => new Platform(p.id, p.device, p.emulator, p.version));
         },
@@ -65,36 +66,14 @@ export class DetailsComponent implements OnInit {
     }
   }
 
+  send_get<T>(path: string): Observable<T> {
+    return this.http.get<T>(path);
+  }
+
   getGameDetails(id: number): void {
-  /*  this.http.get(`http://localhost:5137/api/Details/game-details/${id}`, {
-      observe: 'response',
-      responseType: 'text'
-    }).subscribe(res => {
-      console.log("STATUS:", res.status);
-      console.log("BODY:", res.body);
-    });
-
-    this.http.get<GameInDetail>(`${this.apiUrl}/game-details/${id}`).subscribe(
-      (response) => {
-        const dlcsArray: DLC[] = (response.dlcs ?? []).map((d: any) => 
-          new DLC(d.id, d.id_Game, d.player, d.name, d.count)
-        );
-        const achievmentsArray: Achivment[] = (response.achievements ?? []).map((d: any) => 
-          new Achivment(d.id, d.id_Game, d.player, d.text)
-        );
-        this.game = new GameInDetail(response.id, response.name, response.serie, response.year, response.image, response.count, 
-            response.gradeY, response.gradeD, response.developers, response.publishers, response.gameLanguages, dlcsArray, achievmentsArray, 
-            response.platform  );
-      },
-      (error) => {
-        console.error('Error fetching game details', error);
-      }
-    );*/
-
-    this.http.post<GameInDetail>(`${this.apiUrl}/game-details`, {
-      id: id,
-      userId: this.userId
-    })
+    this.http.get<GameInDetail>(
+      `${this.apiUrl}/game-details/${id}`
+    )
     .subscribe({
       next: (response) => {
         const dlcsArray: DLC[] = (response.dlcs ?? []).map((d: any) => 
@@ -125,8 +104,5 @@ export class DetailsComponent implements OnInit {
       }
     });
   }
-
-  
-
 
 }

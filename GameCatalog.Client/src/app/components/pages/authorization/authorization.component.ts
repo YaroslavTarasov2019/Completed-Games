@@ -25,7 +25,7 @@ export class AuthorizationComponent {
   passwordVisible: boolean = false;
 
   loginForm: LoginRequest = {
-    Email: '',
+    Name: '',
     Password: ''
   };
 
@@ -46,7 +46,8 @@ export class AuthorizationComponent {
   }
 
   onSubmit() {    
-    this.submitUserData(this.loginForm).subscribe(response => {
+    this.submitUserData(this.loginForm).subscribe(response => {      
+        localStorage.setItem('token', response.token);
         this.cookieHelper.setCookie('id_user', response.id.toString(), 7);
         this.router.navigate(['/main']);
         console.error('Error:');

@@ -2,8 +2,8 @@
 using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
-using GameCatalog.Api.Server.Model;
 using GameCatalog.Api.Model;
+using GameCatalog.Api.Server.Model;
 
 namespace GameCatalog.Api.Services
 {
@@ -174,5 +174,16 @@ namespace GameCatalog.Api.Services
         {
             _update_Repository.Update_dlc_ByCount(dlc, newValue);
         }
+
+        public void Add_string_to_news_now_changed_grade(int game_id, int grade, int playerId)
+        {
+            _add_To_DataBase.Add_To_news(DateTime.Now, playerId, $"They changed grade to {grade} in game {game_id}");
+        }
+
+        public void Add_string_to_news_now_increase_count(int game_id, int playerId, int new_value)
+        {
+            _add_To_DataBase.Add_To_news(DateTime.Now, playerId, $"They changed countWalkthrough to {new_value} from {new_value - 1} in game {game_id}");
+        }
+
     }
 }

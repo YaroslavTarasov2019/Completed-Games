@@ -50,7 +50,7 @@ namespace GameCatalog.Api.Queries
                     gr.Grade_Value > 0
                 )
                 &&
-                _context.wannaReplayGame.Any(w =>
+                _context.WannaReplayGame.Any(w =>
                     w.Id_Game == g.Id &&
                     w.Player == player &&
                     w.Status == "OPEN"

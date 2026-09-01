@@ -1,7 +1,6 @@
 ﻿using GameCatalog.Api.Contexts;
 using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Interfaces.Repository;
-using System.Numerics;
 using GameCatalog.Api.Server.Model;
 
 namespace GameCatalog.Api.Repository
@@ -190,7 +189,7 @@ namespace GameCatalog.Api.Repository
                 Type = type
             };
 
-            _context.countWalkthrough.Add(entity);
+            _context.CountWalkthrough.Add(entity);
             _context.SaveChanges();
 
             return entity;
@@ -237,13 +236,24 @@ namespace GameCatalog.Api.Repository
 
         public void Add_To_commentforgame(int id_game, int player, string text, DateTime created_at, DateTime updated_at)
         {
-            _context.commentForGame.Add(new CommentForGame
+            _context.CommentForGame.Add(new CommentForGame
             {
                 GameId = id_game,
                 Player = player,
                 Text = text,
                 Created_At = created_at,
                 Updated_At = updated_at
+            });
+            _context.SaveChanges();
+        }
+
+        public void Add_To_news(DateTime date, int player, string text)
+        {
+            _context.News.Add(new News
+            {
+                Date = date,
+                Player = player,
+                Text = text
             });
             _context.SaveChanges();
         }
@@ -257,7 +267,7 @@ namespace GameCatalog.Api.Repository
                 GradeOfGroup = gradeOfGroup
             };
 
-            _context.customRatingGroup.Add(entity);
+            _context.CustomRatingGroup.Add(entity);
             _context.SaveChanges();
 
             return entity.ID;

@@ -25,12 +25,12 @@ namespace GameCatalog.Api.Repository
 
         public int Sum_walkthrough_count()
         {
-            return _context.countWalkthrough.Sum(u => u.Value);
+            return _context.CountWalkthrough.Sum(u => u.Value);
         }
 
         public int Sum_ById_Game_countWalkthrough(int id_game)
         {
-            return _context.countWalkthrough.Where(x => x.Id_Game == id_game).Sum(u => u.Value);
+            return _context.CountWalkthrough.Where(x => x.Id_Game == id_game).Sum(u => u.Value);
         }
 
     }

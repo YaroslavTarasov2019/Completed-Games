@@ -8,7 +8,6 @@ import { CookieService } from 'ngx-cookie-service';
 
 import { FormsModule } from '@angular/forms';
 import { NotFoundComponent } from './components/pages/not-found/not-found.component';
-import { provideHttpClient, withFetch } from '@angular/common/http';
 
 import { NgxSliderModule } from '@angular-slider/ngx-slider';
 import { CatalogComponent } from './components/pages/catalog/catalog.component';
@@ -39,6 +38,14 @@ import { DetailsInputboxComponent } from './components/details-inputbox/details-
 import { DetailsTwoBlocksComponent } from './components/details-two-blocks/details-two-blocks.component';
 import { DetailsThreeBlocksComponent } from './components/details-three-blocks/details-three-blocks.component';
 import { LinkToPagesComponent } from './components/pages/main/link-to-pages/link-to-pages.component';
+
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withFetch,
+  withInterceptorsFromDi
+} from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -80,8 +87,19 @@ import { LinkToPagesComponent } from './components/pages/main/link-to-pages/link
   ],
   providers: [
     CookieService,
-    provideHttpClient(withFetch()),
-    provideClientHydration(withEventReplay())
+
+    provideHttpClient(
+      withFetch(),
+      withInterceptorsFromDi()
+    ),
+
+    provideClientHydration(withEventReplay()),
+
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
   ],
   bootstrap: [AppComponent]
 })

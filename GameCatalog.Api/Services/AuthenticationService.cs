@@ -1,33 +1,24 @@
-﻿using GameCatalog.Api.Model.Authentication;
-using GameCatalog.Api.DataBaseModel;
-using Microsoft.AspNetCore.Identity;
-using GameCatalog.Api.Contexts;
+﻿using GameCatalog.Api.DataBaseModel;
+using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
+using GameCatalog.Api.Model.Authentication;
+using GameCatalog.Api.Repository;
 
 namespace GameCatalog.Api.Services
 {
     public class AuthenticationService : IAuthenticationService
     {
         //      private readonly PasswordHasher<UserData> _passwordHasher = new();
+        private readonly IGet_One_Repository _get_One_Repository;
 
-        private Dictionary<string, List<string>> userData = new Dictionary<string, List<string>>()
+        public AuthenticationService(IGet_One_Repository get_One_Repository)
         {
-            { "Yaroslav", new List<string> { "101010", "2" } },
-            { "Denys", new List<string> { "111111", "1" } }
-        };
-
-        public AuthenticationService()
-        {
-            
+            _get_One_Repository = get_One_Repository;
         }
 
-        public int? Login(UserLoginData model)
+        public Task<Player?> Login(UserLoginData model)
         {
-            foreach (var pair in userData)
-                if (pair.Key == model.Email && pair.Value[0] == model.Password)
-                    return Convert.ToInt32(pair.Value[1]);
-
-            return null;
+            return _get_One_Repository.GetByNameandPassword_player_Async(model.Name, model.Password);
         }
     }
 }

@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using GameCatalog.Api.DataBaseModel;
+﻿using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Model;
 using GameCatalog.Api.Model.Authentication;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GameCatalog.Api.Interfaces.Services
 {
@@ -32,5 +32,7 @@ namespace GameCatalog.Api.Interfaces.Services
         void Update_countWalkthrough_Value(CountWalkthrough countWalkthrough, int newValue);
         void Update_dlc_Count(DLC dlc, int newValue);
         void Add_grade(int game_id, int grade, int playerId);
+        void Add_string_to_news_now_changed_grade(int game_id, int grade, int playerId);
+        void Add_string_to_news_now_increase_count(int game_id, int playerId, int new_value);
     }
 }

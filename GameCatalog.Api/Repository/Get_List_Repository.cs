@@ -24,7 +24,7 @@ namespace GameCatalog.Api.Repository
 
         public List<CountryPublisherCount> GetCountriesWithPublishersCount(int minPublishers)
         {
-            return (from country in _context.country
+            return (from country in _context.Country
                     join company in _context.company
                         on country.ID equals company.Country
                     join developerPublisher in _context.developerandpublisher
@@ -68,7 +68,7 @@ namespace GameCatalog.Api.Repository
 
         public List<CountryDeveloperCount> GetCountriesWithDevelopersCount(int minDevelopers)
         {
-            IQueryable<Country> query = _context.country;
+            IQueryable<Country> query = _context.Country;
             IQueryable<CountryCompany> countryCompany = JoinCountryCompany(query, _context.company);
             IQueryable<CountryDeveloperPublisher> countryDeveloperPublisher = JoinDeveloperPublisher(countryCompany, _context.developerandpublisher);
             IQueryable<CountryDeveloperPublisher> res = _whereFunc.FilterCountryDeveloperPublisherByDeveloperPublisherType(countryDeveloperPublisher);
@@ -113,7 +113,7 @@ namespace GameCatalog.Api.Repository
 
         public List<Game> GetTable_game()
         {
-            return _context.game.ToList();
+            return _context.Game.ToList();
         }
 
         public List<Language> GetTable_language()
@@ -123,7 +123,7 @@ namespace GameCatalog.Api.Repository
 
         public List<YearGameCount> GetOneDecadeWithGameCount(int decade)
         {
-            IQueryable<Game> query = _context.game;
+            IQueryable<Game> query = _context.Game;
             query = _whereFunc.FilterListGameByDecade(query, decade);
 
             var groupedQuery = _groupbyFunc.GroupGameByYear(query);
@@ -140,7 +140,7 @@ namespace GameCatalog.Api.Repository
 
         public List<DecadeGameCount> GetDecadesWithGameCount()
         {
-            IQueryable<Game> query = _context.game;
+            IQueryable<Game> query = _context.Game;
             var result = _selectFunc.SelectGameWithYearandGrade(query);
             var gamesWithGrades = result.AsEnumerable().ToList();
             var groupedGames = _groupbyFunc.GroupListOfGameWithYearandGradeByYear(gamesWithGrades);
@@ -151,7 +151,7 @@ namespace GameCatalog.Api.Repository
 
         public async Task<List<Achievement>> GetAchievementsById_GameandPlayer_Async(int id_game, int player)
         {
-            IQueryable<Achievement> query = _context.achievement;
+            IQueryable<Achievement> query = _context.Achievement;
             query = _whereFunc.FilterAchievementById_GameandPlayer(query, id_game, player);
             return await query.ToListAsync();
         }
@@ -209,7 +209,7 @@ namespace GameCatalog.Api.Repository
 
         public Dictionary<int, string[]> GetDictionaryGamesGroupedByYearWithGotySign(int userId)
         {
-            IQueryable<Game> query = _context.game;
+            IQueryable<Game> query = _context.Game;
             IQueryable<GameGradeGotyDto> sel = _selectFunc.SelectGameGradeGotyDto(query, userId);
             IQueryable<GameGradeGotyDto> wh = _whereFunc.FilterGameGradeGotyDtoByTwoYear(sel);
 
@@ -244,7 +244,7 @@ namespace GameCatalog.Api.Repository
 
         public string[] GetArrayGamesByYearWithGotySign(int userId, int choosed_year)
         {
-            IQueryable<Game> query = _context.game;
+            IQueryable<Game> query = _context.Game;
             IQueryable<GameGradeGotyDto> sel = _selectFunc.SelectGameGradeGotyDto(query, userId);
             IQueryable<GameGradeGotyDto> wh = _whereFunc.FilterGameGradeGotyDtoByOneYear(sel, choosed_year);
             return wh
@@ -271,7 +271,7 @@ namespace GameCatalog.Api.Repository
         public async Task<List<CatalogModel>> GetGamesWithDetailsAsync(GetUserIDRequest data)
         {
             var query =
-                from g in _context.game
+                from g in _context.Game
 
                 join olg in _context.ownListGame
                     on g.Id equals olg.Id_Game into olgGroup
@@ -281,7 +281,7 @@ namespace GameCatalog.Api.Repository
                     on olg.ID_Own equals o.Id into oGroup
                 from o in oGroup.DefaultIfEmpty()
 
-                join cw in _context.countWalkthrough
+                join cw in _context.CountWalkthrough
                     on g.Id equals cw.Id_Game into cwGroup
                 from cw in cwGroup.DefaultIfEmpty()
 
@@ -334,7 +334,7 @@ namespace GameCatalog.Api.Repository
 
         public async Task<List<CatalogModel>> GetReplayGames_Async(int player)
         {
-            IQueryable<Game> query = _context.game;
+            IQueryable<Game> query = _context.Game;
             query = _whereFunc.FilterListGameByPlayerandOpenStatusForReplay(query, player);
             var res = _selectFunc.SelectCatalogModel(query);
             return await res.ToListAsync();
@@ -343,7 +343,7 @@ namespace GameCatalog.Api.Repository
         public async Task<IEnumerable<Card>> GetCardsForChange_Async(int player)
         {
             var cards = await (from grade in _context.grade
-                          join game in _context.game on grade.Id_Game equals game.Id
+                          join game in _context.Game on grade.Id_Game equals game.Id
                           where grade.Player == player && grade.Grade_Value != 0
                           select new Card
                           {
@@ -356,7 +356,7 @@ namespace GameCatalog.Api.Repository
                           }).ToListAsync();
 
             var groups = await (
-                from crg in _context.customRatingGroup
+                from crg in _context.CustomRatingGroup
                 where crg.Player == player
                 select new GroupWithGames
                 {
@@ -364,7 +364,7 @@ namespace GameCatalog.Api.Repository
                     Name = crg.Name,
                     Player = crg.Player,
                     Grade = crg.GradeOfGroup,
-                    GameIds = _context.customRatingGroupListGame
+                    GameIds = _context.CustomRatingGroupListGame
                         .Where(x => x.CustomRatingGroupId == crg.ID)
                         .Select(x => x.GameId)
                         .ToList()
@@ -377,7 +377,7 @@ namespace GameCatalog.Api.Repository
                 .Where(c => !gameIdsInGroups.Contains(c.Id_Game))
                 .ToList();
 
-            var gameNamesDict = await _context.game
+            var gameNamesDict = await _context.Game
                 .ToDictionaryAsync(g => g.Id, g => g.Name);
 
             foreach (var group in groups)
@@ -399,7 +399,7 @@ namespace GameCatalog.Api.Repository
                 });
             }
 
-            var abb = _context.abbreviation.ToList();
+            var abb = _context.Abbreviation.ToList();
 
             foreach (var card in cards)
                 foreach (var a in abb)
@@ -415,7 +415,7 @@ namespace GameCatalog.Api.Repository
         public async Task<IEnumerable<Card>> GetCardsForChange_Async(int player, int grade_Value)
         {
             var cards = await (from grade in _context.grade
-                          join game in _context.game on grade.Id_Game equals game.Id
+                          join game in _context.Game on grade.Id_Game equals game.Id
                           where grade.Player == player && grade.Grade_Value == grade_Value
                           select new Card
                           {
@@ -428,7 +428,7 @@ namespace GameCatalog.Api.Repository
                           }).ToListAsync();
 
             var groups = await (
-                from crg in _context.customRatingGroup
+                from crg in _context.CustomRatingGroup
                 where crg.Player == player && crg.GradeOfGroup == grade_Value
                 select new GroupWithGames
                 {
@@ -436,7 +436,7 @@ namespace GameCatalog.Api.Repository
                     Name = crg.Name,
                     Player = crg.Player,
                     Grade = crg.GradeOfGroup,
-                    GameIds = _context.customRatingGroupListGame
+                    GameIds = _context.CustomRatingGroupListGame
                         .Where(x => x.CustomRatingGroupId == crg.ID)
                         .Select(x => x.GameId)
                         .ToList()
@@ -449,7 +449,7 @@ namespace GameCatalog.Api.Repository
                 .Where(c => !gameIdsInGroups.Contains(c.Id_Game))
                 .ToList();
 
-            var gameNamesDict = await _context.game
+            var gameNamesDict = await _context.Game
                 .ToDictionaryAsync(g => g.Id, g => g.Name);
 
             foreach (var group in groups)
@@ -471,7 +471,7 @@ namespace GameCatalog.Api.Repository
                 });
             }
 
-            var abb = _context.abbreviation.ToList();
+            var abb = _context.Abbreviation.ToList();
 // 38-39 46-49
             foreach (var card in cards)
             {
@@ -491,7 +491,7 @@ namespace GameCatalog.Api.Repository
         public List<IDictionary<string, object>> Ownership_ModelRet()
         {
             var query =
-                from g in _context.game
+                from g in _context.Game
 
                 join olg in _context.ownListGame
                     on g.Id equals olg.Id_Game into olgGroup
@@ -540,7 +540,7 @@ namespace GameCatalog.Api.Repository
 
         public List<IDictionary<string, object>> Game_ModelRetCropped()
         {
-            return new List<IDictionary<string, object>>(_context.game.Select((e) => new Dictionary<string, object>
+            return new List<IDictionary<string, object>>(_context.Game.Select((e) => new Dictionary<string, object>
             {
                 { "Id", e.Id },
                 { "Value", e.Name }
@@ -560,7 +560,7 @@ namespace GameCatalog.Api.Repository
 
         public List<WishList> GetTable_Wishlist_ByPlayer(int player)
         {
-            IQueryable<WishList> query = _context.wishList;
+            IQueryable<WishList> query = _context.WishList;
             query = _whereFunc.FilterWishListByPlayer(query, player);
 
             return query.ToList();
