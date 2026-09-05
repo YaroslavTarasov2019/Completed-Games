@@ -8,6 +8,9 @@ import { Achivment } from '../../../models/achivment.model';
 import { CookieHelperService } from '../../../services/cookie/cookie-helper.service';
 import { DetailsService } from '../../../services/details/details.service';
 import { Observable } from 'rxjs';
+import { Achievementhighdifficulty } from '../../../models/achievementhighdifficulty.model';
+import { Achievementpercentingame } from '../../../models/achievementpercentingame.model';
+import { Achievementpercentinshop } from '../../../models/achievementpercentinshop.model';
 
 interface Company {
   id: number;
@@ -82,6 +85,15 @@ export class DetailsComponent implements OnInit {
         const achievmentsArray: Achivment[] = (response.achievements ?? []).map((d: any) => 
           new Achivment(d.id, d.id_Game, d.player, d.text)
         );
+        const achievmentsInShopArray: Achievementpercentinshop[] = (response.achievementsinshop ?? []).map((d: any) => 
+          new Achievementpercentinshop(d.id, d.gameId, d.playerId, d.shopId, d.amount)
+        );
+        const achievmentsInGameArray: Achievementpercentingame[] = (response.achievementsingame ?? []).map((d: any) => 
+          new Achievementpercentingame(d.id, d.gameId, d.player, d.amount)
+        );
+        const achievmentsHighDifficultyArray: Achievementhighdifficulty[] = (response.achievementshighdifficulty ?? []).map((d: any) => 
+          new Achievementhighdifficulty(d.id, d.gameId, d.player, d.difficultyName)
+        );
         this.game = new GameInDetail(
           response.id,
           response.name,
@@ -96,6 +108,9 @@ export class DetailsComponent implements OnInit {
           response.gameLanguages,
           dlcsArray,
           achievmentsArray,
+          achievmentsInShopArray,
+          achievmentsInGameArray,
+          achievmentsHighDifficultyArray,
           response.platform
         );
       },

@@ -57,7 +57,6 @@
 
     <app-card-list
       *ngIf="showCardList && (selectedMode == 'none' || selectedMode == 'replay' || selectedMode == 'play')"
-      [data]="{ UserId: userId }"
       [controller]="selectedMode === 'replay' ? 'Replay' : selectedMode === 'play' ? 'Home' : 'Catalog'"
       [method]="selectedMode === 'replay' ? 'replay-data' : selectedMode === 'play' ? 'get' : 'data-endpoint2'"
       [userId]="isFiltered && selectedMode == 'none' ? userId : -1"

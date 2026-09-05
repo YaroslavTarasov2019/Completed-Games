@@ -111,7 +111,7 @@ namespace GameCatalog.Api.Repository
                             Price = Convert.ToDouble(model.Value3),
                             Date = model.Value4,
                             Player = Convert.ToInt32(model.Value5),
-                            Currency = model.Value6
+                            Currency = Convert.ToInt32(model.Value6)
                         });
                     break;
                 case "ownListGame":
@@ -273,7 +273,7 @@ namespace GameCatalog.Api.Repository
             return entity.ID;
         }
 
-        public int Add_To_own_With_return(string game, int shop, double price, string date, int player, string currency)
+        public int Add_To_own_With_return(string game, int shop, double price, string date, int player, int currency)
         {
             var operation = new Own
             {

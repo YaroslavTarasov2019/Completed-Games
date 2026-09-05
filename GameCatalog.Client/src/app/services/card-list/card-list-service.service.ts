@@ -8,8 +8,8 @@ import { Observable } from 'rxjs/internal/Observable';
 export class CardListServiceService {
   constructor(private http: HttpClient) { }  
 
-  getData(apiUrl: string, data: any): Observable<any[]> {
-    return this.http.post<any[]>(apiUrl, data, {
+  getData(apiUrl: string): Observable<any[]> {
+    return this.http.get<any[]>(apiUrl, {
       headers: { 'Content-Type': 'application/json' }
     });
   }

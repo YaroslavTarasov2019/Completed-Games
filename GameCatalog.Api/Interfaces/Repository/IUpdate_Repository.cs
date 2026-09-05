@@ -8,6 +8,8 @@ namespace GameCatalog.Api.Interfaces.Repository
         void Update_achievement_ByPlayer(Achievement achievement, int Player);
         void Update_achievement_ByText(Achievement achievement, string Text);
 
+        void Update_currency_ByRateToSEK(Currency currency, decimal rate_to_sek);
+
         void Update_comment_ByText(Comment comment, string Text);
         void Update_comment_ByDate(Comment comment, string Date);
 

@@ -50,9 +50,41 @@
       </div>
 
       <div right>
-        <app-details-add-item-with-autocomplete [type]="'grade'" [id]="id" [companies]="companies" [platforms]="platforms" [userId]="userId"></app-details-add-item-with-autocomplete>
+        <ng-container> 
+          <app-details-show-list [items]="game.achievementsinshop" [title]="'achievementsinshop'" [fields]="['amount']"></app-details-show-list>
+          <app-details-add-item [type]="'achievementsinshop'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
       </div>
     </app-details-two-blocks>
+
+
+    <app-details-two-blocks>
+      <div left>
+        <ng-container> 
+          <app-details-show-list [items]="game.achievementsingame" [title]="'achievementsingame'" [fields]="['amount']"></app-details-show-list>
+          <app-details-add-item [type]="'achievementsingame'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+
+      <div right>
+        <ng-container> 
+          <app-details-show-list [items]="game.achievementshighdifficulty" [title]="'achievementshighdifficulty'" [fields]="['difficultyName']"></app-details-show-list>
+          <app-details-add-item [type]="'achievementshighdifficulty'" [userId]="userId" [id]="id"></app-details-add-item>
+        </ng-container>
+      </div>
+    </app-details-two-blocks>
+
+
+    <app-details-two-blocks>
+      <div left>
+        <app-details-add-item-with-autocomplete [type]="'grade'" [id]="id" [companies]="companies" [platforms]="platforms" [userId]="userId"></app-details-add-item-with-autocomplete>
+      </div>
+
+      <div right>
+        
+      </div>
+    </app-details-two-blocks>
+
 
     <!-- Two blocks: dlc and comment -->
     <app-details-two-blocks>

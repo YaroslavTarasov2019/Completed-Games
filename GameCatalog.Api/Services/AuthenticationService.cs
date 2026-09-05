@@ -10,15 +10,18 @@ namespace GameCatalog.Api.Services
     {
         //      private readonly PasswordHasher<UserData> _passwordHasher = new();
         private readonly IGet_One_Repository _get_One_Repository;
+        private readonly ICurrencyService _currencyService;
 
-        public AuthenticationService(IGet_One_Repository get_One_Repository)
+        public AuthenticationService(IGet_One_Repository get_One_Repository, ICurrencyService currencyService)
         {
             _get_One_Repository = get_One_Repository;
+            _currencyService = currencyService;
         }
 
-        public Task<Player?> Login(UserLoginData model)
+        public async Task<Player?> Login(UserLoginData model)
         {
-            return _get_One_Repository.GetByNameandPassword_player_Async(model.Name, model.Password);
+            await _currencyService.Update_currencies();
+            return await _get_One_Repository.GetByNameandPassword_player_Async(model.Name, model.Password);
         }
     }
 }

@@ -29,6 +29,12 @@ namespace GameCatalog.Api.Repository
             _context.SaveChanges();
         }
 
+        public void Update_currency_ByRateToSEK(Currency currency, decimal rate_to_sek)
+        {
+            currency.Rate_to_sek = rate_to_sek;
+            _context.SaveChanges();
+        }
+
         public void Update_comment_ByText(Comment comment, string Text)
         {
             comment.Text = Text;

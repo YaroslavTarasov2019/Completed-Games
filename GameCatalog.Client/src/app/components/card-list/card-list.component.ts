@@ -20,7 +20,6 @@ export class CardListComponent implements OnInit {
   @Input() minValueC: number = -1;
   @Input() countReloads: number = 0;
 
-  @Input() data: any = null;
 
   @Input() controller: string = 'Catalog';
   @Input() method: string = 'data-endpoint2';
@@ -56,7 +55,7 @@ export class CardListComponent implements OnInit {
   }
 
   getData2(): void {
-    this.cardListService.getData(`${environment.apiUrl}/${this.controller}/${this.method}`, this.data).subscribe(
+    this.cardListService.getData(`${environment.apiUrl}/${this.controller}/${this.method}`).subscribe(
       (response) => {
         this.allGames = response.map(item => new Game(item.id, item.name, item.serie, item.year, item.id, item.count, item.grade,
           item.epic, item.steam, item.uplay ));

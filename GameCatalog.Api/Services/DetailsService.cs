@@ -36,7 +36,6 @@ namespace GameCatalog.Api.Services
 
         public async Task<GameDetailsDto?> GetGameDetailsAsync(int id, int userId)
         {
-
             var game = await _get_One_Repository.FindById_Game_game_Async(id);
             if (game == null) return null;
 
@@ -55,6 +54,9 @@ namespace GameCatalog.Api.Services
                 gameLanguages = await _get_List_Repository.GetLanguagesById_Game_Async(id),
                 dlcs = await _get_List_Repository.GetDLCById_GameandPlayer_Async(id, userId),
                 achievements = await _get_List_Repository.GetAchievementsById_GameandPlayer_Async(id, userId),
+                achievementsinshop = await _get_List_Repository.GetAchievementsinshopById_GameandPlayer_Async(id, userId),
+                achievementsingame = await _get_List_Repository.GetAchievementsingameById_GameandPlayer_Async(id, userId),
+                achievementshighdifficulty = await _get_List_Repository.GetAchievementshighdifficultyById_GameandPlayer_Async(id, userId),
                 platform = await _get_One_Repository.GetById_Game_gameplatform_and_platform_Async(id)
             };
         }
@@ -127,10 +129,9 @@ namespace GameCatalog.Api.Services
             return _get_One_Repository.Get_wannaReplayGame_ById_GameandPlayerandStatus(id_game, player, "OPEN");
         }
 
-        public string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data)
+        public string GetCommentForGameByGameIdandUserId(int GameId, int UserId)
         {
-            var comment = _get_One_Repository
-                .Get_commentforgame_ById_GameandPlayer(data.GameId, data.UserId);
+            var comment = _get_One_Repository.Get_commentforgame_ById_GameandPlayer(GameId, UserId);
             return comment?.Text ?? "";
         }
 

@@ -8,7 +8,7 @@ namespace GameCatalog.Api.Controllers
     [ApiController]
     public class TableController : Controller
     {
-        private readonly ITableService _tableService; 
+        private readonly ITableService _tableService;
 
         public TableController(ITableService tableService)
         {

@@ -6,7 +6,7 @@ namespace GameCatalog.Api.Interfaces.Services
     public interface IHomeService
     {
         Task<GameDetailsSmallDto?> GetGameDetailsSmallAsync(int id);
-        Task<List<WishlistData>> GetGamesinWishList(GetUserIDRequest request);
+        Task<List<WishlistData>> GetGamesinWishList(int userId);
         int AmountofDiffGames();
 
     }

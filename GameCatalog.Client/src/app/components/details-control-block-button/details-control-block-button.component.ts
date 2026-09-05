@@ -43,11 +43,11 @@ export class DetailsControlBlockButtonComponent implements OnInit {
   }
 
   IncreaseGameCount() {
-    const data = { GameId: this.id, UserId: this.userId };
+    const data = { GameId: this.id };
     this.http.post(`${this.apiUrl}/increase-game-count`, data)
       .subscribe({
-        next: () => console.log('Операция успешно отправлена'),
-        error: (error) => console.error('Ошибка при отправке операции:', error)
+        next: () => console.log('Success'),
+        error: (error) => console.error('Error:', error)
       });
   }
 
@@ -55,10 +55,10 @@ export class DetailsControlBlockButtonComponent implements OnInit {
     const data = { DLCId: this.DLCId };
     this.submitData(data, "increase-dlc-done-count").subscribe(
       response => {
-        console.log('Успешно:', response);
+        console.log('Success:', response);
       },
       error => {
-        console.error('Ошибка:', error);
+        console.error('Error:', error);
       }
     );
   }

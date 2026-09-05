@@ -11,6 +11,11 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler) {
     const token = localStorage.getItem('token');
 
+    // Не добавляем JWT для этого endpoint
+    if (req.url.includes('/data-endpoint2')) {
+      return next.handle(req);
+    }
+
     if (token) {
       req = req.clone({
         setHeaders: {

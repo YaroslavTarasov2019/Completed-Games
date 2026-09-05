@@ -1,5 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
 using GameCatalog.Api.Interfaces.Services;
+using GameCatalog.Api.Model;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace GameCatalog.Api.Controllers
 {
@@ -47,6 +51,26 @@ namespace GameCatalog.Api.Controllers
         {
             var count = _statisticsService.AmountofWalkthrough();
             return Ok(new { count });
+        }
+
+        private int GetUserId()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userId, out var parsedUserId)) return -401;
+            return parsedUserId;
+        }
+        
+        [Authorize]
+        [HttpGet("sumOfMoney")]
+        public IActionResult SumOfMoney()
+        {
+            int userId = GetUserId();
+            if (userId == -401) return Unauthorized();
+            
+            var data = _statisticsService.SumOfMoney(userId);
+
+
+            return Ok(new { tableData = data.tableData , tableColumns = data.tableColumn });
         }
     }   
 }

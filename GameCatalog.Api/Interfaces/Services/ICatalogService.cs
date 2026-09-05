@@ -4,7 +4,7 @@ namespace GameCatalog.Api.Interfaces.Services
 {
     public interface ICatalogService
     {
-        Task<List<CatalogData>> GetGamesAsync(GetUserIDRequest data);
-        Task<List<CatalogDataLight>> GetGamesLightAsync(GetUserIDRequest data);
+        Task<List<CatalogData>> GetGamesAsync();
+        Task<List<CatalogDataLight>> GetGamesLightAsync(int userId);
     }
 }

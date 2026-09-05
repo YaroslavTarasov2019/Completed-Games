@@ -10,5 +10,6 @@ namespace GameCatalog.Api.Interfaces.Services
         int AmountofDifferentGamesDoneByPlayer(int userId);
         int AmountofDifferentGamesDoneByAllPlayers();
         int AmountofWalkthrough();
+        TableDataandTableColumn SumOfMoney(int userId);
     }
 }

@@ -23,6 +23,6 @@ namespace GameCatalog.Api.DataBaseModel
         public int Player { get; set; }
 
         [Required(ErrorMessage = "Currency is required")]
-        public string Currency { get; set; } = string.Empty;
+        public int Currency { get; set; }
     }
 }

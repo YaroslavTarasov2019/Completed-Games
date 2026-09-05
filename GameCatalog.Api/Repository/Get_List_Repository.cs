@@ -116,6 +116,16 @@ namespace GameCatalog.Api.Repository
             return _context.Game.ToList();
         }
 
+        public List<Shop> GetTable_shop()
+        {
+            return _context.Shop.ToList();
+        }
+
+        public List<Currency> GetTable_currency()
+        {
+            return _context.Currency.ToList();
+        }
+
         public List<Language> GetTable_language()
         {
             return _context.language.ToList();
@@ -153,6 +163,27 @@ namespace GameCatalog.Api.Repository
         {
             IQueryable<Achievement> query = _context.Achievement;
             query = _whereFunc.FilterAchievementById_GameandPlayer(query, id_game, player);
+            return await query.ToListAsync();
+        }
+
+        public async Task<List<AchievementPercentInShop>> GetAchievementsinshopById_GameandPlayer_Async(int id_game, int player)
+        {
+            IQueryable<AchievementPercentInShop> query = _context.achievementPercentInShop;
+            query = _whereFunc.FilterAchievementinshopById_GameandPlayer(query, id_game, player);
+            return await query.ToListAsync();
+        }
+
+        public async Task<List<AchievementPercentInGame>> GetAchievementsingameById_GameandPlayer_Async(int id_game, int player)
+        {
+            IQueryable<AchievementPercentInGame> query = _context.achievementPercentInGame;
+            query = _whereFunc.FilterAchievementingameById_GameandPlayer(query, id_game, player);
+            return await query.ToListAsync();
+        }
+
+        public async Task<List<AchievementHighDifficulty>> GetAchievementshighdifficultyById_GameandPlayer_Async(int id_game, int player)
+        {
+            IQueryable<AchievementHighDifficulty> query = _context.achievementHighDifficulty;
+            query = _whereFunc.FilterAchievementshighdifficultyById_GameandPlayer(query, id_game, player);
             return await query.ToListAsync();
         }
 
@@ -268,7 +299,27 @@ namespace GameCatalog.Api.Repository
                     .ToArray();
         }
 
-        public async Task<List<CatalogModel>> GetGamesWithDetailsAsync(GetUserIDRequest data)
+        public Task<List<CatalogModel>> GetGamesWithDetailsAsync()
+        {
+            return _context.Game
+                .AsNoTracking()
+                .Select(g => new CatalogModel
+                {
+                    Id = g.Id,
+                    Name = g.Name,
+                    Serie = g.Serie,
+                    Year = g.Year,
+                    ImagePath = g.Id,
+
+                    Count = _context.CountWalkthrough
+                        .Where(cw => cw.Id_Game == g.Id)
+                        .Select(cw => cw.Value)
+                        .FirstOrDefault()
+                })
+                .ToListAsync();
+        }
+
+        public async Task<List<CatalogModel2>> GetGamesWithDetailsAsync(int userId)
         {
             var query =
                 from g in _context.Game
@@ -294,7 +345,7 @@ namespace GameCatalog.Api.Repository
                 }
                 into grp
 
-                select new CatalogModel
+                select new CatalogModel2
                 {
                     Id = grp.Key.Id,
                     Name = grp.Key.Name,
@@ -303,12 +354,12 @@ namespace GameCatalog.Api.Repository
                     ImagePath = grp.Key.Id,
                     Count = grp.Where(x => x.cw.Id_Game == grp.Key.Id).Select(x => x.cw != null ? x.cw.Value : 0).FirstOrDefault(),
 
-                    Epic = grp.Any(x => x.o != null && x.o.Shop == 5 && x.o.Player == data.UserId) ? "+" : "-",
-                    Steam = grp.Any(x => x.o != null && x.o.Shop == 6 && x.o.Player == data.UserId) ? "+" : "-",
-                    Uplay = grp.Any(x => x.o != null && x.o.Shop == 7 && x.o.Player == data.UserId) ? "+" : "-",
+                    Epic = grp.Any(x => x.o != null && x.o.Shop == 5 && x.o.Player == userId) ? "+" : "-",
+                    Steam = grp.Any(x => x.o != null && x.o.Shop == 6 && x.o.Player == userId) ? "+" : "-",
+                    Uplay = grp.Any(x => x.o != null && x.o.Shop == 7 && x.o.Player == userId) ? "+" : "-",
 
                     Grade = _context.grade
-                            .Where(q => q.Id_Game == grp.Key.Id && q.Player == data.UserId)
+                            .Where(q => q.Id_Game == grp.Key.Id && q.Player == userId)
                             .Select(q => q.Grade_Value)
                             .FirstOrDefault()
                 };

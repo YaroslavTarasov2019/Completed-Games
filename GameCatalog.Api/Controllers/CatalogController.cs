@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Model;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace GameCatalog.Api.Controllers;
 
@@ -15,15 +18,26 @@ public class CatalogController : Controller
         _catalogService = catalogService;
     }
 
-    [HttpPost("data-endpoint2")]
-    public async Task<ActionResult<IEnumerable<string>>> GetGames([FromBody] GetUserIDRequest data)
+    private int GetUserId()
     {
-        return Ok(await _catalogService.GetGamesAsync(data));
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!int.TryParse(userId, out var parsedUserId)) return -401;
+        return parsedUserId;
     }
 
-    [HttpPost("get-games-light")]
-    public async Task<ActionResult<IEnumerable<string>>> GetGamesLight([FromBody] GetUserIDRequest data)
+    [OutputCache(Duration = 86400, Tags = new[] { "games" })]
+    [HttpGet("data-endpoint2")]
+    public async Task<ActionResult<IEnumerable<string>>> GetGames()
     {
-        return Ok(await _catalogService.GetGamesLightAsync(data));
+        return Ok(await _catalogService.GetGamesAsync());
+    }
+
+    [Authorize]
+    [HttpPost("get-games-light")]
+    public async Task<ActionResult<IEnumerable<string>>> GetGamesLight()
+    {
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+        return Ok(await _catalogService.GetGamesLightAsync(userId));
     }
 }

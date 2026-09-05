@@ -21,6 +21,9 @@ export class StatisticsComponent implements OnInit {
   amount5: number = 0;
   userId: number = -1;
 
+  tableData: any[] = [];
+  tableColumns: string[] = [];
+
   constructor(private http: HttpClient, private cookieHelper: CookieHelperService, private router: Router) { 
     const userId = this.cookieHelper.getCookie('id_user');
     if (!userId)
@@ -43,6 +46,22 @@ export class StatisticsComponent implements OnInit {
     });
     this.amountofWalkthrough().subscribe(count => {
       this.amount4 = count;
+    });
+
+    this.sumOfMoney().subscribe(data => {
+      this.tableData = [
+        Object.fromEntries(
+          data.tableColumns.map((column, index) => [
+            column,
+            data.tableData[index]
+          ])
+        )
+      ];
+
+      this.tableColumns = data.tableColumns;
+
+      console.log(this.tableData);
+      console.log(this.tableColumns);
     });
   }
 
@@ -74,5 +93,15 @@ export class StatisticsComponent implements OnInit {
     return this.http
       .get<{ count: number }>(`${this.apiUrl2}/amountofWalkthrough`) 
       .pipe(map(res => res.count)); 
+  }
+
+  sumOfMoney(): Observable<{
+    tableData: any[];
+    tableColumns: string[];
+  }> {
+    return this.http.get<{
+      tableData: number[];
+      tableColumns: string[];
+    }>(`${this.apiUrl2}/sumOfMoney`);
   }
 }

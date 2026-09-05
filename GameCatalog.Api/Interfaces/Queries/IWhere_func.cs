@@ -13,6 +13,9 @@ namespace GameCatalog.Api.Interfaces.Queries
         IQueryable<DLC> FilterDLCById_GameandPlayer(IQueryable<DLC> query, int id_game, int player);
 
         IQueryable<Achievement> FilterAchievementById_GameandPlayer(IQueryable<Achievement> query, int id_game, int player);
+        IQueryable<AchievementPercentInShop> FilterAchievementinshopById_GameandPlayer(IQueryable<AchievementPercentInShop> query, int id_game, int player);
+        IQueryable<AchievementPercentInGame> FilterAchievementingameById_GameandPlayer(IQueryable<AchievementPercentInGame> query, int id_game, int player);
+        IQueryable<AchievementHighDifficulty> FilterAchievementshighdifficultyById_GameandPlayer(IQueryable<AchievementHighDifficulty> query, int id_game, int player);
 
         IQueryable<Game> FilterListGameByPlayerandOpenStatusForReplay(IQueryable<Game> query, int player);
 

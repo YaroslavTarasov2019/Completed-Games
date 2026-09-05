@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using GameCatalog.Api.DataBaseModel;
+﻿using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Model;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GameCatalog.Api.Interfaces.Repository
 {
@@ -12,16 +12,22 @@ namespace GameCatalog.Api.Interfaces.Repository
         List<PlatformInfoCount> GetPlatformWithGameCountByPlayer();
         List<Game> GetTable_game();
         List<Language> GetTable_language();
+        List<Shop> GetTable_shop();
+        List<Currency> GetTable_currency();
         List<YearGameCount> GetOneDecadeWithGameCount(int decade);
         List<DecadeGameCount> GetDecadesWithGameCount();
         Task<List<Achievement>> GetAchievementsById_GameandPlayer_Async(int id_game, int player);
+        Task<List<AchievementPercentInShop>> GetAchievementsinshopById_GameandPlayer_Async(int id_game, int player);
+        Task<List<AchievementPercentInGame>> GetAchievementsingameById_GameandPlayer_Async(int id_game, int player);
+        Task<List<AchievementHighDifficulty>> GetAchievementshighdifficultyById_GameandPlayer_Async(int id_game, int player);
         Task<List<DLC>> GetDLCById_GameandPlayer_Async(int id_game, int player);
         Task<List<string>> GetDevelopersById_Game_Async(int id_game);
         Task<List<string>> GetPublishersById_Game_Async(int id_game);
         Task<List<string>> GetLanguagesById_Game_Async(int id_game);
         Dictionary<int, string[]> GetDictionaryGamesGroupedByYearWithGotySign(int userId);
         string[] GetArrayGamesByYearWithGotySign(int userId, int choosed_year);
-        Task<List<CatalogModel>> GetGamesWithDetailsAsync(GetUserIDRequest data);
+        Task<List<CatalogModel>> GetGamesWithDetailsAsync();
+        Task<List<CatalogModel2>> GetGamesWithDetailsAsync(int userId);
         List<CompanyDto> GetListOfCompanies();
         List<PlatformDto> GetListOfPlatforms();
    //     List<ImageFile> GetListOfImageFile_StartWithValue_NameFile(int value);

@@ -36,6 +36,8 @@ namespace GameCatalog.Api.Contexts
         public DbSet<CountPlayer> CountPlayer { get; set; }
         public DbSet<Player> Player { get; set; }
         public DbSet<News> News { get; set; }
+        public DbSet<Shop> Shop { get; set; }
+        public DbSet<Currency> Currency { get; set; }
 
 
         // tables below is not finished yet

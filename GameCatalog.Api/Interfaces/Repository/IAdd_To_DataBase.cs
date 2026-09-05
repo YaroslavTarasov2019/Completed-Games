@@ -16,7 +16,7 @@ namespace GameCatalog.Api.Interfaces.Repository
         void Add_To_customRatingGroup(string name, int player, int gradeOfGroup);
         int Add_To_customRatingGroup_withReturnId(string name, int player, int gradeOfGroup);
         void Add_To_customRatingGroupListGame(int gameId, int customRatingGroupId);
-        int Add_To_own_With_return(string game, int shop, double price, string date, int player, string currency);
+        int Add_To_own_With_return(string game, int shop, double price, string date, int player, int currency);
         void Add_To_news(DateTime date, int player, string text);
     }
 }

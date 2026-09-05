@@ -1,7 +1,7 @@
-﻿using GameCatalog.Api.Interfaces.Repository;
+﻿using GameCatalog.Api.DataBaseModel;
+using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Server.Model;
-using GameCatalog.Api.DataBaseModel;
 
 namespace GameCatalog.Api.Services
 {
@@ -11,18 +11,21 @@ namespace GameCatalog.Api.Services
         private readonly IGet_One_Repository _get_One_Repository;
         private readonly IGet_List_Repository _get_List_Repository;
         private readonly IGenericTableRepository _genericTableRepository;
+        private readonly IGameCacheService _gameCacheService;
 
-        public TableService(IAdd_To_DataBase add_To_DataBase, IGet_One_Repository get_One_Repository, IGet_List_Repository get_List_Repository, IGenericTableRepository genericTableRepository)
+        public TableService(IAdd_To_DataBase add_To_DataBase, IGet_One_Repository get_One_Repository, IGet_List_Repository get_List_Repository, IGenericTableRepository genericTableRepository, IGameCacheService gameCacheService)
         {
             _add_To_DataBase = add_To_DataBase;
             _get_One_Repository = get_One_Repository;
             _get_List_Repository = get_List_Repository;
             _genericTableRepository = genericTableRepository;
+            _gameCacheService = gameCacheService;
         }
 
-        private void AddListGame(TableRow data)
+        private async void AddListGame(TableRow data)
         {
-            _add_To_DataBase.Add_To(new TableRow {Table= data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = null, Value5 = null, Value6 = null });
+            _add_To_DataBase.Add_To(new TableRow { Table = data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = null, Value5 = null, Value6 = null });
+            await _gameCacheService.InvalidateAsync();
         }
 
         private static int ToInt(string s) => int.TryParse(s, out var i) ? i : 0;

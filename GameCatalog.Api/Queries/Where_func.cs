@@ -41,6 +41,22 @@ namespace GameCatalog.Api.Queries
             return query.Where(x => x.Id_Game == id_game && x.Player == player);
         }
 
+        public IQueryable<AchievementPercentInShop> FilterAchievementinshopById_GameandPlayer(IQueryable<AchievementPercentInShop> query, int id_game, int player)
+        {
+            return query.Where(x => x.GameId == id_game && x.PlayerId == player);
+        }
+
+        public IQueryable<AchievementPercentInGame> FilterAchievementingameById_GameandPlayer(IQueryable<AchievementPercentInGame> query, int id_game, int player)
+        {
+            return query.Where(x => x.GameId == id_game && x.Player == player);
+        }
+
+        public IQueryable<AchievementHighDifficulty> FilterAchievementshighdifficultyById_GameandPlayer(IQueryable<AchievementHighDifficulty> query, int id_game, int player)
+        {
+            return query.Where(x => x.GameId == id_game && x.Player == player);
+        }
+
+
         public IQueryable<Game> FilterListGameByPlayerandOpenStatusForReplay(IQueryable<Game> query, int player)
         {
             return query.Where(g =>

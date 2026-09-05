@@ -18,6 +18,36 @@
     ></app-details-inputbox>
 </ng-container>
 
+<ng-container *ngIf="type == 'achievementsinshop'" > 
+    <app-details-inputbox
+        *ngIf="type === 'achievementsinshop'"
+        [type]="'noautocomplete'"
+        [(value)]="newAchievementInShop"
+        (enter)="addNewAchievementInShop()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="type == 'achievementsingame'" > 
+    <app-details-inputbox
+        *ngIf="type === 'achievementsingame'"
+        [type]="'noautocomplete'"
+        [(value)]="newAchievementInGame"
+        (enter)="addNewAchievementInGame()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
+<ng-container *ngIf="type == 'achievementshighdifficulty'" > 
+    <app-details-inputbox
+        *ngIf="type === 'achievementshighdifficulty'"
+        [type]="'noautocomplete'"
+        [(value)]="newAchievementHighDifficulty"
+        (enter)="addNewAchievementHighDifficulty()"
+        [isReadOnly]="false"
+    ></app-details-inputbox>
+</ng-container>
+
 <ng-container *ngIf="type == 'comment'" > 
     <h4>{{ title }}</h4>
     <app-details-inputbox

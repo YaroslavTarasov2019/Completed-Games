@@ -35,7 +35,7 @@ export class DetailsAddItemComponent implements OnInit {
   ngOnInit(): void {
     const data = { GameId: this.id, UserId: this.userId };
  
-    this.getData(data, 'getCommentForGameByGameIdandUserId').subscribe(
+    this.getData(data, 'getCommentForGameByGameId').subscribe(
       response => {
         this.newComment = response.data;
         console.debug(this.newComment);
@@ -52,6 +52,9 @@ export class DetailsAddItemComponent implements OnInit {
 
   newDLC: string = '';
   newAchievement: string = '';
+  newAchievementInShop: string = '';
+  newAchievementInGame: string = '';
+  newAchievementHighDifficulty: string = '';
   newComment: string = '';
 
   addNewDLC() {
@@ -67,6 +70,42 @@ export class DetailsAddItemComponent implements OnInit {
   }
 
   addNewAchievement() {
+    const data = { GameId: this.id, UserId: this.userId, Value: this.newAchievement };
+    this.submitData(data, "submitNewAchievement").subscribe(
+      response => {
+        console.log('Успешно:', response);
+      },
+      error => {
+        console.error('Ошибка:', error);
+      }
+    );
+  }
+
+  addNewAchievementInShop() {
+    const data = { GameId: this.id, UserId: this.userId, Value: this.newAchievement };
+    this.submitData(data, "submitNewAchievement").subscribe(
+      response => {
+        console.log('Успешно:', response);
+      },
+      error => {
+        console.error('Ошибка:', error);
+      }
+    );
+  }
+
+  addNewAchievementInGame() {
+    const data = { GameId: this.id, UserId: this.userId, Value: this.newAchievement };
+    this.submitData(data, "submitNewAchievement").subscribe(
+      response => {
+        console.log('Успешно:', response);
+      },
+      error => {
+        console.error('Ошибка:', error);
+      }
+    );
+  }
+
+  addNewAchievementHighDifficulty() {
     const data = { GameId: this.id, UserId: this.userId, Value: this.newAchievement };
     this.submitData(data, "submitNewAchievement").subscribe(
       response => {

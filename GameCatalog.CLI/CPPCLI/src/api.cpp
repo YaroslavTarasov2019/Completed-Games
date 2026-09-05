@@ -86,9 +86,6 @@ int playerId = 4;
 string getAllGamesList()
 {
     string path = path_to_api + "Catalog/get-games-light";
-    string body = R"({
-        "UserId": )" + std::to_string(playerId) +
-    R"(})";
     return getData(path, body);
 }
 

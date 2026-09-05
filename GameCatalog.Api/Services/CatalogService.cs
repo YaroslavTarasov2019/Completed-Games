@@ -13,9 +13,9 @@ namespace GameCatalog.Api.Services
             _get_list_repository = get_list_repository;
         }
 
-        public async Task<List<CatalogData>> GetGamesAsync(GetUserIDRequest data)
+        public async Task<List<CatalogData>> GetGamesAsync()
         {
-            List<CatalogModel> entities_all = await _get_list_repository.GetGamesWithDetailsAsync(data);
+            List<CatalogModel> entities_all = await _get_list_repository.GetGamesWithDetailsAsync();
 
             return entities_all.OrderBy(e => e.Serie).ThenBy(e => e.Year).ToList().Select(game => new CatalogData
             {
@@ -23,17 +23,13 @@ namespace GameCatalog.Api.Services
                 Name = game.Name,
                 Serie = game.Serie,
                 Year = game.Year,
-                Count = game.Count,
-                Epic = true ? game.Epic == "+": false,
-                Steam = true ? game.Steam == "+" : false,
-                Uplay = true ? game.Uplay == "+" : false,
-                Grade = game.Grade
+                Count = game.Count
             }).ToList();
         }
 
-        public async Task<List<CatalogDataLight>> GetGamesLightAsync(GetUserIDRequest data)
+        public async Task<List<CatalogDataLight>> GetGamesLightAsync(int userId)
         {
-            List<CatalogModel> entities_all = await _get_list_repository.GetGamesWithDetailsAsync(data);
+            List<CatalogModel2> entities_all = await _get_list_repository.GetGamesWithDetailsAsync(userId);
 
             return entities_all.OrderBy(e => e.Serie).ThenBy(e => e.Year).ToList().Select(game => new CatalogDataLight
             {

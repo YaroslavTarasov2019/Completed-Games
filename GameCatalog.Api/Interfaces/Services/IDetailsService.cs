@@ -21,7 +21,7 @@ namespace GameCatalog.Api.Interfaces.Services
         void Remove_From_wannaReplayGame(int id, int player);
         void Remove_From_wishList(int id, int player);
         void Add_To_wishList(int id, int player);
-        string GetCommentForGameByGameIdandUserId(CommentForGameByGameIDandUserId data);
+        string GetCommentForGameByGameIdandUserId(int GameId, int UserId);
         WannaReplayGame GetOne_wannaReplayGame_ById_GameandPlayer(int id_game, int player);
         Grade GetOne_grade_ById_GameandPlayer(int id_game, int player);
         CountWalkthrough GetOne_countWalkthrough_ById_Game(int id_game, int UserId);

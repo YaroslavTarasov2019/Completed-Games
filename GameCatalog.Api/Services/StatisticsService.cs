@@ -1,8 +1,8 @@
-﻿using GameCatalog.Api.DataBaseModel;
+﻿using System.Numerics;
+using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Model;
-using System.Numerics;
 
 namespace GameCatalog.Api.Services
 {
@@ -46,6 +46,36 @@ namespace GameCatalog.Api.Services
             return Check_and_return(_sum_Repository.Sum_walkthrough_count());
         }
 
+        public TableDataandTableColumn SumOfMoney(int userId)
+        {
+            TableDataandTableColumn r = new TableDataandTableColumn();
+
+            List<string> tableColumn = new List<string>();
+            List<double> tableData = new List<double>();
+
+            List<Shop> shopTable = _get_List_Repository.GetTable_shop();
+
+            foreach (Shop shop in shopTable)
+            {
+                if (shop.Name != "")
+                {
+                    tableColumn.Add(shop.Name);
+
+                    double price = _sum_Repository.Sum_own_price_ByPlayerandShopAndUsingCurrency(userId, shop.Id);
+
+                    tableData.Add(price);
+                }
+            }
+
+            tableColumn.Add("Total");
+            tableData.Add(_sum_Repository.Sum_own_price_ByPlayer(userId));
+
+            r.tableColumn = tableColumn;
+            r.tableData = tableData;
+
+            return r;
+        }
+
         private int Check_and_return(int count_game)
         {
             if (count_game > 0)
@@ -59,5 +89,6 @@ namespace GameCatalog.Api.Services
                 return Convert.ToInt32(sum_game / count_game);        
             return 0;
         }
+
     }
 }

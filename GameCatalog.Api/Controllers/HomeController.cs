@@ -28,7 +28,7 @@ namespace GameCatalog.Api.Controllers
         [HttpPost("get")]
         public async Task<ActionResult<IEnumerable<string>>> GetGamesinWishList([FromBody] GetUserIDRequest request)
         {
-            return Ok(await _homeService.GetGamesinWishList(request));
+            return Ok(await _homeService.GetGamesinWishList(request.UserId));
         }
 
         [HttpGet("getRandomId")]

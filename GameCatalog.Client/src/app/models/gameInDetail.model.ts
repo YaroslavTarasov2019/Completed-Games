@@ -1,5 +1,8 @@
 import { DLC } from "./dlc.model";
 import { Achivment } from "./achivment.model";
+import { Achievementpercentinshop } from "./achievementpercentinshop.model";
+import { Achievementpercentingame } from "./achievementpercentingame.model";
+import { Achievementhighdifficulty } from "./achievementhighdifficulty.model";
 
 export class PlatformDto {
   id: number;
@@ -39,10 +42,14 @@ export class GameInDetail {
   gameLanguages: string[];
   dlcs: DLC[];
   achievements: Achivment[];
+  achievementsinshop: Achievementpercentinshop[];
+  achievementsingame: Achievementpercentingame[];
+  achievementshighdifficulty: Achievementhighdifficulty[];
   platform: PlatformDto[];
 
   constructor(id: number, name: string, serie: string, year: string, image: string, count: number, gradeY: number, gradeD: number, 
-  developers: string[], publishers: string[], gameLanguages: string[], dlcs: DLC[], achievements: Achivment[], 
+  developers: string[], publishers: string[], gameLanguages: string[], dlcs: DLC[], 
+  achievements: Achivment[], achievementsinshop: Achievementpercentinshop[], achievementsingame: Achievementpercentingame[], achievementshighdifficulty: Achievementhighdifficulty[],
   platform: PlatformDto[]) {
     this.id = id;
     this.name = name;
@@ -57,6 +64,9 @@ export class GameInDetail {
     this.gameLanguages = gameLanguages;
     this.dlcs = dlcs;
     this.achievements = achievements;
+    this.achievementsinshop = achievementsinshop;
+    this.achievementsingame = achievementsingame;
+    this.achievementshighdifficulty = achievementshighdifficulty;
     this.platform = platform;
   }
 }

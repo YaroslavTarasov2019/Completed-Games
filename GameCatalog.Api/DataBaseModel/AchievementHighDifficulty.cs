@@ -8,7 +8,7 @@ namespace GameCatalog.Api.DataBaseModel
         public int ID { get; set; }
 
         [Required(ErrorMessage = "Id_Game is required")]
-        public int Id_Game { get; set; }
+        public int GameId { get; set; }
 
         [Required(ErrorMessage = "Player is required")]
         public int Player { get; set; }

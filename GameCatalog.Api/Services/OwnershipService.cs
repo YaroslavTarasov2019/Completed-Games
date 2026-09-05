@@ -22,7 +22,7 @@ namespace GameCatalog.Api.Services
 
         public void AddPurchaseService(MyModel2 data)
         {
-            int operationId = _add_to_database.Add_To_own_With_return(data.Name, data.Shop, data.Price, data.Date, data.Player, data.Currency.ToString());
+            int operationId = _add_to_database.Add_To_own_With_return(data.Name, data.Shop, data.Price, data.Date, data.Player, data.Currency);
 
             if (data.ListOfGames.Length >= 2)
             {

@@ -36,8 +36,12 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
+
 // Add services to the container.
 builder.Services.AddScoped<TokenService>();
+
+builder.Services.AddSingleton<IGameCacheService, GameCacheService>();
+builder.Services.AddScoped<ICurrencyService, CurrencyService>();
 
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IDiagramService, DiagramService>();
@@ -103,6 +107,7 @@ builder.Services.AddCors(options =>
 });
 
 
+builder.Services.AddOutputCache();
 
 
 var app = builder.Build();
@@ -135,6 +140,8 @@ app.UseCors("AllowFrontends");
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseOutputCache();
 
 app.MapControllers();
 

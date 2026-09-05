@@ -71,16 +71,12 @@ public class DetailsController : Controller
     [HttpPost("submitNewCommentForGame")]
     public IActionResult SubmitNewCommentForGame([FromBody] SubmitCommentForGameDto data)
     {
-        if (data == null)
-            return BadRequest("Нет данных");
+        if (data == null)   return BadRequest("Нет данных");
 
         if (ModelState.IsValid)
         {
             _detailsService.SubmitNewCommentForGame(data);
-            return Ok(new
-            {
-                message = "Данные успешно получены!"
-            });
+            return Ok(new { message = "Данные успешно получены!" });
         }
         return BadRequest("Некорректные данные.");
     }
@@ -88,16 +84,12 @@ public class DetailsController : Controller
     [HttpPost("submitNewPlatform")]
     public IActionResult SubmitNewPlatform([FromBody] SubmitPlatformDto data)
     {
-        if (data == null)
-            return BadRequest("Нет данных");
+        if (data == null)   return BadRequest("Нет данных");
 
         if (ModelState.IsValid)
         {
             _detailsService.SubmitNewPlatform(data);
-            return Ok(new
-            {
-                message = "Данные успешно получены!"
-            });
+            return Ok(new { message = "Данные успешно получены!" });
         }
         return BadRequest("Некорректные данные.");
     }
@@ -194,39 +186,42 @@ public class DetailsController : Controller
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
+    private int GetUserId()
+    {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (!int.TryParse(userId, out var parsedUserId)) return -401;
+        return parsedUserId;
+    }
+
     [Authorize]
     [HttpGet("game-details/{id}")]
     public async Task<IActionResult> GetGameDetails(int id)
     {
-        if (id == null || id <= 0)
-            return BadRequest("Invalid id");
-
-        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-        if (!int.TryParse(userId, out var parsedUserId))
-            return Unauthorized();
-
-        var details = await _detailsService.GetGameDetailsAsync(id, parsedUserId);
-
-        if (details == null)
-            return NotFound();
-
+        if (id <= 0)    return BadRequest("Invalid id");
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+        var details = await _detailsService.GetGameDetailsAsync(id, userId);
+        if (details == null)    return NotFound();
         return Ok(details);
     }
 
+    [Authorize]
     [HttpPost("increase-game-count")]
-    public IActionResult IncreaseCount([FromBody] GameIdUserIdDto value)
+    public IActionResult IncreaseCount([FromBody] GameIdDto value)
     {
-        var game = _detailsService.GetOne_countWalkthrough_ById_Game(value.GameId, value.UserId);
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        var game = _detailsService.GetOne_countWalkthrough_ById_Game(value.GameId, userId);
         if (game == null)
         {
-            _detailsService.Add_To_countWalkthrough_and_To_countPlayer(value.GameId, value.UserId);
-            _detailsService.Add_string_to_news_now_increase_count(value.GameId, value.UserId, 1);
+            _detailsService.Add_To_countWalkthrough_and_To_countPlayer(value.GameId, userId);
+            _detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, 1);
         }
         else
         {
             _detailsService.Update_countWalkthrough_Value(game, game.Value + 1);
-            _detailsService.Add_string_to_news_now_increase_count(value.GameId, value.UserId, game.Value + 1);
+            _detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, game.Value + 1);
         }
         return Ok(new { message = "Операция успешно выполнена" });
     }
@@ -235,9 +230,7 @@ public class DetailsController : Controller
     public IActionResult IncreaseDlcDoneCount([FromBody] DLCIdDto value)
     {
         var dlc = _detailsService.GetOne_dlc_ByDLC_Id(value.DLCId);
-        if (dlc == null)
-            return NotFound();
-
+        if (dlc == null)    return NotFound();
         _detailsService.Update_dlc_Count(dlc, dlc.Count + 1);
         return Ok(new { message = "Операция успешно выполнена" });
     }
@@ -260,12 +253,16 @@ public class DetailsController : Controller
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
-    [HttpPost("getCommentForGameByGameIdandUserId")]
-    public IActionResult GetCommentForGameByGameIdandUserId([FromBody] CommentForGameByGameIDandUserId data)
+    [Authorize]
+    [HttpPost("getCommentForGameByGameId")]
+    public IActionResult GetCommentForGameByGameId([FromBody] CommentForGameByGameIDandUserId data)
     {
         if (ModelState.IsValid)
         {
-            string value = _detailsService.GetCommentForGameByGameIdandUserId(data);
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(userId, out var parsedUserId)) return Unauthorized();
+
+            string value = _detailsService.GetCommentForGameByGameIdandUserId(data.GameId, parsedUserId);
             return Ok(new
             {
                 message = "Данные успешно получены!",
@@ -281,14 +278,7 @@ public class DLCIdDto
     public int DLCId { get; set; }
 }
 
-public class GameIdUserIdDto
+public class GameIdDto
 {
     public int GameId { get; set; }
-    public int UserId { get; set; }
-}
-
-public class GameDetailsRequest
-{
-    public int id { get; set; }
-    public int userId { get; set; }
 }
