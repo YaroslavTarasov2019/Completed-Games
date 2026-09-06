@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Text;
 using GameCatalog.Api.Contexts;
 using GameCatalog.Api.Interfaces.Queries;
 using GameCatalog.Api.Interfaces.Repository;
@@ -33,6 +34,10 @@ builder.Services
             ValidateLifetime = true
         };
     });
+
+builder.Services.AddDbContext<DBContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DBConnection")));
 
 builder.Services.AddAuthorization();
 

@@ -31,7 +31,7 @@ namespace GameCatalog.Api.Queries
             {
                 Name = game.Name,
                 Year = game.Year,
-                FirstGrade = _context.grade
+                FirstGrade = _context.Grade
                     .Where(g => g.Id_Game == game.Id && g.Player == 2)
                     .OrderByDescending(g => g.Id)
                     .FirstOrDefault()
@@ -109,7 +109,7 @@ namespace GameCatalog.Api.Queries
             {
                 Name = game.Name,
                 Year = game.Year,
-                FirstGrade = _context.grade
+                FirstGrade = _context.Grade
                     .Where(g => g.Id_Game == game.Id && g.Player == userId)
                     .OrderByDescending(g => g.Id)
                     .FirstOrDefault(),

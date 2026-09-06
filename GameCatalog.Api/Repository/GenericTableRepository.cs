@@ -1,29 +1,21 @@
 ﻿using GameCatalog.Api.Contexts;
 using GameCatalog.Api.Interfaces.Repository;
 
-namespace GameCatalog.Api.Repository
+namespace GameCatalog.Api.Repository;
+
+public class GenericTableRepository(DBContext context) : IGenericTableRepository
 {
-    public class GenericTableRepository : IGenericTableRepository
+    public List<IDictionary<string, object>> GetTable<TEntity>() where TEntity : class
     {
-        private readonly DBContext _context;
-
-        public GenericTableRepository(DBContext context)
-        {
-            _context = context;
-        }
-
-        public List<IDictionary<string, object>> GetTable<TEntity>() where TEntity : class
-        {
-            return _context.Set<TEntity>()
-                .AsEnumerable()
-                .Select(e => e.GetType()
-                    .GetProperties()
-                    .ToDictionary(
-                        prop => prop.Name,
-                        prop => prop.GetValue(e) ?? ""
-                    ))
-                .Cast<IDictionary<string, object>>()
-                .ToList();
-        }
+        return context.Set<TEntity>()
+            .AsEnumerable()
+            .Select(e => e.GetType()
+                .GetProperties()
+                .ToDictionary(
+                    prop => prop.Name,
+                    prop => prop.GetValue(e) ?? ""
+                ))
+            .Cast<IDictionary<string, object>>()
+            .ToList();
     }
 }

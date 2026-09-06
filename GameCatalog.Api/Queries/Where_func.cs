@@ -60,7 +60,7 @@ namespace GameCatalog.Api.Queries
         public IQueryable<Game> FilterListGameByPlayerandOpenStatusForReplay(IQueryable<Game> query, int player)
         {
             return query.Where(g =>
-                _context.grade.Any(gr =>
+                _context.Grade.Any(gr =>
                     gr.Id_Game == g.Id &&
                     gr.Player == player &&
                     gr.Grade_Value > 0

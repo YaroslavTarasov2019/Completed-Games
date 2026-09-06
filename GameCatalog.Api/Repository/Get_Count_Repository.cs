@@ -21,7 +21,7 @@ namespace GameCatalog.Api.Repository
 
         public int GetCountGamesForGradeByPlayer(int player)
         {
-            return _context.grade.Count(game => game.Grade_Value != 0 && game.Player == player);
+            return _context.Grade.Count(game => game.Grade_Value != 0 && game.Player == player);
         }
 
         public int GetGameCountForDecade(int decade)
@@ -36,27 +36,27 @@ namespace GameCatalog.Api.Repository
 
         public int GetCount_gamelanguage_ByOneLanguage(int language_id)
         {
-            return _context.gamelanguage.Where(l => l.Language_Id == language_id).Count();
+            return _context.GameLanguage.Where(l => l.Language_Id == language_id).Count();
         }
 
         public int GetCount_own_ByPlayer(int userId)
         {
-            return _context.own.Where(p => p.Player == userId).Count();
+            return _context.Own.Where(p => p.Player == userId).Count();
         }
 
         public int GetCount_own_ByPlayerandShop(int userId, int shop)
         {
-            return _context.own.Where(p => p.Player == userId && p.Shop == shop).Count();
+            return _context.Own.Where(p => p.Player == userId && p.Shop == shop).Count();
         }
 
         public int GetCountDoneDifferentGamesByPlayer(int player)
         {
-            return _context.grade.Count(game => game.Player == player && game.Grade_Value > 0);
+            return _context.Grade.Count(game => game.Player == player && game.Grade_Value > 0);
         }
         
         public int GetCountDoneDifferentGamesByAllPlayers()
         {
-            return _context.grade.GroupBy(x => x.Id_Game).Count(g => g.Any(x => x.Grade_Value != 0));
+            return _context.Grade.GroupBy(x => x.Id_Game).Count(g => g.Any(x => x.Grade_Value != 0));
         }
 
         public int GetGameCount()

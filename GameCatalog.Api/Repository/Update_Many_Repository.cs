@@ -18,7 +18,7 @@ namespace GameCatalog.Api.Repository
         {
             foreach (var card in cards)
             {
-                var existingCard = await _context.grade.FindAsync(card.Id);
+                var existingCard = await _context.Grade.FindAsync(card.Id);
                 if (existingCard != null)
                     existingCard.Grade_Value = card.Line_New;
             }

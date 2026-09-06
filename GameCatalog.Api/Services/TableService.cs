@@ -3,103 +3,87 @@ using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Server.Model;
 
-namespace GameCatalog.Api.Services
+namespace GameCatalog.Api.Services;
+
+public class TableService(IAdd_To_DataBase add_To_DataBase, IGet_One_Repository get_One_Repository, IGet_List_Repository get_List_Repository, IGenericTableRepository genericTableRepository, IGameCacheService gameCacheService) : ITableService
 {
-    public class TableService : ITableService
+    private async void AddListGame(TableRow data)
     {
-        private readonly IAdd_To_DataBase _add_To_DataBase;
-        private readonly IGet_One_Repository _get_One_Repository;
-        private readonly IGet_List_Repository _get_List_Repository;
-        private readonly IGenericTableRepository _genericTableRepository;
-        private readonly IGameCacheService _gameCacheService;
+        add_To_DataBase.Add_To(new TableRow { Table = data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = null, Value5 = null, Value6 = null });
+        await gameCacheService.InvalidateAsync();
+    }
 
-        public TableService(IAdd_To_DataBase add_To_DataBase, IGet_One_Repository get_One_Repository, IGet_List_Repository get_List_Repository, IGenericTableRepository genericTableRepository, IGameCacheService gameCacheService)
+    private static int ToInt(string s) => int.TryParse(s, out var i) ? i : 0;
+
+    public void AddRowDB(TableRow data)
+    {
+        Dictionary<string, Action<TableRow>> _addActions = new Dictionary<string, Action<TableRow>>(StringComparer.OrdinalIgnoreCase)
         {
-            _add_To_DataBase = add_To_DataBase;
-            _get_One_Repository = get_One_Repository;
-            _get_List_Repository = get_List_Repository;
-            _genericTableRepository = genericTableRepository;
-            _gameCacheService = gameCacheService;
-        }
+            ["listgame"] = AddListGame,
+            ["country"] = m => add_To_DataBase.Add_To(data),
+            ["developerandpublisher"] = m => add_To_DataBase.Add_To(data),
+            ["dlc"] = m => add_To_DataBase.Add_To(data),
+            ["gameplatform"] = m => add_To_DataBase.Add_To(data),
+            ["own"] = m => add_To_DataBase.Add_To(data),
+            ["ownListGame"] = m => add_To_DataBase.Add_To(data),
+            ["platform"] = m => add_To_DataBase.Add_To(data),
+            ["setting"] = m => add_To_DataBase.Add_To(data),
+            ["comment"] = m => add_To_DataBase.Add_To(data),
+            ["language"] = m => add_To_DataBase.Add_To(data),
+            ["company"] = m => add_To_DataBase.Add_To(data),
+            ["gamelanguage"] = m => add_To_DataBase.Add_To(data),
+            ["grade"] = m => add_To_DataBase.Add_To(data),
+            ["countWalktrough"] = m => add_To_DataBase.Add_To(data),
+            ["serie"] = m => add_To_DataBase.Add_To(data),
+            ["importantWord"] = m => add_To_DataBase.Add_To(data),
+            ["achievement"] = m => add_To_DataBase.Add_To(data),
+        };
 
-        private async void AddListGame(TableRow data)
+        if (_addActions.TryGetValue(data.Table.ToString(), out var action))
+            action(data);    
+    }
+
+    public IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton)
+    {
+        var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
         {
-            _add_To_DataBase.Add_To(new TableRow { Table = data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = null, Value5 = null, Value6 = null });
-            await _gameCacheService.InvalidateAsync();
-        }
+            ["listgame"] = genericTableRepository.GetTable<Game>,
+            ["country"] = genericTableRepository.GetTable<Country>,
+            ["developerandpublisher"] = genericTableRepository.GetTable<DeveloperAndPublisher>,
+            ["dlc"] = genericTableRepository.GetTable<DLC>,
+            ["gameplatform"] = genericTableRepository.GetTable<GamePlatform>,
+            ["own"] = genericTableRepository.GetTable<Own>,
+            ["ownListGame"] = genericTableRepository.GetTable<OwnListGame>,
+            ["platform"] = genericTableRepository.GetTable<Platform>,
+            ["setting"] = genericTableRepository.GetTable<Setting>,
+            ["comment"] = genericTableRepository.GetTable<Comment>,
+            ["company"] = genericTableRepository.GetTable<Company>,
+            ["language"] = genericTableRepository.GetTable<Language>,
+            ["gamelanguage"] = genericTableRepository.GetTable<GameLanguage>,
+            ["grade"] = genericTableRepository.GetTable<Grade>,
+            ["countWalktrough"] = genericTableRepository.GetTable<CountWalkthrough>,
+            ["countPlayer"] = genericTableRepository.GetTable<CountPlayer>,
+            ["serie"] = genericTableRepository.GetTable<Serie>,
+            ["importantWord"] = genericTableRepository.GetTable<ImportantWord>,
+            ["achievement"] = genericTableRepository.GetTable<Achievement>,
+            ["wishlist"] = genericTableRepository.GetTable<WishList>
+        };
 
-        private static int ToInt(string s) => int.TryParse(s, out var i) ? i : 0;
+        return actions.TryGetValue(submitButton, out var func)
+            ? func()
+            : Enumerable.Empty<IDictionary<string, object>>();
+    }
 
-        public void AddRowDB(TableRow data)
+    public IEnumerable<IDictionary<string, object>> GetTableDataByNameCropped(string submitButton)
+    {
+        var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
         {
-            Dictionary<string, Action<TableRow>> _addActions = new Dictionary<string, Action<TableRow>>(StringComparer.OrdinalIgnoreCase)
-            {
-                ["listgame"] = AddListGame,
-                ["country"] = m => _add_To_DataBase.Add_To(data),
-                ["developerandpublisher"] = m => _add_To_DataBase.Add_To(data),
-                ["dlc"] = m => _add_To_DataBase.Add_To(data),
-                ["gameplatform"] = m => _add_To_DataBase.Add_To(data),
-                ["own"] = m => _add_To_DataBase.Add_To(data),
-                ["ownListGame"] = m => _add_To_DataBase.Add_To(data),
-                ["platform"] = m => _add_To_DataBase.Add_To(data),
-                ["setting"] = m => _add_To_DataBase.Add_To(data),
-                ["comment"] = m => _add_To_DataBase.Add_To(data),
-                ["language"] = m => _add_To_DataBase.Add_To(data),
-                ["company"] = m => _add_To_DataBase.Add_To(data),
-                ["gamelanguage"] = m => _add_To_DataBase.Add_To(data),
-                ["grade"] = m => _add_To_DataBase.Add_To(data),
-                ["countWalktrough"] = m => _add_To_DataBase.Add_To(data),
-                ["serie"] = m => _add_To_DataBase.Add_To(data),
-                ["importantWord"] = m => _add_To_DataBase.Add_To(data),
-                ["achievement"] = m => _add_To_DataBase.Add_To(data),
-            };
+            ["listgame"] = get_List_Repository.Game_ModelRetCropped,
+            ["own"] = get_List_Repository.Own_ModelRetCropped
+        };
 
-            if (_addActions.TryGetValue(data.Table.ToString(), out var action))
-                action(data);    
-        }
-
-        public IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton)
-        {
-            var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
-            {
-                ["listgame"] = _genericTableRepository.GetTable<Game>,
-                ["country"] = _genericTableRepository.GetTable<Country>,
-                ["developerandpublisher"] = _genericTableRepository.GetTable<DeveloperAndPublisher>,
-                ["dlc"] = _genericTableRepository.GetTable<DLC>,
-                ["gameplatform"] = _genericTableRepository.GetTable<GamePlatform>,
-                ["own"] = _genericTableRepository.GetTable<Own>,
-                ["ownListGame"] = _genericTableRepository.GetTable<OwnListGame>,
-                ["platform"] = _genericTableRepository.GetTable<Platform>,
-                ["setting"] = _genericTableRepository.GetTable<Setting>,
-                ["comment"] = _genericTableRepository.GetTable<Comment>,
-                ["company"] = _genericTableRepository.GetTable<Company>,
-                ["language"] = _genericTableRepository.GetTable<Language>,
-                ["gamelanguage"] = _genericTableRepository.GetTable<GameLanguage>,
-                ["grade"] = _genericTableRepository.GetTable<Grade>,
-                ["countWalktrough"] = _genericTableRepository.GetTable<CountWalkthrough>,
-                ["countPlayer"] = _genericTableRepository.GetTable<CountPlayer>,
-                ["serie"] = _genericTableRepository.GetTable<Serie>,
-                ["importantWord"] = _genericTableRepository.GetTable<ImportantWord>,
-                ["achievement"] = _genericTableRepository.GetTable<Achievement>,
-                ["wishlist"] = _genericTableRepository.GetTable<WishList>
-            };
-
-            return actions.TryGetValue(submitButton, out var func)
-                ? func()
-                : Enumerable.Empty<IDictionary<string, object>>();
-        }
-
-        public IEnumerable<IDictionary<string, object>> GetTableDataByNameCropped(string submitButton)
-        {
-            var actions = new Dictionary<string, Func<IEnumerable<IDictionary<string, object>>>>(StringComparer.OrdinalIgnoreCase)
-            {
-                ["listgame"] = _get_List_Repository.Game_ModelRetCropped,
-                ["own"] = _get_List_Repository.Own_ModelRetCropped
-            };
-
-            return actions.TryGetValue(submitButton, out var func)
-                ? func()
-                : Enumerable.Empty<IDictionary<string, object>>();
-        }
+        return actions.TryGetValue(submitButton, out var func)
+            ? func()
+            : Enumerable.Empty<IDictionary<string, object>>();
     }
 }

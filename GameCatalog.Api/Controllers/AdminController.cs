@@ -1,27 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using GameCatalog.Api.Interfaces.Repository;
-using GameCatalog.Api.Interfaces.Services;
-using GameCatalog.Api.Model;
-using GameCatalog.Api.Services;
 using GameCatalog.Api.DataBaseModel;
 
 namespace GameCatalog.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AdminController : Controller
+public class AdminController(
+    IGenericTableRepository genericTableRepository
+    ) : Controller
 {
-    private readonly IGet_List_Repository _get_list_repository;
-    private readonly IGenericTableRepository _genericTableRepository;
-    private readonly IHomeService _homeService;
-
-    public AdminController(IHomeService homeService, IGet_List_Repository get_list_repository, IGenericTableRepository genericTableRepository)
-    {
-        _homeService = homeService;
-
-        _get_list_repository = get_list_repository;
-        _genericTableRepository = genericTableRepository;
-    }
 
     public string OpenList(List<IDictionary<string, object>> a1, string table_name)
     {
@@ -61,37 +49,37 @@ public class AdminController : Controller
     {
         //  await _changeService.CreateGroup(request);
 
-        List<IDictionary<string, object>> a1 = _genericTableRepository.GetTable<Abbreviation>();
-        List<IDictionary<string, object>> a2 = _genericTableRepository.GetTable<Achievement>();
-        List<IDictionary<string, object>> a3 = _genericTableRepository.GetTable<Comment>();
-        List<IDictionary<string, object>> a4 = _genericTableRepository.GetTable<Company>();
-        List<IDictionary<string, object>> a5 = _genericTableRepository.GetTable<Country>();
-        List<IDictionary<string, object>> a6 = _genericTableRepository.GetTable<CountWalkthrough>();
-        List<IDictionary<string, object>> a7 = _genericTableRepository.GetTable<CustomGroup>();
-        List<IDictionary<string, object>> a8 = _genericTableRepository.GetTable<CustomGroupListGameTierList>();
-        List<IDictionary<string, object>> a9 = _genericTableRepository.GetTable<CustomRatingGroup>();
-        List<IDictionary<string, object>> a10 = _genericTableRepository.GetTable<CustomRatingGroupListGame>();
-        List<IDictionary<string, object>> a11 = _genericTableRepository.GetTable<DeveloperAndPublisher>();
-        List<IDictionary<string, object>> a12 = _genericTableRepository.GetTable<DLC>();
-        List<IDictionary<string, object>> a13 = _genericTableRepository.GetTable<GameLanguage>();
-        List<IDictionary<string, object>> a14 = _genericTableRepository.GetTable<GameOfTheYear>();
-        List<IDictionary<string, object>> a15 = _genericTableRepository.GetTable<GamePlatform>();
-        List<IDictionary<string, object>> a16 = _genericTableRepository.GetTable<GameTag>();
-        List<IDictionary<string, object>> a17 = _genericTableRepository.GetTable<Grade>();
-        List<IDictionary<string, object>> a18 = _genericTableRepository.GetTable<ImageFile>();
-        List<IDictionary<string, object>> a19 = _genericTableRepository.GetTable<ImportantWord>();
-        List<IDictionary<string, object>> a20 = _genericTableRepository.GetTable<Language>();
-        List<IDictionary<string, object>> a21 = _genericTableRepository.GetTable<Game>();
-        List<IDictionary<string, object>> a22 = _genericTableRepository.GetTable<Note>();
-        List<IDictionary<string, object>> a23 = _genericTableRepository.GetTable<Own>();
-        List<IDictionary<string, object>> a24 = _genericTableRepository.GetTable<OwnListGame>();
-        List<IDictionary<string, object>> a25 = _genericTableRepository.GetTable<Platform>();
-        List<IDictionary<string, object>> a26 = _genericTableRepository.GetTable<ReleaseDate>();
-        List<IDictionary<string, object>> a27 = _genericTableRepository.GetTable<Serie>();
-        List<IDictionary<string, object>> a28 = _genericTableRepository.GetTable<Setting>();
-        List<IDictionary<string, object>> a29 = _genericTableRepository.GetTable<Tag>();
-        List<IDictionary<string, object>> a30 = _genericTableRepository.GetTable<WannaReplayGame>();
-        List<IDictionary<string, object>> a31 = _genericTableRepository.GetTable<WishList>();
+        List<IDictionary<string, object>> a1 = genericTableRepository.GetTable<Abbreviation>();
+        List<IDictionary<string, object>> a2 = genericTableRepository.GetTable<Achievement>();
+        List<IDictionary<string, object>> a3 = genericTableRepository.GetTable<Comment>();
+        List<IDictionary<string, object>> a4 = genericTableRepository.GetTable<Company>();
+        List<IDictionary<string, object>> a5 = genericTableRepository.GetTable<Country>();
+        List<IDictionary<string, object>> a6 = genericTableRepository.GetTable<CountWalkthrough>();
+        List<IDictionary<string, object>> a7 = genericTableRepository.GetTable<CustomGroup>();
+        List<IDictionary<string, object>> a8 = genericTableRepository.GetTable<CustomGroupListGameTierList>();
+        List<IDictionary<string, object>> a9 = genericTableRepository.GetTable<CustomRatingGroup>();
+        List<IDictionary<string, object>> a10 = genericTableRepository.GetTable<CustomRatingGroupListGame>();
+        List<IDictionary<string, object>> a11 = genericTableRepository.GetTable<DeveloperAndPublisher>();
+        List<IDictionary<string, object>> a12 = genericTableRepository.GetTable<DLC>();
+        List<IDictionary<string, object>> a13 = genericTableRepository.GetTable<GameLanguage>();
+        List<IDictionary<string, object>> a14 = genericTableRepository.GetTable<GameOfTheYear>();
+        List<IDictionary<string, object>> a15 = genericTableRepository.GetTable<GamePlatform>();
+        List<IDictionary<string, object>> a16 = genericTableRepository.GetTable<GameTag>();
+        List<IDictionary<string, object>> a17 = genericTableRepository.GetTable<Grade>();
+        List<IDictionary<string, object>> a18 = genericTableRepository.GetTable<ImageFile>();
+        List<IDictionary<string, object>> a19 = genericTableRepository.GetTable<ImportantWord>();
+        List<IDictionary<string, object>> a20 = genericTableRepository.GetTable<Language>();
+        List<IDictionary<string, object>> a21 = genericTableRepository.GetTable<Game>();
+        List<IDictionary<string, object>> a22 = genericTableRepository.GetTable<Note>();
+        List<IDictionary<string, object>> a23 = genericTableRepository.GetTable<Own>();
+        List<IDictionary<string, object>> a24 = genericTableRepository.GetTable<OwnListGame>();
+        List<IDictionary<string, object>> a25 = genericTableRepository.GetTable<Platform>();
+        List<IDictionary<string, object>> a26 = genericTableRepository.GetTable<ReleaseDate>();
+        List<IDictionary<string, object>> a27 = genericTableRepository.GetTable<Serie>();
+        List<IDictionary<string, object>> a28 = genericTableRepository.GetTable<Setting>();
+        List<IDictionary<string, object>> a29 = genericTableRepository.GetTable<Tag>();
+        List<IDictionary<string, object>> a30 = genericTableRepository.GetTable<WannaReplayGame>();
+        List<IDictionary<string, object>> a31 = genericTableRepository.GetTable<WishList>();
 
         string a = "";
 

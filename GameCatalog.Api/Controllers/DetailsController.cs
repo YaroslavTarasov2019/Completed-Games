@@ -8,15 +8,8 @@ namespace GameCatalog.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class DetailsController : Controller
+public class DetailsController(IDetailsService detailsService) : Controller
 {
-    private readonly IDetailsService _detailsService;
-
-    public DetailsController(IDetailsService detailsService)
-    {
-        _detailsService = detailsService;
-    }
-
     [HttpPost("submitNewDeveloper")]
     public IActionResult SubmitNewDeveloper([FromBody] SubmitDeveloperDto data)
     {
@@ -25,7 +18,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.AddDeveloperToGame(data);
+            detailsService.AddDeveloperToGame(data);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -42,7 +35,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.AddPublisherToGame(data);
+            detailsService.AddPublisherToGame(data);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -59,7 +52,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.SubmitNewLanguage(data);
+            detailsService.SubmitNewLanguage(data);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -75,7 +68,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.SubmitNewCommentForGame(data);
+            detailsService.SubmitNewCommentForGame(data);
             return Ok(new { message = "Данные успешно получены!" });
         }
         return BadRequest("Некорректные данные.");
@@ -88,7 +81,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.SubmitNewPlatform(data);
+            detailsService.SubmitNewPlatform(data);
             return Ok(new { message = "Данные успешно получены!" });
         }
         return BadRequest("Некорректные данные.");
@@ -102,7 +95,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.SubmitNewDLC(data);
+            detailsService.SubmitNewDLC(data);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -119,7 +112,7 @@ public class DetailsController : Controller
 
         if (ModelState.IsValid)
         {
-            _detailsService.SubmitNewAchievement(data);
+            detailsService.SubmitNewAchievement(data);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -131,58 +124,58 @@ public class DetailsController : Controller
     [HttpGet("getListOfCompanies")]
     public async Task<ActionResult<IEnumerable<string>>> GetListOfCompanies()
     {
-        var data = _detailsService.GetListOfCompanies();
+        var data = detailsService.GetListOfCompanies();
         return Ok(data);
     }
 
     [HttpGet("getListOfPlatforms")]
     public async Task<ActionResult<IEnumerable<string>>> GetListOfPlatforms()
     {
-        var data = _detailsService.GetListOfPlatforms();
+        var data = detailsService.GetListOfPlatforms();
         return Ok(data);
     }
 
     [HttpPost("toReplay/{id}/{player}")]
     public IActionResult ToReplay(int id, int player)
     {
-        var game = _detailsService.GetOne_wannaReplayGame_ById_GameandPlayer(id, player);
+        var game = detailsService.GetOne_wannaReplayGame_ById_GameandPlayer(id, player);
         if (game != null)
             return NotFound();
 
-        _detailsService.Add_To_wannaReplayGame(id, player);
+        detailsService.Add_To_wannaReplayGame(id, player);
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
     [HttpPost("toWishlist/{id}/{player}")]
     public IActionResult ToWishlist(int id, int player)
     {
-        var game = _detailsService.GetOne_wishList_ById_GameandPlayer(id, player);
+        var game = detailsService.GetOne_wishList_ById_GameandPlayer(id, player);
         if (game != null)
             return NotFound();
 
-        _detailsService.Add_To_wishList(id, player);
+        detailsService.Add_To_wishList(id, player);
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
     [HttpPost("ReplayRemove/{id}/{player}")]
     public IActionResult ReplayRemove(int id, int player)
     {
-        var game = _detailsService.GetOne_wannaReplayGame_ById_GameandPlayer(id, player);
+        var game = detailsService.GetOne_wannaReplayGame_ById_GameandPlayer(id, player);
         if (game == null)
             return NotFound();
 
-        _detailsService.Remove_From_wannaReplayGame(id, player);
+        detailsService.Remove_From_wannaReplayGame(id, player);
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
     [HttpPost("WishlistRemove/{id}/{player}")]
     public IActionResult WishlistRemove(int id, int player)
     {
-        var game = _detailsService.GetOne_wishList_ById_GameandPlayer(id, player);
+        var game = detailsService.GetOne_wishList_ById_GameandPlayer(id, player);
         if (game == null)
             return NotFound();
 
-        _detailsService.Remove_From_wishList(id, player);
+        detailsService.Remove_From_wishList(id, player);
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
@@ -200,7 +193,7 @@ public class DetailsController : Controller
         if (id <= 0)    return BadRequest("Invalid id");
         int userId = GetUserId();
         if (userId == -401) return Unauthorized();
-        var details = await _detailsService.GetGameDetailsAsync(id, userId);
+        var details = await detailsService.GetGameDetailsAsync(id, userId);
         if (details == null)    return NotFound();
         return Ok(details);
     }
@@ -212,16 +205,16 @@ public class DetailsController : Controller
         int userId = GetUserId();
         if (userId == -401) return Unauthorized();
 
-        var game = _detailsService.GetOne_countWalkthrough_ById_Game(value.GameId, userId);
+        var game = detailsService.GetOne_countWalkthrough_ById_Game(value.GameId, userId);
         if (game == null)
         {
-            _detailsService.Add_To_countWalkthrough_and_To_countPlayer(value.GameId, userId);
-            _detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, 1);
+            detailsService.Add_To_countWalkthrough_and_To_countPlayer(value.GameId, userId);
+            detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, 1);
         }
         else
         {
-            _detailsService.Update_countWalkthrough_Value(game, game.Value + 1);
-            _detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, game.Value + 1);
+            detailsService.Update_countWalkthrough_Value(game, game.Value + 1);
+            detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, game.Value + 1);
         }
         return Ok(new { message = "Операция успешно выполнена" });
     }
@@ -229,26 +222,26 @@ public class DetailsController : Controller
     [HttpPost("increase-dlc-done-count")]
     public IActionResult IncreaseDlcDoneCount([FromBody] DLCIdDto value)
     {
-        var dlc = _detailsService.GetOne_dlc_ByDLC_Id(value.DLCId);
+        var dlc = detailsService.GetOne_dlc_ByDLC_Id(value.DLCId);
         if (dlc == null)    return NotFound();
-        _detailsService.Update_dlc_Count(dlc, dlc.Count + 1);
+        detailsService.Update_dlc_Count(dlc, dlc.Count + 1);
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
     [HttpPost("change-grade/{id}/{player}/{grade}")]
     public IActionResult ChangeGrade(int id, int player, int grade)
     {
-        var game = _detailsService.GetOne_grade_ById_GameandPlayer(id, player);
+        var game = detailsService.GetOne_grade_ById_GameandPlayer(id, player);
         if (game == null)
         {
-            _detailsService.Add_grade(id, grade, player);
+            detailsService.Add_grade(id, grade, player);
         }
         else
         {
-            _detailsService.Update_grade_Grade_Value(game, grade);
+            detailsService.Update_grade_Grade_Value(game, grade);
         }
 
-        _detailsService.Add_string_to_news_now_changed_grade(id, grade, player);
+        detailsService.Add_string_to_news_now_changed_grade(id, grade, player);
 
         return Ok(new { message = "Операция успешно выполнена" });
     }
@@ -262,7 +255,7 @@ public class DetailsController : Controller
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!int.TryParse(userId, out var parsedUserId)) return Unauthorized();
 
-            string value = _detailsService.GetCommentForGameByGameIdandUserId(data.GameId, parsedUserId);
+            string value = detailsService.GetCommentForGameByGameIdandUserId(data.GameId, parsedUserId);
             return Ok(new
             {
                 message = "Данные успешно получены!",
