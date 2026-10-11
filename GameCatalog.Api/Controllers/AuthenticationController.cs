@@ -21,7 +21,7 @@ public class AuthenticationController(
         if (result == null)
             return BadRequest(new { message = "Error" });
 
-        var token = tokenService.CreateToken(result);
+        string? token = tokenService.CreateToken(result);
 
         return Ok(new
         {

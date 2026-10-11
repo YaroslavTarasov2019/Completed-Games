@@ -20,7 +20,7 @@ import { ByYearComponent } from './components/pages/by-year/by-year.component';
 import { OneYearComponent } from './components/pages/one-year/one-year.component';
 import { DiagramComponent } from './components/pages/diagram/diagram.component';
 import { HomeComponent } from './components/pages/home/home.component';
-import { CardListComponent } from './components/card-list/card-list.component';
+import { CardListComponent } from './components/pages/catalog/card-list/card-list.component';
 import { AuthorizationComponent } from './components/pages/authorization/authorization.component';
 import { ShowTableComponent } from './components/show-table/show-table.component';
 import { DetailsShowListComponent } from './components/details-show-list/details-show-list.component';
@@ -33,11 +33,12 @@ import { BreadcrumbsComponent } from './components/breadcrumbs/breadcrumbs.compo
 import { ContentBlockComponent } from './components/content-block/content-block.component';
 import { DetailsControlBlockButtonComponent } from './components/details-control-block-button/details-control-block-button.component';
 import { DetailsControlBlockComponent } from './components/details-control-block/details-control-block.component';
-import { DetailsGameHeaderComponent } from './components/details-game-header/details-game-header.component';
+import { DetailsGameHeaderComponent } from './components/pages/details/details-game-header/details-game-header.component';
 import { DetailsInputboxComponent } from './components/details-inputbox/details-inputbox.component';
 import { DetailsTwoBlocksComponent } from './components/details-two-blocks/details-two-blocks.component';
 import { DetailsThreeBlocksComponent } from './components/details-three-blocks/details-three-blocks.component';
 import { LinkToPagesComponent } from './components/pages/main/link-to-pages/link-to-pages.component';
+import { PaginationComponent } from './components/pages/catalog/pagination/pagination.component';
 
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import {
@@ -46,6 +47,9 @@ import {
   withFetch,
   withInterceptorsFromDi
 } from '@angular/common/http';
+import { CatalogFiltersComponent } from './components/catalog-filters/catalog-filters.component';
+import { ShowListAndAddItemWithAutocompleteComponent } from './components/pages/details/show-list-and-add-item-with-autocomplete/show-list-and-add-item-with-autocomplete.component';
+import { ShowListAndAddItemComponent } from './components/pages/details/show-list-and-add-item/show-list-and-add-item.component';
 
 @NgModule({
   declarations: [
@@ -76,7 +80,11 @@ import {
     DetailsInputboxComponent,
     DetailsTwoBlocksComponent,
     DetailsThreeBlocksComponent,
-    LinkToPagesComponent
+    LinkToPagesComponent,
+    PaginationComponent,
+    CatalogFiltersComponent,
+    ShowListAndAddItemWithAutocompleteComponent,
+    ShowListAndAddItemComponent
   ],
   imports: [
     BrowserModule,

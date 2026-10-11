@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using GameCatalog.Api.Interfaces.Services;
-using GameCatalog.Api.Server.Model;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Controllers;
 

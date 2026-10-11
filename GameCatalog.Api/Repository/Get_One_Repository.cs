@@ -91,21 +91,6 @@ public class Get_One_Repository(DBContext context) : IGet_One_Repository
             .FirstOrDefault();
     }
 
-    public async Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_Async(int id_game)
-    {
-        var query = from gp in context.GamePlatform
-                    join p in context.Platform on gp.Platform equals p.ID
-                    where gp.Id_Game == id_game
-                    select new GameWithPlatform
-                    {
-                        GameId = gp.Id_Game,
-                        Device = p.Device,
-                        Emulator = p.Emulator,
-                        Version = p.Version
-
-                    };
-        return await query.ToListAsync();
-    }
 
     // Move to new file
     public async Task Fire_games_from_group(int id_group)

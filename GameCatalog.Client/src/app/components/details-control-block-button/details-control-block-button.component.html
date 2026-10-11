@@ -1,36 +1,36 @@
 <ng-container *ngIf="func == 'toReplay'">
-    <button (click)="toReplay(userId)">
+    <button class="action-btn" (click)="toReplay(userId)">
         {{ label }}
     </button>
 </ng-container>
 
 <ng-container *ngIf="func == 'toWishlist'">
-    <button (click)="toWishlist(userId)">
+    <button class="action-btn" (click)="toWishlist(userId)">
         {{ label }}
     </button>
 </ng-container>
 
 <ng-container *ngIf="func == 'game-count'" >
-    <button (click)="IncreaseGameCount()">
+    <button class="action-btn" (click)="IncreaseGameCount()">
         {{ label }}
     </button>
 </ng-container>
 
 <ng-container *ngIf="func == 'DLC-count'" > 
-    <button (click)="IncreaseDLCDoneCount()">
+    <button class="action-btn" (click)="IncreaseDLCDoneCount()">
         {{ label }}
     </button>
 </ng-container>
 
 
 <ng-container *ngIf="func == 'toReplayRemove'">
-    <button (click)="ReplayRemove(userId)">
+    <button class="action-btn" (click)="ReplayRemove(userId)">
         {{ label }}
     </button>
 </ng-container>
 
 <ng-container *ngIf="func == 'toWishlistRemove'">
-    <button (click)="WishlistRemove(userId)">
+    <button class="action-btn" (click)="WishlistRemove(userId)">
         {{ label }}
     </button>
 </ng-container>

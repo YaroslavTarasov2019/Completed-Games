@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files 
 html, body {
   height: 100%;
   margin: 0;
@@ -7,7 +7,7 @@ html, body {
 
 body.black-body {
   background-color: black;
-  color: white; /* если нужно */
+  color: white;
 }
 
 body.white-body {
@@ -18,4 +18,63 @@ body.white-body {
 app-root {
   display: block;
   height: 100%;
+}
+
+
+*/
+
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b0e13;
+    --bg-secondary: #11151d;
+
+    --card: #151a23;
+    --card-hover: #1b222d;
+
+    --border: #252c38;
+
+    --text: #f1f3f6;
+    --text-secondary: #9299a6;
+
+    --accent: #6c63ff;
+    --accent-hover: #7b73ff;
+
+    --radius: 10px;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            rgba(108, 99, 255, 0.13),
+            transparent 40%
+        ),
+        var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
 }

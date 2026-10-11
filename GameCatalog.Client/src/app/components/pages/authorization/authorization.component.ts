@@ -48,7 +48,7 @@ export class AuthorizationComponent {
   onSubmit() {    
     this.submitUserData(this.loginForm).subscribe(response => {      
         localStorage.setItem('token', response.token);
-        this.cookieHelper.setCookie('id_user', response.id.toString(), 7);
+        this.cookieHelper.setCookie('id_user', response.id.toString(), 0.99);
         this.router.navigate(['/main']);
         console.error('Error:');
       }, error => {

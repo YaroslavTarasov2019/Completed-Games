@@ -8,7 +8,7 @@ export class CookieHelperService  {
 
   constructor(private cookieService: CookieService) {}
 
-  setCookie(key: string, value: string, days: number = 7): void {
+  setCookie(key: string, value: string, days: number = 1): void {
     this.cookieService.set(key, value, days, '/');
   }
 

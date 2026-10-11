@@ -1,16 +1,6 @@
-<div class="game-header">
-    <button 
-        (click)="!first_img && Prev_image()" 
-        [disabled]="first_img"
-        [ngClass]="{ 'inactive-btn': first_img }">
-        <=
-    </button>
-    <img class="game-image" src="{{ image }}" (error)="image = alt_image" 
-            alt="Game Image" [style.width.%]="new_width" height="auto" />
-    <button 
-        (click)="!last_img && Next_image()" 
-        [disabled]="last_img"
-        [ngClass]="{ 'inactive-btn': last_img }">
-        =>
-    </button>
+<div class="game-cover">
+    <img
+        src="{{ image }}"
+        alt="{{ game_name }}"
+    >
 </div>

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { GameInDetail } from '../../models/gameInDetail.model';
+import { GameInDetail } from '../../../../models/gameInDetail.model';
 
 @Component({
   selector: 'app-details-game-header',

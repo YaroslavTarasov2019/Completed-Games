@@ -1,26 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using GameCatalog.Api.Interfaces.Services;
-using GameCatalog.Api.Server.Model;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class TableController : Controller
+public class TableController(ITableService tableService) : Controller
 {
-    private readonly ITableService _tableService;
-
-    public TableController(ITableService tableService)
-    {
-        _tableService = tableService;
-    }
-
     [HttpPost("submitNewTableData")]
     public IActionResult SubmitNewTableData([FromBody] TableRowDto data)
     {
         if (ModelState.IsValid)
         {
-            _tableService.AddRowDB(new TableRow { Table = data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = data.Value4, Value5 = data.Value5, Value6 = data.Value6 });
+            tableService.AddRowDB(new TableRow { Table = data.Table, Value1 = data.Value1, Value2 = data.Value2, Value3 = data.Value3, Value4 = data.Value4, Value5 = data.Value5, Value6 = data.Value6 });
             return Ok(new { message = "Данные успешно получены!" });
         }
         return BadRequest("Некорректные данные.");
@@ -36,7 +29,7 @@ public class TableController : Controller
                 return Ok(new
                 {
                     message = "Данные успешно получены!",
-                    data = _tableService.GetTableDataByName(table)
+                    data = tableService.GetTableDataByName(table)
                 });
             }
             return BadRequest("Некорректные данные: table parameter missing.");
@@ -54,7 +47,7 @@ public class TableController : Controller
                 return Ok(new
                 {
                     message = "Данные успешно получены!",
-                    data = _tableService.GetTableDataByNameCropped(table)
+                    data = tableService.GetTableDataByNameCropped(table)
                 });
             }
             return BadRequest("Некорректные данные: table parameter missing.");

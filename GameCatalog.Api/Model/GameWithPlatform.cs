@@ -5,7 +5,7 @@ namespace GameCatalog.Api.Model
 {
     public class GameWithPlatform
     {
-        public int GameId { get; set; }
+        public int Id { get; set; }
         public string Device { get; set; } = string.Empty;
         public string Emulator { get; set; } = string.Empty;
         public string Version { get; set; } = string.Empty;

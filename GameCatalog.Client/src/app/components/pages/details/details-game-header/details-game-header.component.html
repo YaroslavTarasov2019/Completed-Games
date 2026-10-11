@@ -1,0 +1,75 @@
+<section class="game-hero" *ngIf="game">
+    <app-details-show-pictures [id]="id" [game_name]="game.name"></app-details-show-pictures>
+    
+
+    <div class="game-main-info">
+        <div class="game-title-row">
+            <div>
+                <h1>
+                    {{ game.name }}
+                </h1>
+
+                <p class="series">
+                    Серия:
+                    <span>{{ game.serie }}</span>
+                </p>
+            </div>
+            <span class="game-id">
+                #{{ game.id }}
+            </span>
+        </div>
+
+
+        <div class="main-stat-grid">
+            <div class="main-stat">
+                <span>
+                    Прохождений
+                </span>
+
+                <strong>
+                    {{ game.count }}
+                </strong>
+            </div>
+
+            <div class="main-stat">
+                <span>
+                    Оценка 1
+                </span>
+
+                <strong>
+                    {{ game.gradeY }}
+                </strong>
+            </div>
+
+            <div class="main-stat">
+                <span>
+                    Оценка 2
+                </span>
+
+                <strong>
+                    {{ game.gradeD }}
+                </strong>
+            </div>
+        </div>
+
+
+        <div class="game-tags">
+            <!--
+            <span class="tag">
+                RPG
+            </span>
+
+            <span class="tag">
+                Action
+            </span>
+
+            <span class="tag">
+                Open World
+            </span>
+            -->
+            <span class="tag">
+                {{ game.year }}
+            </span>
+        </div>
+    </div>
+</section>

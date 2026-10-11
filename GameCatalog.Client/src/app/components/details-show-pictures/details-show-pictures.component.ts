@@ -11,7 +11,7 @@ import { environment } from '../../../environments/environment';
 })
 export class DetailsShowPicturesComponent implements OnInit {
   @Input() id: number = 0;
-  @Input() new_width: number = 100;
+  @Input() game_name: string = "";
 
   path_to_image: string = "http://yaroslav09.somee.com/static/";
 

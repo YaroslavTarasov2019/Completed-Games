@@ -1,7 +1,93 @@
-<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' } ]"></app-breadcrumbs>
-
-
-
+<!--
 <ng-template #loading>
   <p>Loading game details...</p>
 </ng-template>
+-->
+
+<main class="container">
+
+    <!-- Breadcrumbs -->
+    <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' } ]"></app-breadcrumbs>
+
+    <!-- Page header -->
+    <section class="welcome">
+        <div>
+            <h1>
+                Добро пожаловать
+            </h1>
+
+            <p>
+                Следите за играми и последними изменениями в каталоге
+            </p>
+        </div>
+    </section>
+
+    <!-- Last completed games -->
+    <section class="section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Last completed games
+                </h2>
+
+                <p>
+                    Игры, которіе пройдені последними
+                </p>
+
+            </div>
+
+            <button class="section-link">
+                Все игры →
+            </button>
+
+        </div>
+
+
+        <div
+            class="last-games"
+            id="lastGames"
+        >
+            <!-- JS -->
+        </div>
+
+    </section>
+
+
+    <!-- Activity -->
+
+    <section class="section activity-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Последние действия
+                </h2>
+
+                <p>
+                    Последние изменения в каталоге
+                </p>
+
+            </div>
+
+            <button class="section-link">
+                Все действия →
+            </button>
+
+        </div>
+
+
+        <div
+            class="activity-list"
+            id="activityList"
+        >
+            <!-- JS -->
+        </div>
+
+    </section>
+
+</main>

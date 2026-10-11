@@ -1,8 +1,7 @@
-﻿namespace GameCatalog.Api.Model
+﻿namespace GameCatalog.Api.Model;
+
+public class CompanyDto
 {
-    public class CompanyDto
-    {
-        public int id { get; set; }
-        public string name { get; set; } = string.Empty;
-    }
+    public int id { get; set; }
+    public string name { get; set; } = string.Empty;
 }

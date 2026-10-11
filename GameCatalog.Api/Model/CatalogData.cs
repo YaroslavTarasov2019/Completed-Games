@@ -13,3 +13,14 @@
         public int Grade { get; set; }
     }
 }
+
+
+namespace GameCatalog.Api.Model
+{
+    public class CatalogDataShort
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public int Year { get; set; }
+    }
+}

@@ -1,16 +1,11 @@
 using Microsoft.AspNetCore.OutputCaching;
 
-public class GameCacheService : IGameCacheService
+namespace GameCatalog.Api.Services;
+
+public class GameCacheService(IOutputCacheStore cacheStore) : IGameCacheService
 {
-    private readonly IOutputCacheStore _cacheStore;
-
-    public GameCacheService(IOutputCacheStore cacheStore)
-    {
-        _cacheStore = cacheStore;
-    }
-
     public async Task InvalidateAsync()
     {
-        await _cacheStore.EvictByTagAsync("games", default);
+        await cacheStore.EvictByTagAsync("games", default);
     }
 }

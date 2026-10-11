@@ -1,5 +1,5 @@
 ﻿using GameCatalog.Api.DataBaseModel;
-using GameCatalog.Api.Server.Model;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Interfaces.Repository
 {

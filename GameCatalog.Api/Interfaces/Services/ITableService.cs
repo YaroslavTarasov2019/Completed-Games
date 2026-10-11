@@ -1,12 +1,10 @@
-﻿using GameCatalog.Api.Model.Authentication;
-using GameCatalog.Api.Server.Model;
+﻿using GameCatalog.Api.Model;
 
-namespace GameCatalog.Api.Interfaces.Services
+namespace GameCatalog.Api.Interfaces.Services;
+
+public interface ITableService
 {
-    public interface ITableService
-    {
-        void AddRowDB(TableRow model);
-        IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton);
-        IEnumerable<IDictionary<string, object>> GetTableDataByNameCropped(string submitButton);
-    }
+    void AddRowDB(TableRow model);
+    IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton);
+    IEnumerable<IDictionary<string, object>> GetTableDataByNameCropped(string submitButton);
 }

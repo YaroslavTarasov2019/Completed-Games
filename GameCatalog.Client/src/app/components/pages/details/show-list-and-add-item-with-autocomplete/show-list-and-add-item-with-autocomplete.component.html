@@ -1,0 +1,72 @@
+<div class="data-card">
+    <div class="data-card-header">
+        <div>
+            <h3>
+                {{ title }}
+            </h3>
+
+            <span class="data-count">
+                {{ items_len }} значение
+            </span>
+        </div>
+        <button
+            class="add-select-btn"
+            (click)="showAdd()"
+        >
+            + Add
+        </button>
+    </div>
+
+    <div
+        class="value-list"
+    >
+        <ng-container *ngFor="let item of items">
+            <div class="value-item">
+                {{ item.value }}
+
+                <button class="remove-value" (click)="removeValue(item.id)">
+                    x
+                </button>
+            </div>
+        </ng-container>
+    </div>
+
+    <select
+        *ngIf="showSelect"
+        class="hidden-select"
+        (change)="OnSelectChange($event)"
+    >
+        <option value="">
+            Выберите {{ type }}
+        </option>
+
+        <ng-container *ngIf="type == 'developer' || type == 'publisher'">
+            <ng-container *ngFor="let item of companies">
+                <option [value]="item.id">
+                    {{ item.name }}
+                </option>
+            </ng-container>
+        </ng-container>
+        <ng-container *ngIf="type == 'platform'">
+            <ng-container *ngFor="let item of platforms">
+                <option [value]="item.id">
+                    {{ item.description }}
+                </option>
+            </ng-container>
+        </ng-container>
+        <ng-container *ngIf="type == 'language'">
+            <ng-container *ngFor="let item of languages">
+                <option [value]="item.id">
+                    {{ item.name }}
+                </option>
+            </ng-container>
+        </ng-container>
+        <ng-container *ngIf="type == 'achievementsinshop'">
+            <ng-container *ngFor="let item of shops">
+                <option [value]="item.id">
+                    {{ item.name }}
+                </option>
+            </ng-container>
+        </ng-container>
+    </select>
+</div>

@@ -196,45 +196,55 @@ public class Update_Repository(DBContext context) : IUpdate_Repository
 
     public void Update_own_ByGame(Own own, string Game)
     {
-        throw new NotImplementedException();
+        own.Game = Game;
+        context.SaveChanges();
     }
     public void Update_own_ByShop(Own own, int Shop)
     {
-        throw new NotImplementedException();
+        own.Shop = Shop;
+        context.SaveChanges();
     }
     public void Update_own_ByPrice(Own own, int Price)
     {
-        throw new NotImplementedException();
+        own.Price = Price;
+        context.SaveChanges();
     }
     public void Update_own_ByDate(Own own, string Date)
     {
-        throw new NotImplementedException();
+        own.Date = Date;
+        context.SaveChanges();
     }
 
     public void Update_ownlistgame_ById_Game(OwnListGame ownListGame, int Id_Game)
     {
-        throw new NotImplementedException();
+        ownListGame.Id_Game = Id_Game;
+        context.SaveChanges();
     }
-    public void Update_ownlistgame_ByType(OwnListGame ownListGame, string Type)
+    public void Update_ownlistgame_ByType(OwnListGame ownListGame, int Type)
     {
-        throw new NotImplementedException();
+        ownListGame.Type = Type;
+        context.SaveChanges();
     }
     public void Update_ownlistgame_ByID_Own(OwnListGame ownListGame, int ID_Own)
     {
-        throw new NotImplementedException();
+        ownListGame.ID_Own = ID_Own;
+        context.SaveChanges();
     }
 
-    public void Update_platform_ByName(Platform platform, string Name)
+    public void Update_platform_ByDevice(Platform platform, string Device)
     {
-        throw new NotImplementedException();
+        platform.Device = Device;
+        context.SaveChanges();
     }
     public void Update_platform_ByEmulator(Platform platform, string Emulator)
     {
-        throw new NotImplementedException();
+        platform.Emulator = Emulator;
+        context.SaveChanges();
     }
     public void Update_platform_ByVersion(Platform platform, string Version)
     {
-        throw new NotImplementedException();
+        platform.Version = Version;
+        context.SaveChanges();
     }
 
     public void Update_serie_ByValue(Serie serie, string Value)

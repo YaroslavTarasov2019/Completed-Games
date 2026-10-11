@@ -1,20 +1,19 @@
 ﻿using System.Runtime.Serialization;
 
-namespace GameCatalog.Api.Model
+namespace GameCatalog.Api.Model;
+
+public class CatalogModel2
 {
-    public class CatalogModel2
-    {
-        public int Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public int ImagePath { get; set; }
-        public int Serie { get; set; }
-        public int Year { get; set; }
-        public int Count { get; set; }
-        
-        public string Epic { get; set; } = string.Empty;
-        public string Steam { get; set; } = string.Empty;
-        public string Uplay { get; set; } = string.Empty;
-        public int Grade { get; set; }
-        
-    }
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public int ImagePath { get; set; }
+    public int Serie { get; set; }
+    public int Year { get; set; }
+    public int Count { get; set; }
+
+    public string Epic { get; set; } = string.Empty;
+    public string Steam { get; set; } = string.Empty;
+    public string Uplay { get; set; } = string.Empty;
+    public int Grade { get; set; }
+
 }

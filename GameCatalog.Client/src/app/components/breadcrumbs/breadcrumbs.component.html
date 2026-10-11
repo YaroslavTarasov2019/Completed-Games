@@ -1,12 +1,9 @@
-<div
-    [style.background]="theme.background"
-    [style.color]="theme.text_with_link"
-    class="content">
-    <nav class="breadcrumbs" *ngIf="items && items.length">
+<div class="breadcrumbs">
+    <ng-container *ngIf="items && items.length">
         <ng-container *ngFor="let i of items; let last = last">
-            <a *ngIf="!last" href="{{i.url}}">{{ i.label }}</a>
-            <span *ngIf="last">{{ i.label }}</span>
+            <a class="current" *ngIf="!last" href="{{i.url}}">{{ i.label }}</a>
+            <span class="current" *ngIf="last">{{ i.label }}</span>
             <span *ngIf="!last"> &gt; </span>
         </ng-container>
-    </nav>
+    </ng-container>
 </div>

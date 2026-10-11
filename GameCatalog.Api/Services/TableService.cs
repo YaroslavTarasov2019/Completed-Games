@@ -1,7 +1,7 @@
 ﻿using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
-using GameCatalog.Api.Server.Model;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Services;
 
@@ -40,7 +40,7 @@ public class TableService(IAdd_To_DataBase add_To_DataBase, IGet_One_Repository 
         };
 
         if (_addActions.TryGetValue(data.Table.ToString(), out var action))
-            action(data);    
+            action(data);
     }
 
     public IEnumerable<IDictionary<string, object>> GetTableDataByName(string submitButton)

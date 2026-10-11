@@ -1,4 +1,4 @@
-﻿namespace GameCatalog.Api.Server.Model
+﻿namespace GameCatalog.Api.Model
 {
     public class TableRowDto
     {

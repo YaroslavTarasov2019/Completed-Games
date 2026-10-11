@@ -1,0 +1,49 @@
+<div class="bottom-pagination">
+
+    <button
+        class="page-btn"
+        [disabled]="pageNumber === 1"
+        (click)="sendValue(pageNumber - 1)"
+    >
+        ‹
+    </button>
+
+    <div class="page-slots">
+
+        <ng-container *ngFor="let page of pages">
+
+            <span
+                *ngIf="page === '...'"
+                class="pagination-dots"
+            >
+                ...
+            </span>
+
+            <span
+                *ngIf="page === ''"
+                class="page-placeholder"
+            >
+            </span>
+
+            <button
+                *ngIf="page !== '...' && page !== ''"
+                class="page-btn"
+                [class.active]="page === pageNumber"
+                (click)="selectPage(page)"
+            >
+                {{ page }}
+            </button>
+
+        </ng-container>
+
+    </div>
+
+    <button
+        class="page-btn"
+        [disabled]="pageNumber === pageAmount"
+        (click)="sendValue(pageNumber + 1)"
+    >
+        ›
+    </button>
+
+</div>

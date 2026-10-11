@@ -45,7 +45,7 @@ public class AdminController(
     }
 
     [HttpPost("func")]
-    public async Task<FileStreamResult> Func()
+    public FileStreamResult Func()
     {
         //  await _changeService.CreateGroup(request);
 

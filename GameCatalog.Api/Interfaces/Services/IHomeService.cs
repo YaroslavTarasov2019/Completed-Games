@@ -1,13 +1,11 @@
-﻿using GameCatalog.Api.DataBaseModel;
-using GameCatalog.Api.Model;
+﻿using GameCatalog.Api.Model;
 
-namespace GameCatalog.Api.Interfaces.Services
+namespace GameCatalog.Api.Interfaces.Services;
+
+public interface IHomeService
 {
-    public interface IHomeService
-    {
-        Task<GameDetailsSmallDto?> GetGameDetailsSmallAsync(int id);
-        Task<List<WishlistData>> GetGamesinWishList(int userId);
-        int AmountofDiffGames();
+    Task<GameDetailsSmallDto?> GetGameDetailsSmallAsync(int id);
+    Task<List<WishlistData>> GetGamesinWishList(int userId);
+    int AmountofDiffGames();
 
-    }
 }

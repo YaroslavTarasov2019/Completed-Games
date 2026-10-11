@@ -1,7 +1,7 @@
 ﻿using GameCatalog.Api.Contexts;
 using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Interfaces.Repository;
-using GameCatalog.Api.Server.Model;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Repository;
 
@@ -58,6 +58,34 @@ public class Add_To_DataBase(DBContext context) : IAdd_To_DataBase
                         Text = model.Value3,
                     });
                 break;
+            case "achievementinshop":
+                if (model.Value2 == null || model.Value3 == null || model.Value4 == null) return;
+                Add(new AchievementPercentInShop()
+                    {
+                        GameId = Convert.ToInt32(model.Value1),
+                        PlayerId = Convert.ToInt32(model.Value2),
+                        ShopId = Convert.ToInt32(model.Value3),
+                        Amount = Convert.ToInt32(model.Value4)
+                    });
+                break;
+            case "achievementingame":
+                if (model.Value2 == null || model.Value3 == null) return;
+                Add(new AchievementPercentInGame()
+                    {
+                        GameId = Convert.ToInt32(model.Value1),
+                        Player = Convert.ToInt32(model.Value2),
+                        Amount = Convert.ToInt32(model.Value3),
+                    });
+                break;
+            case "achievementhighdifficulty":
+                if (model.Value2 == null || model.Value3 == null) return;
+                Add(new AchievementHighDifficulty()
+                    {
+                        GameId = Convert.ToInt32(model.Value1),
+                        Player = Convert.ToInt32(model.Value2),
+                        DifficultyName = model.Value3,
+                    });
+                break;
             case "language":
                 Add(new Language
                     {
@@ -100,7 +128,8 @@ public class Add_To_DataBase(DBContext context) : IAdd_To_DataBase
                 Add(new GamePlatform
                     {
                         Id_Game = Convert.ToInt32(model.Value1),
-                        Platform = Convert.ToInt32(model.Value2)
+                        Platform = Convert.ToInt32(model.Value2),
+                        PlayerId = Convert.ToInt32(model.Value3)
                     });
                 break;
             case "own":

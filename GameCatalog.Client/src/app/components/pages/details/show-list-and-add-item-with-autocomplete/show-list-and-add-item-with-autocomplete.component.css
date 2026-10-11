@@ -1,0 +1,178 @@
+.data-card {
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    background: rgba(17, 21, 29, 0.85);
+
+    padding: 17px;
+
+    min-height: 145px;
+}
+
+
+.data-card-header {
+
+    display: flex;
+
+    align-items: start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 14px;
+}
+
+
+.data-card-header h3 {
+
+    margin: 0 0 3px;
+
+    font-size: 14px;
+}
+
+
+.data-count {
+
+    color: #697281;
+
+    font-size: 10px;
+}
+
+
+.add-select-btn {
+
+    border: 1px solid var(--border);
+
+    background: #0d1117;
+
+    color: var(--text-secondary);
+
+    padding: 6px 10px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.add-select-btn:hover {
+
+    border-color: var(--accent);
+
+    color: white;
+
+    background: var(--accent-soft);
+}
+
+.value-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+
+.value-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 9px;
+
+    border-radius: 6px;
+
+    background: #0d1117;
+
+    border: 1px solid var(--border);
+
+    color: #c6cad2;
+
+    font-size: 12px;
+}
+
+
+.remove-value {
+
+    width: 17px;
+
+    height: 17px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: #667080;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    line-height: 15px;
+}
+
+
+.remove-value:hover {
+
+    color: var(--danger);
+
+    background: var(--danger-soft);
+}
+
+input,
+textarea,
+select {
+
+    width: 100%;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    background: #0d1117;
+
+    color: var(--text);
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+
+input,
+select {
+
+    height: 40px;
+
+    padding: 0 11px;
+}
+
+
+input:focus,
+textarea:focus,
+select:focus {
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px rgba(108, 99, 255, 0.12);
+}

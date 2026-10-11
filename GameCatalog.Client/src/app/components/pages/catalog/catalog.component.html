@@ -1,69 +1,51 @@
-<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' } ]"></app-breadcrumbs>
+<main class="container">
+    <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' } ]"></app-breadcrumbs>
 
-<app-content-block>
-  <div class="radio-inputs">
-    <label class="radio" *ngFor="let option of options_radio">
-      <input
-        type="radio"
-        name="mode"
-        [value]="option.value"
-        [(ngModel)]="selectedMode"
-        (change)="onModeChange()"
-      />
-      <span class="name">{{ option.label }}</span>
-    </label>
-  </div>
+    <!-- Page title -->
+    <div class="page-header">
+        <div>
+            <h1>Catalog of games</h1>
+            <p>All games in one place</p>
+        </div>
 
-  <br>
+        <div class="game-count">
+            <strong id="totalCount">{{ gameCount }}</strong>
+            <span>games</span>
+        </div>
+    </div>
 
-  <div class="filters_button" *ngIf="selectedMode == 'none'">
-    <button (click)="toggle()">Filters</button>
-  </div>
-  
-  <div *ngIf="selectedMode == 'none' && isVisible" class="filters">
-    <ng-container >
-      <h4>Search by name</h4>
-      <app-details-inputbox
-          [type]="'noautocomplete'"
-          [(value)]="filterText"
-          (enter)="applyFilters()"
-          [isReadOnly]="false"
-      ></app-details-inputbox>
-    </ng-container>
-    <br>
-    <br>
+    <!-- Filters -->
+    <app-catalog-filters
+        (applyFilters)="onFiltersApplied($event)"
+    ></app-catalog-filters>
 
-    <ngx-slider
-      *ngIf="isBrowser"
-      [(value)]="minValue"
-      [(highValue)]="maxValue"
-      [options]="options"
-      (userChangeEnd)="applyFilters()"
-    ></ngx-slider>
-    <p>Year from {{ minValue }} to {{ maxValue }}</p>
+    <div class="catalog-toolbar">
+        <div class="results-info">
+            Showing <strong>{{ showedfrom }}-{{ showedto }}</strong> of <strong>{{ gameCount }}</strong>
+        </div>
+    </div>
 
+    <!-- Pagination TOP -->
+    <app-pagination
+      [pageNumber]="pageNumber"
+      [pageAmount]="pageAmount"
+      (valueChange)="changePage($event)"
+    ></app-pagination>
 
-    <ngx-slider
-      *ngIf="isBrowser"
-      [(value)]="minValueC"
-      [options]="optionsC"
-      (userChangeEnd)="applyFilters()"
-    ></ngx-slider>  
-  </div>
-
-    <br>
-    <br>
-    <br>
-
+    <!-- Games -->
     <app-card-list
+      [pageNumber]="pageNumber"
+      [pageAmount]="pageAmount"
       *ngIf="showCardList && (selectedMode == 'none' || selectedMode == 'replay' || selectedMode == 'play')"
       [controller]="selectedMode === 'replay' ? 'Replay' : selectedMode === 'play' ? 'Home' : 'Catalog'"
-      [method]="selectedMode === 'replay' ? 'replay-data' : selectedMode === 'play' ? 'get' : 'data-endpoint2'"
-      [userId]="isFiltered && selectedMode == 'none' ? userId : -1"
-      [countReloads]="selectedMode == 'none' && isFiltered ? countReloads : 0"
-      [filterText]="isFiltered && selectedMode == 'none' ? filterText : ''" 
-      [minValueC]="isFiltered && selectedMode == 'none' ? minValueC : -1" 
-      [minValue]="isFiltered && selectedMode == 'none' ? minValue : 1980" 
-      [maxValue]="isFiltered && selectedMode == 'none' ? maxValue : 2030"
+      [method]="selectedMode === 'replay' ? 'replay-data' : selectedMode === 'play' ? 'get' : 'get-games'"
+      [filters]="filtersData"
+      (countItemsChange)="onCountItemsChange($event)"
     ></app-card-list>
-</app-content-block>
+
+    <app-pagination
+      [pageNumber]="pageNumber"
+      [pageAmount]="pageAmount"
+      (valueChange)="changePage($event)"
+    ></app-pagination>
+</main>

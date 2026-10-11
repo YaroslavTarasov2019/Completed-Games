@@ -1,5 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Options } from '@angular-slider/ngx-slider';
+import { Component, OnInit } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { SearchStateService } from '../../../services/search-state/search-state.service';
@@ -7,6 +6,8 @@ import { CookieHelperService } from '../../../services/cookie/cookie-helper.serv
 import { Router } from '@angular/router';
 import { LABELS_FOR_COUNT } from './data/labels-for-count';
 import { OPTIONS_RADIO } from './data/options-radio';
+import { CardListServiceService } from '../../../services/card-list/card-list-service.service';
+import { FiltersData } from '../../../models/filtersData.model';
 
 @Component({
   selector: 'app-catalog',
@@ -16,18 +17,25 @@ import { OPTIONS_RADIO } from './data/options-radio';
 })
 
 export class CatalogComponent implements OnInit {
+  title = 'Catalog';
+  readonly amountGamesOnPage: number = 90;
+  
+  filtersData: FiltersData = new FiltersData();
+
   bgColor = 'white';  
   isBrowser: boolean;
-  isFiltered: boolean = false;
-  countReloads: number = 0;
   isVisible = false;
-  filterText: string = '';
+  
   query = '';
   userId: number = -1;
   selectedMode: string = 'none';
   options_radio = OPTIONS_RADIO;
   
-  constructor(private cookieHelper: CookieHelperService, private router: Router, @Inject(PLATFORM_ID) private platformId: Object, private state: SearchStateService) {
+  pageNumber: number = 1;
+  pageAmount: number = 1;
+  gameCount: number = 0;
+  
+  constructor(private cookieHelper: CookieHelperService, private router: Router, @Inject(PLATFORM_ID) private platformId: Object, private state: SearchStateService, private cardListService: CardListServiceService) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
@@ -37,40 +45,41 @@ export class CatalogComponent implements OnInit {
       this.router.navigate(['/auth']);
     }
     this.userId = Number(userId);
-    this.filterText = this.state.query;
-    if (this.filterText != '' && this.filterText)
+    this.filtersData.search = this.state.query;
+    if (this.filtersData.search != '' && this.filtersData.search)
     {
-      this.countReloads= this.countReloads + 1;
-      this.isFiltered = true;
+      this.filtersData.isFiltered = true;
     }
   }
+  
+  controller: string = 'Catalog';
+  method: string = 'getCountOfGames';
+  
 
-  minValue: number = 1980;
-  maxValue: number = 2030;
-  options: Options = {
-    floor: 1980,
-    ceil: 2030
-  };
+  showedfrom: number = this.amountGamesOnPage * (this.pageNumber - 1) + 1;
+  showedto: number = this.showedfrom + this.amountGamesOnPage - 1;
 
   getLabel(value: number): string {
     const index = value + 5;
     return LABELS_FOR_COUNT[index] ?? '';
   }
 
-  minValueC: number = -1;
-  optionsC: Options = {
-    floor: -5,
-    ceil: 10,
-    showTicks: true,
-    translate: (value: number): string => {
-      return this.getLabel(value);
-    }
-  };
+  changePage(page: number) {
+    this.pageNumber = page;
+    this.updateShownRange();
+  }
 
-  applyFilters() {
-    this.countReloads = this.countReloads + 1;
-    this.isFiltered = true;
-    this.state.query = this.filterText;
+  updateShownRange(): void {
+    this.showedfrom =
+      this.gameCount === 0
+        ? 0
+        : this.amountGamesOnPage * (this.pageNumber - 1) + 1;
+
+    this.showedto =
+      Math.min(
+        this.showedfrom + this.amountGamesOnPage - 1,
+        this.gameCount
+      );
   }
 
   toggle() {
@@ -87,5 +96,37 @@ export class CatalogComponent implements OnInit {
     });
   }
 
-  title = 'Catalog';
+  onCountItemsChange(count: number): void {
+    this.gameCount = count;
+    this.pageAmount = Math.ceil(
+      count / this.amountGamesOnPage
+    );
+
+    this.updateShownRange();
+  }
+
+
+  onFiltersApplied(filters: {
+    yearFrom: number;
+    yearTo: number;
+    search: string;
+    isFiltered: boolean;
+  }): void {
+
+    this.filtersData = {
+      ...this.filtersData,
+      yearFrom: filters.yearFrom,
+      yearTo: filters.yearTo,
+      search: filters.search,
+      isFiltered: filters.isFiltered
+    };
+
+
+    this.state.query = this.filtersData.search;
+
+    this.changePage(1);
+  }
 }
+
+
+

@@ -24,3 +24,20 @@ export class Game {
     this.uplay = uplay;
   }
 }
+
+
+
+export class GameShort {
+  id: number;
+  name: string;
+  image: string;
+  year: number;
+
+  constructor(id: number, name: string, image: string, year: number) {
+    this.id = id;
+    this.name = name;
+    this.image = image;
+    this.year = year;
+  }
+}
+

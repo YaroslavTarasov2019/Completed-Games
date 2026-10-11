@@ -1,0 +1,40 @@
+<div class="data-card">
+    <div class="data-card-header">
+        <div>
+            <h3>
+                {{ title }}
+            </h3>
+
+            <span class="data-count">
+                {{ items_len }} значение
+            </span>
+        </div>
+        <button
+            class="add-select-btn"
+            (click)="showAdd()"
+        >
+            + Add
+        </button>
+    </div>
+
+    <div
+        class="value-list"
+        id="developers-list"
+    >
+        <ng-container *ngFor="let item of items">
+            <div class="value-item">
+                {{ item.value }}
+
+                <button class="remove-value" (click)="removeValue(item.id)">
+                    x
+                </button>
+            </div>
+        </ng-container>
+    </div>
+
+    <input *ngIf="showInput"
+        class="hidden-select"
+        #inputElement
+        (keydown.enter)="OnEnter(inputElement.value)"
+    >
+</div>

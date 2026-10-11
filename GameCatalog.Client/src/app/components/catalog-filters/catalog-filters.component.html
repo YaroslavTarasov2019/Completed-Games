@@ -1,0 +1,61 @@
+<section class="filters" [class.open]="isFiltersOpen">
+    <button class="filters-header" id="filterToggle" (click)="toggleFilters()">
+        <div class="filter-title">
+            <span class="filter-icon">☷</span>
+            <span>Фильтры</span>
+        </div>
+
+        <span class="filter-arrow" id="filterArrow">⌄</span>
+    </button>
+
+    <div class="filters-content" id="filtersContent">
+        <div class="filter-group search-group">
+            <label for="search">Поиск по названию</label>
+
+            <div class="search-wrapper">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="search"
+                    [(ngModel)]="search"
+                    placeholder="Например, The Witcher..."
+                >
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Год выпуска</label>
+
+            <div class="year-inputs">
+                <input
+                    type="number"
+                    id="yearFrom"
+                    [(ngModel)]="yearFrom"
+                    placeholder="От"
+                    min="1980"
+                    max="2030"
+                >
+
+                <span>—</span>
+                <input
+                    type="number"
+                    id="yearTo"
+                    [(ngModel)]="yearTo"
+                    placeholder="До"
+                    min="1980"
+                    max="2030"
+                >
+            </div>
+        </div>
+
+        <div class="filter-group filter-actions">
+            <button class="clear-btn" id="clearFilters" (click)="reset()">
+                Сбросить
+            </button>
+
+            <button class="apply-btn" id="applyFilters" (click)="apply()">
+                Применить
+            </button>
+        </div>
+    </div>
+</section>

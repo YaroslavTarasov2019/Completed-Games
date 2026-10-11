@@ -1,16 +1,30 @@
-button {
-  padding: 10px 16px;
-  margin-top: 6px;
-  border: none;
-  border-radius: 6px;
-  background: #007bff;
-  color: white;
-  cursor: pointer;
-  transition: 0.3s;
-  font-size: 15px;
-  width: 100%;
+.action-btn {
+
+    height: 36px;
+
+    padding: 0 12px;
+
+    border-radius: 6px;
+
+    border: 1px solid var(--border);
+
+    background: #0d1117;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
 }
 
-button:hover {
-  background: #0056b3;
+
+.action-btn:hover {
+
+    color: white;
+
+    border-color: var(--border-hover);
+
+    background: #171c25;
 }

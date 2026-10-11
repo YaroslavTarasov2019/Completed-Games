@@ -1,23 +1,48 @@
-<div class="actions-grid">
-    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toReplay'" [label]="'Replay Me'"></app-details-control-block-button>
-    <ng-container *ngIf="userId == 2" >
-        <app-details-control-block-button [id]="id" [userId]="1" [func]="'toReplay'" [label]="'Replay Denys'"></app-details-control-block-button>        
-    </ng-container>
-
-    <app-details-control-block-button [func]="'game-count'" [id]="id" [userId]="userId" [label]="'+ Add Count'"></app-details-control-block-button>
-
-    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlist'" [label]="'Wishlist Me'" ></app-details-control-block-button>
-    <ng-container *ngIf="userId == 2" >
-        <app-details-control-block-button [id]="id" [userId]="1" [func]="'toWishlist'" [label]="'Wishlist Denys'"></app-details-control-block-button>
-    </ng-container>
+<div class="section-header">
+    <div>
+        <h2>
+            Управление
+        </h2>
+        <p>
+            Изменение статуса игры
+        </p>
+    </div>
 </div>
-<div class="actions-grid">
-    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toReplayRemove'" [label]="'Replay Me Remove'"></app-details-control-block-button>
-    <ng-container *ngIf="userId == 2" >
-        <app-details-control-block-button [id]="id" [userId]="1" [func]="'toReplayRemove'" [label]="'Replay Denys Remove'"></app-details-control-block-button>        
-    </ng-container>
-    <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlistRemove'" [label]="'Wishlist Me Remove'" ></app-details-control-block-button>
-    <ng-container *ngIf="userId == 2" >
-        <app-details-control-block-button [id]="id" [userId]="1" [func]="'toWishlistRemove'" [label]="'Wishlist Denys Remove'"></app-details-control-block-button>
-    </ng-container>
+
+<div class="actions-card">
+    <div class="action-group">
+        <span class="action-group-title">
+            Count
+        </span>
+
+        <div class="action-buttons">
+            <app-details-control-block-button [func]="'game-count'" [id]="id" [userId]="userId" [label]="'+ Add Count'"></app-details-control-block-button>
+        </div>
+    </div>
+
+    <div class="action-divider"></div>
+
+    <div class="action-group">
+        <span class="action-group-title">
+            Replay
+        </span>
+
+        <div class="action-buttons">
+            <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toReplay'" [label]="'Replay Me'"></app-details-control-block-button>
+            <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toReplayRemove'" [label]="'Replay Me Remove'"></app-details-control-block-button>
+        </div>
+    </div>
+
+    <div class="action-divider"></div>
+
+    <div class="action-group">
+        <span class="action-group-title">
+            Wishlist
+        </span>
+
+        <div class="action-buttons">
+            <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlist'" [label]="'Wishlist Me'" ></app-details-control-block-button>
+            <app-details-control-block-button [id]="id" [userId]="userId" [func]="'toWishlistRemove'" [label]="'Wishlist Me Remove'" ></app-details-control-block-button>
+        </div>
+    </div>
 </div>

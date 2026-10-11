@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GameCatalog.Api.Repository;
 
-public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGroupBy_func groupbyFunc, ISelect_func selectFunc) : IGet_List_Repository
+public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGroupBy_func groupbyFunc, ISelect_func selectFunc, IJoin_func joinFunc) : IGet_List_Repository
 {
     public List<CountryPublisherCount> GetCountriesWithPublishersCount(int minPublishers)
     {
@@ -27,37 +27,11 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
                 .ToList();
     }
 
-    IQueryable<CountryDeveloperPublisher> JoinDeveloperPublisher(IQueryable<CountryCompany> query, IQueryable<DeveloperAndPublisher> developerPublishers)
-    {
-        return query.Join(
-            developerPublishers,
-            x => x.Company.ID,
-            dp => dp.Id_Company,
-            (x, dp) => new CountryDeveloperPublisher
-            {
-                Country = x.Country,
-                DeveloperPublisher = dp
-            });
-    }
-
-    IQueryable<CountryCompany> JoinCountryCompany(IQueryable<Country> countries, IQueryable<Company> companies)
-    {
-        return countries.Join(
-            companies,
-            country => country.ID,
-            company => company.Country,
-            (country, company) => new CountryCompany
-            {
-                Country = country,
-                Company = company
-            });
-    }
-
     public List<CountryDeveloperCount> GetCountriesWithDevelopersCount(int minDevelopers)
     {
         IQueryable<Country> query = context.Country;
-        IQueryable<CountryCompany> countryCompany = JoinCountryCompany(query, context.Company);
-        IQueryable<CountryDeveloperPublisher> countryDeveloperPublisher = JoinDeveloperPublisher(countryCompany, context.DeveloperAndPublisher);
+        IQueryable<CountryCompany> countryCompany = joinFunc.JoinCountryCompany(query, context.Company);
+        IQueryable<CountryDeveloperPublisher> countryDeveloperPublisher = joinFunc.JoinDeveloperPublisher(countryCompany, context.DeveloperAndPublisher);
         IQueryable<CountryDeveloperPublisher> res = whereFunc.FilterCountryDeveloperPublisherByDeveloperPublisherType(countryDeveloperPublisher);
         IQueryable<IGrouping<Country, CountryDeveloperPublisher>> rrr = groupbyFunc.GroupCountryDeveloperPublisherByCountry(res);
         IQueryable<CountryDeveloperCount> rr = selectFunc.SelectCountryDeveloperCount(rrr);
@@ -70,32 +44,21 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
     {
         IQueryable<Grade> query = context.Grade;
         query = whereFunc.FilterGradeByPlayer(query, player);
-
-        var groupedQuery = groupbyFunc.GroupGradeByGrade_Value(query);
-        var r = selectFunc.SelectPlayerGradeCount(groupedQuery);
+        IQueryable<IGrouping<int, Grade>>? groupedQuery = groupbyFunc.GroupGradeByGrade_Value(query);
+        IQueryable<PlayerGradeCount> r = selectFunc.SelectPlayerGradeCount(groupedQuery);
         return r.OrderBy(data => data.Grade).ToList();
     }
 
     public List<PlatformInfoCount> GetPlatformWithGameCountByPlayer()
     {
-        return context.Platform
+        IQueryable<IGrouping<PlatformGroupKey, PlatformGamePlatform>>? query = context.Platform
                 .Join(context.GamePlatform,
                     platform => platform.ID,
                     gameplatform => gameplatform.Platform,
                     (platform, gameplatform) => new PlatformGamePlatform { Platform = platform, GamePlatform = gameplatform })
-                .GroupBy(data => new PlatformGroupKey { ID = data.Platform.ID, Device = data.Platform.Device, Emulator = data.Platform.Emulator, Version = data.Platform.Version })
-                .Select(group => new PlatformInfoCount
-                {
-                    PlatformInfo = new Platform
-                    {
-                        ID = group.Key.ID,
-                        Device = group.Key.Device,
-                        Emulator = group.Key.Emulator,
-                        Version = group.Key.Version
-                    },
-                    Count = group.Count()
-                })
-                .ToList();
+                .GroupBy(data => new PlatformGroupKey { ID = data.Platform.ID, Device = data.Platform.Device, Emulator = data.Platform.Emulator, Version = data.Platform.Version });
+        IQueryable<PlatformInfoCount> query2 = selectFunc.SelectPlatformInfoCount(query);
+        return query2.ToList();
     }
 
     public List<Game> GetTable_game()
@@ -122,10 +85,8 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
     {
         IQueryable<Game> query = context.Game;
         query = whereFunc.FilterListGameByDecade(query, decade);
-
         IQueryable<IGrouping<int, Game>>? groupedQuery = groupbyFunc.GroupGameByYear(query);
         IQueryable<YearGameCount>? result = selectFunc.SelectYearandGameCount(groupedQuery);
-
         return result.ToList();
     }
 
@@ -138,11 +99,11 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
     public List<DecadeGameCount> GetDecadesWithGameCount()
     {
         IQueryable<Game> query = context.Game;
-        var result = selectFunc.SelectGameWithYearandGrade(query);
-        var gamesWithGrades = result.AsEnumerable().ToList();
-        var groupedGames = groupbyFunc.GroupListOfGameWithYearandGradeByYear(gamesWithGrades);
+        IQueryable<GameWithYearandGrade>? result = selectFunc.SelectGameWithYearandGrade(query);
+        List<GameWithYearandGrade>? gamesWithGrades = result.AsEnumerable().ToList();
+        IEnumerable<IGrouping<int, GameWithYearandGrade>>? groupedGames = groupbyFunc.GroupListOfGameWithYearandGradeByYear(gamesWithGrades);
         var r = SortGroupedGamesByKey(groupedGames);
-        var res = selectFunc.SelectDecadeGameCount(r);
+        IEnumerable<DecadeGameCount>? res = selectFunc.SelectDecadeGameCount(r);
         return res.ToList();
     }
 
@@ -153,11 +114,22 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
         return await query.ToListAsync();
     }
 
-    public async Task<List<AchievementPercentInShop>> GetAchievementsinshopById_GameandPlayer_Async(int id_game, int player)
+    public async Task<List<AchievementPercentInShopWithShopName>> GetAchievementsinshopById_GameandPlayer_Async(int id_game, int player)
     {
         IQueryable<AchievementPercentInShop> query = context.AchievementPercentInShop;
         query = whereFunc.FilterAchievementinshopById_GameandPlayer(query, id_game, player);
-        return await query.ToListAsync();
+        return await query.Join(
+            context.Shop,
+            a => a.ShopId,
+            s => s.Id,
+            (a, s) => new AchievementPercentInShopWithShopName
+            {
+                ID = a.ID,
+                GameId = a.GameId,
+                PlayerId = a.PlayerId,
+                Shop = s.Name,
+                Amount = a.Amount
+            }).ToListAsync();
     }
 
     public async Task<List<AchievementPercentInGame>> GetAchievementsingameById_GameandPlayer_Async(int id_game, int player)
@@ -181,37 +153,57 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
         return await query.ToListAsync();
     }
 
-    public async Task<List<string>> GetDevelopersById_Game_Async(int id_game)
+    public async Task<List<IdAndValue>> GetDevelopersById_Game_Async(int id_game)
     {
         IQueryable<DeveloperAndPublisher> query = context.DeveloperAndPublisher;
-        IQueryable<DeveloperAndPublisher> r = whereFunc.FilterDeveloperAndPublisherById_GameandType(query, id_game, 1);
-
-        return await r
-            .Join(
-                context.Company,
-                dp => dp.Id_Company,
-                c => c.ID,
-                (dp, c) => c.Name
-            )
-            .ToListAsync();
+        IQueryable<DeveloperAndPublisher> query2 = whereFunc.FilterDeveloperAndPublisherById_GameandType(query, id_game, 1);
+        var query3 = query2.Join(
+            context.Company,
+            dp => dp.Id_Company,
+            c => c.ID,
+            (dp, c) => new
+            {
+                dp,
+                c
+            }
+        );
+        return await query3.Join(
+                    context.Country,
+                    x => x.c.Country,
+                    c => c.ID,
+                    (x, c) => new IdAndValue { 
+                        id = x.dp.Id,
+                        value = x.c.Name + " (" + c.Name + ")"
+                    }
+                ).ToListAsync();
     }
 
-    public async Task<List<string>> GetPublishersById_Game_Async(int id_game)
+    public async Task<List<IdAndValue>> GetPublishersById_Game_Async(int id_game)
     {
         IQueryable<DeveloperAndPublisher> query = context.DeveloperAndPublisher;
         IQueryable<DeveloperAndPublisher> r = whereFunc.FilterDeveloperAndPublisherById_GameandType(query, id_game, 2);
-
-        return await r
-            .Join(
-                context.Company,
-                dp => dp.Id_Company,
-                c => c.ID,
-                (dp, c) => c.Name
-            )
-            .ToListAsync();
+        var query3 = r.Join(
+            context.Company,
+            dp => dp.Id_Company,
+            c => c.ID,
+            (dp, c) => new
+            {
+                dp,
+                c
+            }
+        );
+        return await query3.Join(
+            context.Country,
+            x => x.c.Country,
+            c => c.ID,
+            (x, c) => new IdAndValue { 
+                id = x.dp.Id,
+                value = x.c.Name + " (" + c.Name + ")"
+            }
+        ).ToListAsync();
     }
 
-    public async Task<List<string>> GetLanguagesById_Game_Async(int id_game)
+    public async Task<List<IdAndValue>> GetLanguagesById_Game_Async(int id_game)
     {
         IQueryable<GameLanguage> query = context.GameLanguage;
         IQueryable<GameLanguage> r = whereFunc.FilterGameLanguageByGame_ID(query, id_game);
@@ -220,35 +212,48 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
                 context.Language,
                 dp => dp.Language_Id,
                 c => c.ID,
-                (dp, c) => c.Name
+                (dp, c) => new IdAndValue {
+                    id = dp.ID,
+                    value = c.Name
+                }
             )
             .ToListAsync();
+    }
+
+    public IQueryable<GameGroupedByYearWithGotySign> SelectGameGroupedByYearWithGotySign(IQueryable<GameGradeGotyDto> query)
+    {
+        return query.Select(g => new GameGroupedByYearWithGotySign
+        {
+            Name = g.Name,
+            Year = g.Year,
+            Grade = g.FirstGrade != null && g.FirstGrade.Grade_Value != 0 ? "" : "*B*Y*",
+            Player = g.Goty != null ? g.Goty.Player : (int?)null,
+            GotyStatus = g.Goty != null
+                ? g.Goty.Status == 1
+                    ? "*G*Y*"
+                    : g.Goty.Status == 2
+                        ? "*Y*Y*"
+                        : g.Goty.Status == 3
+                            ? "*R*Y*"
+                            : ""
+                : ""
+        });
+    }
+
+    public IQueryable<IGrouping<int, GameGroupedByYearWithGotySign>> GroupGradeByGrade_Value(IQueryable<GameGroupedByYearWithGotySign> query)
+    {
+        return query.GroupBy(g => g.Year);
     }
 
     public Dictionary<int, string[]> GetDictionaryGamesGroupedByYearWithGotySign(int userId)
     {
         IQueryable<Game> query = context.Game;
-        IQueryable<GameGradeGotyDto> sel = selectFunc.SelectGameGradeGotyDto(query, userId);
-        IQueryable<GameGradeGotyDto> wh = whereFunc.FilterGameGradeGotyDtoByTwoYear(sel);
+        IQueryable<GameGradeGotyDto> query2 = selectFunc.SelectGameGradeGotyDto(query, userId);
+        IQueryable<GameGradeGotyDto> query3 = whereFunc.FilterGameGradeGotyDtoByTwoYear(query2);
+        IQueryable<GameGroupedByYearWithGotySign> query4 = SelectGameGroupedByYearWithGotySign(query3);
+        IQueryable<IGrouping<int, GameGroupedByYearWithGotySign>> query5 = GroupGradeByGrade_Value(query4);
 
-        return wh
-            .Select(g => new
-            {
-                g.Name,
-                g.Year,
-                Grade = g.FirstGrade != null && g.FirstGrade.Grade_Value != 0 ? "" : "*B*Y*",
-                Player = g.Goty != null ? g.Goty.Player : (int?)null,
-                GotyStatus = g.Goty != null
-                    ? g.Goty.Status == 1
-                        ? "*G*Y*"
-                        : g.Goty.Status == 2
-                            ? "*Y*Y*"
-                            : g.Goty.Status == 3
-                                ? "*R*Y*"
-                                : ""
-                    : ""
-            })
-            .GroupBy(g => g.Year)
+        return query5
             .ToDictionary(
                 g => g.Key,
                 g => g.Select(x => x.Grade != ""
@@ -303,6 +308,7 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
                     .Select(cw => cw.Value)
                     .FirstOrDefault()
             })
+            .AsNoTracking()
             .ToListAsync();
     }
 
@@ -359,13 +365,21 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
         IQueryable<Company> query = context.Company;
         IQueryable<CompanyDto> r = selectFunc.SelectCompanyDto(query);
 
-        return r.ToList();
+        return r.OrderBy(x => x.name).ToList();
     }
 
     public List<PlatformDto> GetListOfPlatforms()
     {
         IQueryable<Platform> query = context.Platform;
         IQueryable<PlatformDto> r = selectFunc.SelectPlatformDto(query);
+
+        return r.ToList();
+    }
+
+    public List<ShopDto> GetListOfShops()
+    {
+        IQueryable<Shop> query = context.Shop;
+        IQueryable<ShopDto> r = selectFunc.SelectShopDto(query);
 
         return r.ToList();
     }
@@ -529,54 +543,103 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
         return cards;
     }
 
-    public List<IDictionary<string, object>> Ownership_ModelRet()
+    public async Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_and_Player_Async(int id_game, int userId)
     {
-        var query =
-            from g in context.Game
+        var query = context.GamePlatform
+            .Where(gp => gp.Id_Game == id_game && gp.PlayerId == userId)
+            .Join(
+                context.Platform,
+                gp => gp.Platform,
+                p => p.ID,
+                (gp, p) => new GameWithPlatform
+                {
+                    Id = gp.Id,
+                    Device = p.Device,
+                    Emulator = p.Emulator,
+                    Version = p.Version
+                }
+            );
+        return await query.ToListAsync();
+    }
 
-            join olg in context.OwnListGame
-                on g.Id equals olg.Id_Game into olgGroup
-            from olg in olgGroup.DefaultIfEmpty()
-
-            join o in context.Own.Where(o => o.Player == 2)
-                on olg.ID_Own equals o.Id into oGroup
-            from o in oGroup.DefaultIfEmpty()
-
-            group o by new
+    public async Task<List<OwnDetails>> GetByGameId_and_UserId_owngame_and_own_Async(int id_game, int userId)
+    {
+        var query = context.OwnListGame
+            .Join(
+                context.Own,
+                og => og.ID_Own,
+                o => o.Id,
+                (og, o) => new { og, o }
+            )
+            .Join(
+                context.Player,
+                p => p.o.Player,
+                pl => pl.Id,
+                (p, pl) => new { p, pl }
+            )
+            .Join(
+                context.Shop,
+                ppl => ppl.p.o.Shop,
+                s => s.Id,
+                (ppl, s) => new { ppl, s }
+            )
+            .Join(
+                context.Currency,
+                ppl => ppl.ppl.p.o.Currency,
+                c => c.Id,
+                (ppl, c) => new { ppl, c }
+            )
+            .Where(c => c.ppl.ppl.p.og.Id_Game == id_game && c.ppl.ppl.p.o.Player == userId)
+            .Select(x => new OwnDetails()
             {
-                g.Id,
-                g.Name
+                id = x.ppl.ppl.p.og.Id,
+                game = x.ppl.ppl.p.o.Game,
+                shop = x.ppl.s.Name,
+                price = x.ppl.ppl.p.o.Price,
+                currency = x.c.Name,
+                date = x.ppl.ppl.p.o.Date
             }
-            into grp
+            );
+        return await query.ToListAsync();
+    }
 
-            select new
+
+    public List<GameShopInfo> Ownership_ModelRet()
+    {
+        IQueryable<IGrouping<Id_and_Name, GameOwnData>>? query = context.Game
+            .GroupJoin(
+                context.OwnListGame,
+                g => g.Id,
+                olg => olg.Id_Game,
+                (g, olgGroup) => new { g, olgGroup }
+            )
+            .SelectMany(
+                x => x.olgGroup.DefaultIfEmpty(),
+                (x, olg) => new { x.g, olg }
+            )
+            .GroupJoin(
+                context.Own.Where(o => o.Player == 2),
+                x => x.olg.ID_Own,
+                o => o.Id,
+                (x, oGroup) => new { x.g, oGroup }
+            )
+            .SelectMany(
+                x => x.oGroup.DefaultIfEmpty(),
+                (x, o) => new GameOwnData
+                {
+                    Game = x.g,
+                    Own = o
+                }
+            )
+            .GroupBy(x => new Id_and_Name
             {
-                grp.Key.Id,
-                grp.Key.Name,
+                Id = x.Game.Id,
+                Name = x.Game.Name
+            });
 
-                Epic = grp.Any(o => o != null && o.Shop == 5),
-                Steam = grp.Any(o => o != null && o.Shop == 6),
-                Uplay = grp.Any(o => o != null && o.Shop == 7),
-                NintendoEShop = grp.Any(o => o != null && o.Shop == 11),
-                NintendoCartridge = grp.Any(o => o != null && (o.Shop == 13 || o.Shop == 1 || o.Shop == 2 || o.Shop == 3 || o.Shop == 4 || o.Shop == 21)),
-                Rockstar = grp.Any(o => o != null && o.Shop == 17),
-                EA = grp.Any(o => o != null && o.Shop == 18)
-            };
+        IEnumerable<GameShopInfo>? result = selectFunc.SelectGameShopInfo(query);
 
-        var data = query.ToList();
-
-        return data.Select(x => (IDictionary<string, object>)new Dictionary<string, object>
-        {
-            { "GameId", x.Id },
-            { "GameName", x.Name },
-            { "Epic", x.Epic ? "+" : "-" },
-            { "Steam", x.Steam ? "+" : "-" },
-            { "Uplay", x.Uplay ? "+" : "-" },
-            { "Nintendo Switch eShop", x.NintendoEShop ? "+" : "-" },
-            { "Nintendo Switch cartridge", x.NintendoCartridge ? "+" : "-" },
-            { "Rockstar Games Launcher", x.Rockstar ? "+" : "-" },
-            { "EA app", x.EA ? "+" : "-" }
-        }).ToList();
+        return result.ToList();
     }
 
     public List<IDictionary<string, object>> Game_ModelRetCropped()
@@ -602,22 +665,15 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
     {
         IQueryable<WishList> query = context.WishList;
         query = whereFunc.FilterWishListByPlayer(query, player);
-
         return query.ToList();
     }
 }
 
-internal class GroupWithGames
+public class GameGroupedByYearWithGotySign
 {
-    public int GroupId { get; set; }
     public string Name { get; set; } = string.Empty;
-    public int Player { get; set; }
-    public int Grade { get; set; }
-    public required List<int> GameIds { get; set; }
-}
-
-public class CountryCompany
-{
-    public Country Country { get; set; }
-    public Company Company { get; set; }
+    public int Year { get; set; }
+    public string Grade { get; set; } = string.Empty;
+    public int? Player { get; set; }
+    public string GotyStatus { get; set; } = string.Empty;
 }

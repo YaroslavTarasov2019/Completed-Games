@@ -1,11 +1,10 @@
-﻿using GameCatalog.Api.Server.Model;
+﻿using GameCatalog.Api.Model;
 
-namespace GameCatalog.Api.Interfaces.Services
+namespace GameCatalog.Api.Interfaces.Services;
+
+public interface IOwnershipService
 {
-    public interface IOwnershipService
-    {
-        IEnumerable<IDictionary<string, object>> GetTableDataByNameOwn();
-        void AddPurchaseService(MyModel2 data);
-        void AttachPurchaseToGame(MyModel3 data);
-    }
+    List<GameShopInfo> GetTableDataByNameOwn();
+    void AddPurchaseService(MyModel2 data);
+    void AttachPurchaseToGame(MyModel3 data);
 }

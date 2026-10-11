@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System.Text;
+﻿using System.Text;
 using GameCatalog.Api.Contexts;
 using GameCatalog.Api.Interfaces.Queries;
 using GameCatalog.Api.Interfaces.Repository;
@@ -10,11 +9,18 @@ using GameCatalog.Api.Repository;
 using GameCatalog.Api.Services;
 using GameCatalog.Api.Utility;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+/*
+var telegram = new TelegramReaderService(builder.Configuration);
 
+await telegram.StartAsync();
+
+await Task.Delay(Timeout.Infinite);
+*/
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -47,6 +53,7 @@ builder.Services.AddScoped<TokenService>();
 
 builder.Services.AddSingleton<IGameCacheService, GameCacheService>();
 builder.Services.AddScoped<ICurrencyService, CurrencyService>();
+builder.Services.AddScoped<ITelegramReaderService, TelegramReaderService>();
 
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IDiagramService, DiagramService>();
@@ -65,6 +72,7 @@ builder.Services.AddScoped<IDetailsService, DetailsService>();
 builder.Services.AddScoped<IDiagramFuncModel, DiagramFuncModel>();
 
 builder.Services.AddScoped<IGet_Count_Repository, Get_Count_Repository>();
+builder.Services.AddScoped<IDelete_From_Repository, Delete_From_Repository>();
 builder.Services.AddScoped<IGet_List_Repository, Get_List_Repository>();
 builder.Services.AddScoped<IGet_One_Repository, Get_One_Repository>();
 builder.Services.AddScoped<IAdd_To_DataBase, Add_To_DataBase>();
@@ -77,6 +85,7 @@ builder.Services.AddScoped<IGenericTableRepository, GenericTableRepository>();
 builder.Services.AddScoped<IGroupBy_func, GroupBy_func>();
 builder.Services.AddScoped<ISelect_func, Select_func>();
 builder.Services.AddScoped<IWhere_func, Where_func>();
+builder.Services.AddScoped<IJoin_func, Join_func>();
 
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();

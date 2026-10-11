@@ -44,6 +44,7 @@ public class DetailsController(IDetailsService detailsService) : Controller
         return BadRequest("Некорректные данные.");
     }
 
+    [Authorize]
     [HttpPost("submitNewLanguage")]
     public IActionResult SubmitNewLanguage([FromBody] SubmitLanguageDto data)
     {
@@ -61,6 +62,7 @@ public class DetailsController(IDetailsService detailsService) : Controller
         return BadRequest("Некорректные данные.");
     }
 
+    [Authorize]
     [HttpPost("submitNewCommentForGame")]
     public IActionResult SubmitNewCommentForGame([FromBody] SubmitCommentForGameDto data)
     {
@@ -74,28 +76,36 @@ public class DetailsController(IDetailsService detailsService) : Controller
         return BadRequest("Некорректные данные.");
     }
 
+    [Authorize]
     [HttpPost("submitNewPlatform")]
     public IActionResult SubmitNewPlatform([FromBody] SubmitPlatformDto data)
     {
-        if (data == null)   return BadRequest("Нет данных");
+        if (data == null) return BadRequest("Нет данных");
+
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
 
         if (ModelState.IsValid)
         {
-            detailsService.SubmitNewPlatform(data);
+            detailsService.SubmitNewPlatform(data, userId);
             return Ok(new { message = "Данные успешно получены!" });
         }
         return BadRequest("Некорректные данные.");
     }
 
+    [Authorize]
     [HttpPost("submitNewDLC")]
     public IActionResult SubmitNewDLC([FromBody] SubmitDLCDto data)
     {
         if (data == null)
             return BadRequest("Нет данных");
 
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
         if (ModelState.IsValid)
         {
-            detailsService.SubmitNewDLC(data);
+            detailsService.SubmitNewDLC(data, userId);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -104,15 +114,235 @@ public class DetailsController(IDetailsService detailsService) : Controller
         return BadRequest("Некорректные данные.");
     }
 
+    [Authorize]
     [HttpPost("submitNewAchievement")]
     public IActionResult SubmitNewAchievement([FromBody] SubmitAchievementDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+        
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        if (ModelState.IsValid)
+        {
+            detailsService.SubmitNewAchievement(data, userId);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [Authorize]
+    [HttpPost("submitNewAchievementsInShop")]
+    public IActionResult SubmitNewAchievementInShop([FromBody] SubmitAchievementInShopDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        if (ModelState.IsValid)
+        {
+            detailsService.SubmitNewAchievementInShop(data, userId);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [Authorize]
+    [HttpPost("submitNewAchievementInGame")]
+    public IActionResult SubmitNewAchievementInGame([FromBody] SubmitAchievementInGameDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+        
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        if (ModelState.IsValid)
+        {
+            detailsService.SubmitNewAchievementInGame(data, userId);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [Authorize]
+    [HttpPost("submitNewAchievementHighDifficulty")]
+    public IActionResult SubmitNewAchievementHighDifficulty([FromBody] SubmitAchievementHighDifficultyDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        if (ModelState.IsValid)
+        {
+            detailsService.SubmitNewAchievementHighDifficulty(data, userId);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeDeveloper")]
+    public async Task<IActionResult> RemoveDeveloper([FromBody] ValueDto data)
     {
         if (data == null)
             return BadRequest("Нет данных");
 
         if (ModelState.IsValid)
         {
-            detailsService.SubmitNewAchievement(data);
+            await detailsService.RemoveDeveloper(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeAchievements")]
+    public async Task<IActionResult> RemoveAchievements([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemoveAchievements(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeAchievementsInGame")]
+    public async Task<IActionResult> RemoveAchievementsInGame([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemoveAchievementsInGame(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeAchievementsHighDifficulty")]
+    public async Task<IActionResult> RemoveAchievementsHighDifficulty([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemoveAchievementsHighDifficulty(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeDLC")]
+    public async Task<IActionResult> RemoveDLC([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemoveDLC(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeAchievementsInShop")]
+    public async Task<IActionResult> RemoveAchievementsInShop([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemoveAchievementsInShop(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removePublisher")]
+    public async Task<IActionResult> RemovePublisher([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemovePublisher(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removeLanguage")]
+    public async Task<IActionResult> RemoveLanguage([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemoveLanguage(data);
+            return Ok(new
+            {
+                message = "Данные успешно получены!"
+            });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [HttpPost("removePlatform")]
+    public async Task<IActionResult> RemovePlatform([FromBody] ValueDto data)
+    {
+        if (data == null)
+            return BadRequest("Нет данных");
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.RemovePlatform(data);
             return Ok(new
             {
                 message = "Данные успешно получены!"
@@ -132,6 +362,14 @@ public class DetailsController(IDetailsService detailsService) : Controller
     public async Task<ActionResult<IEnumerable<string>>> GetListOfPlatforms()
     {
         var data = detailsService.GetListOfPlatforms();
+        return Ok(data);
+    }
+
+    [HttpGet("getListOfShops")]
+    public async Task<ActionResult<IEnumerable<string>>> GetListOfShops()
+    {
+        Console.WriteLine("EEEEEEEEEEEEEEEEEEEEEEEEEEEE");
+        var data = detailsService.GetListOfShops();
         return Ok(data);
     }
 
@@ -228,22 +466,38 @@ public class DetailsController(IDetailsService detailsService) : Controller
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
-    [HttpPost("change-grade/{id}/{player}/{grade}")]
-    public IActionResult ChangeGrade(int id, int player, int grade)
+    [Authorize]
+    [HttpPost("change-grade/{id}/{grade}")]
+    public IActionResult ChangeGrade(int id, int grade)
     {
-        var game = detailsService.GetOne_grade_ById_GameandPlayer(id, player);
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        var game = detailsService.GetOne_grade_ById_GameandPlayer(id, userId);
         if (game == null)
         {
-            detailsService.Add_grade(id, grade, player);
+            detailsService.Add_grade(id, grade, userId);
         }
         else
         {
             detailsService.Update_grade_Grade_Value(game, grade);
         }
 
-        detailsService.Add_string_to_news_now_changed_grade(id, grade, player);
+        detailsService.Add_string_to_news_now_changed_grade(id, grade, userId);
 
         return Ok(new { message = "Операция успешно выполнена" });
+    }
+
+    [Authorize]
+    [HttpGet("get-grade/{id}")]
+    public async Task<IActionResult> GetGrade(int id)
+    {
+        if (id <= 0)    return BadRequest("Invalid id");
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+        var details = await detailsService.GetGradeAsync(id, userId);
+        if (details == null)    return NotFound();
+        return Ok(details);
     }
 
     [Authorize]
@@ -275,3 +529,5 @@ public class GameIdDto
 {
     public int GameId { get; set; }
 }
+
+

@@ -1,3 +1,4 @@
+<!--
 <div [style.background-color]="theme.background">
   <nav class="navbar">
     <button class="menu-toggle" (click)="isMenuOpen = !isMenuOpen">☰</button>
@@ -59,3 +60,28 @@
   </nav>
   <router-outlet></router-outlet>
 </div>
+-->
+
+
+<header class="header">
+    <div class="logo">
+        <span class="logo-icon">🎮</span>
+        <span>Catalog</span>
+    </div>
+
+    <nav class="nav">
+        <app-link-to-pages [page]="'home'" [text]="'Home'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'catalog'" [text]="'Catalog'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'diagram'" [text]="'Diagram'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'change'" [text]="'Change'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'statistics'" [text]="'Statistics'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'byyear'" [text]="'By Year'" [theme_main]="theme"></app-link-to-pages>
+        <app-link-to-pages [page]="'byoneyear'" [text]="'By One Year'" [theme_main]="theme"></app-link-to-pages>
+    </nav>
+
+    <button class="profile-btn" (click)="Logout()">
+        <span>{{ user_name[0] }}</span>
+    </button>
+</header>
+
+<router-outlet></router-outlet>

@@ -1,8 +1,85 @@
+.section-header {
 
-/* Сетка кнопок */
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
-  margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+
+    margin: 0 0 4px;
+
+    font-size: 18px;
+}
+
+.section-header p {
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.actions-card {
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    background: rgba(17, 21, 29, 0.85);
+
+    padding: 18px;
+}
+
+.action-group {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.action-group-title {
+
+    width: 80px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.action-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.action-divider {
+
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 17px 0;
+}
+
+@media (max-width: 800px) {
+    .action-group {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .action-group-title {
+
+        width: auto;
+    }
 }

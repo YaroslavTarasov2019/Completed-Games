@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GameCatalog.Api.Contexts;
 
-public class DBContext : DbContext
+public class DBContext(DbContextOptions<DBContext> options) : DbContext(options)
 {
     public DbSet<Achievement> Achievement { get; set; }
     public DbSet<AchievementHighDifficulty> AchievementHighDifficulty { get; set; }
@@ -45,11 +45,6 @@ public class DBContext : DbContext
     public DbSet<ReleaseDate> ReleaseDate { get; set; }
     public DbSet<Note> Note { get; set; }
     public DbSet<GameTag> GameTag { get; set; }
-
-    public DBContext(DbContextOptions<DBContext> options)
-    : base(options)
-    {
-    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

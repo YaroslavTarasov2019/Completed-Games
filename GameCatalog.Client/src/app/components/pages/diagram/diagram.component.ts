@@ -43,10 +43,10 @@ export class DiagramComponent {
  
   constructor(private http: HttpClient) { }
  
-  private apiUrl = `${environment.apiUrl}/Diagram/getDia`;
+  private apiUrl = `${environment.apiUrl}/Diagram/diagram`;
  
-  getData(data: any): Observable<any> {
-    return this.http.post(this.apiUrl, data);
+  getData(data: string): Observable<any> {
+    return this.http.get(this.apiUrl, { params: { diagram: data } });
   }
  
   public chart: any;
@@ -59,13 +59,12 @@ export class DiagramComponent {
     this.usedTable = action;
     this.title = action;
     this.diagram_label = diagram_label;
-    const data = { diagram: action };
  
     if (this.chart) {
       this.chart.destroy();
     }
  
-    this.getData(data).subscribe(
+    this.getData(action).subscribe(
       response => {
         console.log('Успешно:', response);
         this.tableData = response.data;

@@ -1,6 +1,6 @@
 ﻿using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
-using GameCatalog.Api.Server.Model;
+using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Services
 {
@@ -15,7 +15,7 @@ namespace GameCatalog.Api.Services
             _add_to_database = add_to_database;
         }
 
-        public IEnumerable<IDictionary<string, object>> GetTableDataByNameOwn()
+        public List<GameShopInfo> GetTableDataByNameOwn()
         {
             return _get_List_Repository.Ownership_ModelRet();
         }

@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using GameCatalog.Api.Interfaces.Services;
+using GameCatalog.Api.Model;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
@@ -17,11 +18,40 @@ public class CatalogController(ICatalogService catalogService) : Controller
         return parsedUserId;
     }
 
-    [OutputCache(Duration = 86400, Tags = new[] { "games" })]
-    [HttpGet("data-endpoint2")]
-    public async Task<ActionResult<IEnumerable<string>>> GetGames()
+    [OutputCache(Duration = 86400, Tags = new[] { "gamesAmount" })]
+    [HttpGet("getCountOfGames")]
+    public async Task<ActionResult<CountItemsResponse>> GetCountOfGames()
     {
-        return Ok(await catalogService.GetGamesAsync());
+        return Ok(await catalogService.GetCountOfGamesAsync());
+    }
+
+    [OutputCache(Duration = 86400, Tags = new[] { "games" })]
+    [HttpGet("get-games")]
+    public async Task<ActionResult<CatalogDataAndCount>> GetGames([FromQuery] int page, [FromQuery] int pageSize)
+    {
+        return Ok(await catalogService.GetGamesAsync(page, pageSize));
+    }
+
+    [HttpGet("getDataWithFilters")]
+    public async Task<ActionResult<CatalogDataAndCount>> GetDataWithFilters(
+        [FromQuery] int page,
+        [FromQuery] int pageSize,
+        [FromQuery] string filterText,
+        [FromQuery] int minValue,
+        [FromQuery] int maxValue)
+    {
+        Console.WriteLine("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+        return Ok(await catalogService.GetDataWithFiltersAsync(page, pageSize, filterText, minValue, maxValue));
+    }
+
+    [HttpGet("getDataWithFiltersExceptFilterText")]
+    public async Task<ActionResult<CatalogDataAndCount>> GetDataWithFiltersExceptFilterText(
+        [FromQuery] int page,
+        [FromQuery] int pageSize,
+        [FromQuery] int minValue,
+        [FromQuery] int maxValue)
+    {
+        return Ok(await catalogService.GetDataWithFiltersExceptFilterTextAsync(page, pageSize, minValue, maxValue));
     }
 
     [Authorize]

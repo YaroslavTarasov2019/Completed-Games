@@ -2,7 +2,6 @@
 using GameCatalog.Api.Interfaces.Repository;
 using GameCatalog.Api.Interfaces.Services;
 using GameCatalog.Api.Model;
-using GameCatalog.Api.Server.Model;
 
 namespace GameCatalog.Api.Services;
 
@@ -11,7 +10,8 @@ public class DetailsService(
     IGet_List_Repository get_List_Repository,
     IGet_One_Repository get_One_Repository,
     IUpdate_Repository update_Repository,
-    ISum_Repository sum_Repository
+    ISum_Repository sum_Repository,
+    IDelete_From_Repository delete_From_Repository
     ) : IDetailsService
 {
     public void AddDeveloperToGame(SubmitDeveloperDto data)
@@ -47,8 +47,17 @@ public class DetailsService(
             achievementsinshop = await get_List_Repository.GetAchievementsinshopById_GameandPlayer_Async(id, userId),
             achievementsingame = await get_List_Repository.GetAchievementsingameById_GameandPlayer_Async(id, userId),
             achievementshighdifficulty = await get_List_Repository.GetAchievementshighdifficultyById_GameandPlayer_Async(id, userId),
-            platform = await get_One_Repository.GetById_Game_gameplatform_and_platform_Async(id)
+            platform = await get_List_Repository.GetById_Game_gameplatform_and_platform_and_Player_Async(id, userId),
+            own = await get_List_Repository.GetByGameId_and_UserId_owngame_and_own_Async(id, userId),
         };
+    }
+
+    public async Task<int?> GetGradeAsync(int id, int userId)
+    {
+        var grade = await get_One_Repository
+            .GetById_GameandPlayer_grade_Async(id, userId);
+
+        return grade?.Grade_Value ?? 0;
     }
 
     public void Add_grade(int game_id, int grade, int playerId)
@@ -61,25 +70,88 @@ public class DetailsService(
         add_To_DataBase.Add_To(new TableRow { Table= "gamelanguage", Value1= data.GameId.ToString(), Value2= data.NewLanguageId.ToString(), Value3= null, Value4= null, Value5= null, Value6= null });
     }
 
-    public void SubmitNewPlatform(SubmitPlatformDto data)
+    public void SubmitNewPlatform(SubmitPlatformDto data, int userId)
     {
-        add_To_DataBase.Add_To(new TableRow { Table= "gameplatform", Value1= data.GameId.ToString(), Value2= data.NewPlatformId.ToString(), Value3= null, Value4= null, Value5= null, Value6= null });
+        add_To_DataBase.Add_To(new TableRow { Table= "gameplatform", Value1= data.GameId.ToString(), Value2= data.NewPlatformId.ToString(), Value3= userId.ToString(), Value4= null, Value5= null, Value6= null });
     }
 
-    public void SubmitNewDLC(SubmitDLCDto data)
+    public void SubmitNewDLC(SubmitDLCDto data, int userId)
     {
-        add_To_DataBase.Add_To(new TableRow { Table= "dlc", Value1= data.GameId.ToString(), Value2= data.UserId.ToString(), Value3= data.Value.ToString(), Value4= 1.ToString(), Value5= null, Value6= null } );
+        add_To_DataBase.Add_To(new TableRow { Table= "dlc", Value1= data.GameId.ToString(), Value2= userId.ToString(), Value3= data.Value.ToString(), Value4= 1.ToString(), Value5= null, Value6= null } );
     }
 
-    public void SubmitNewAchievement(SubmitAchievementDto data)
+    public void SubmitNewAchievement(SubmitAchievementDto data, int userId)
     {
-        add_To_DataBase.Add_To(new TableRow { Table= "achievement", Value1= data.GameId.ToString(), Value2= data.UserId.ToString(), Value3= data.Value.ToString(), Value4= null, Value5= null, Value6= null });
+        add_To_DataBase.Add_To(new TableRow { Table= "achievement", Value1= data.GameId.ToString(), Value2= userId.ToString(), Value3= data.Value, Value4= null, Value5= null, Value6= null });
+    }
+    public void SubmitNewAchievementInShop(SubmitAchievementInShopDto data, int userId)
+    {
+        add_To_DataBase.Add_To(new TableRow { Table= "achievementinshop", Value1= data.GameId.ToString(), Value2= userId.ToString(), Value3= data.ShopId.ToString(), Value4= 100.ToString(), Value5= null, Value6= null });
+    }
+    public void SubmitNewAchievementInGame(SubmitAchievementInGameDto data, int userId)
+    {
+        add_To_DataBase.Add_To(new TableRow { Table= "achievementingame", Value1= data.GameId.ToString(), Value2= userId.ToString(), Value3= data.Value.ToString(), Value4= null, Value5= null, Value6= null });
+    }
+    public void SubmitNewAchievementHighDifficulty(SubmitAchievementHighDifficultyDto data, int userId)
+    {
+        add_To_DataBase.Add_To(new TableRow { Table= "achievementhighdifficulty", Value1= data.GameId.ToString(), Value2= userId.ToString(), Value3= data.Value, Value4= null, Value5= null, Value6= null });
     }
 
     public void SubmitNewCommentForGame(SubmitCommentForGameDto data)
     {
         DateTime dateTime = DateTime.Now;
         add_To_DataBase.Add_To_commentforgame(Convert.ToInt32(data.GameId), Convert.ToInt32(data.UserId), data.Value, dateTime, dateTime);
+    }
+
+    public async Task RemoveAchievementsInShop(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromAchievementInShop(data.ValueId);
+    }
+    
+    public async Task RemoveDeveloper(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromDeveloperAndPublisher(data.ValueId);
+    }
+
+    public async Task RemovePublisher(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromDeveloperAndPublisher(data.ValueId);
+    }
+
+    public async Task RemoveLanguage(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromLanguage(data.ValueId);
+    }
+
+    public async Task RemovePlatform(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromPlatform(data.ValueId);
+    }
+
+    public async Task RemoveAchievements(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromAchievements(data.ValueId);
+    }
+    public async Task RemoveAchievementsInGame(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromAchievementsInGame(data.ValueId);
+    }
+    public async Task RemoveAchievementsHighDifficulty(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromAchievementsHighDifficulty(data.ValueId);
+    }
+    public async Task RemoveDLC(ValueDto data)
+    {
+        await delete_From_Repository
+            .DeleteFromDLC(data.ValueId);
     }
 
     public List<CompanyDto> GetListOfCompanies()
@@ -90,6 +162,11 @@ public class DetailsService(
     public List<PlatformDto> GetListOfPlatforms()
     {
         return get_List_Repository.GetListOfPlatforms();
+    }
+
+    public List<ShopDto> GetListOfShops()
+    {
+        return get_List_Repository.GetListOfShops();
     }
 
     public void Add_To_wannaReplayGame(int id, int player)

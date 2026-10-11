@@ -12,7 +12,7 @@ export class AuthInterceptor implements HttpInterceptor {
     const token = localStorage.getItem('token');
 
     // Не добавляем JWT для этого endpoint
-    if (req.url.includes('/data-endpoint2')) {
+    if (req.url.includes('/get-games')) {
       return next.handle(req);
     }
 

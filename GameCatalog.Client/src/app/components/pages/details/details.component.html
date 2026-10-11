@@ -1,113 +1,120 @@
-<div *ngIf="game; else loading">
-  <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' },
-  { label: game.year, url: '/main/catalog' }, { label: game.name, url: '/main/catalog/{{id.toString()}}' } ]"></app-breadcrumbs>
-
-  <app-content-block>
-    <ng-container *ngIf="userId == adminId" > 
-      <app-details-add-picture-to-game [id]="id"></app-details-add-picture-to-game>
-    </ng-container>
-    
-    
-    <app-details-game-header [id]="id" [game]="game"></app-details-game-header>
-
-    <!-- Two blocks: developer and publisher -->
-    <app-details-two-blocks>
-      <div left>
-        <app-details-show-list [items]="game.developers" [title]="'Developers'" ></app-details-show-list>
-        <ng-container *ngIf="userId == adminId" >
-          <app-details-add-item-with-autocomplete [type]="'developer'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
-        </ng-container>
-      </div>
-
-      <div right>
-        <app-details-show-list [items]="game.publishers" [title]="'Publishers'" ></app-details-show-list>
-        <ng-container *ngIf="userId == adminId" > 
-          <app-details-add-item-with-autocomplete [type]="'publisher'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
-        </ng-container>
-      </div>
-    </app-details-two-blocks>
-
-    <!-- Two blocks: platform and language -->
-    <app-details-two-blocks>
-      <div left>
-            <app-details-show-list [items]="game.platform" [title]="'Platform'" [fields]="['device','emulator','version']"></app-details-show-list>
-            <app-details-add-item-with-autocomplete [type]="'platform'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
-      </div>
-
-      <div right>
-            <app-details-show-list [items]="game.gameLanguages" [title]="'Languages'"></app-details-show-list>
-            <app-details-add-item-with-autocomplete [type]="'language'" [id]="id" [companies]="companies" [platforms]="platforms"></app-details-add-item-with-autocomplete>
-      </div>
-    </app-details-two-blocks>
-
-    <!-- Two blocks: achivments and grade -->
-    <app-details-two-blocks>
-      <div left>
-        <ng-container> 
-          <app-details-show-list [items]="game.achievements" [title]="'Achievements'" [fields]="['text']"></app-details-show-list>
-          <app-details-add-item [type]="'achievement'" [userId]="userId" [id]="id"></app-details-add-item>
-        </ng-container>
-      </div>
-
-      <div right>
-        <ng-container> 
-          <app-details-show-list [items]="game.achievementsinshop" [title]="'achievementsinshop'" [fields]="['amount']"></app-details-show-list>
-          <app-details-add-item [type]="'achievementsinshop'" [userId]="userId" [id]="id"></app-details-add-item>
-        </ng-container>
-      </div>
-    </app-details-two-blocks>
-
-
-    <app-details-two-blocks>
-      <div left>
-        <ng-container> 
-          <app-details-show-list [items]="game.achievementsingame" [title]="'achievementsingame'" [fields]="['amount']"></app-details-show-list>
-          <app-details-add-item [type]="'achievementsingame'" [userId]="userId" [id]="id"></app-details-add-item>
-        </ng-container>
-      </div>
-
-      <div right>
-        <ng-container> 
-          <app-details-show-list [items]="game.achievementshighdifficulty" [title]="'achievementshighdifficulty'" [fields]="['difficultyName']"></app-details-show-list>
-          <app-details-add-item [type]="'achievementshighdifficulty'" [userId]="userId" [id]="id"></app-details-add-item>
-        </ng-container>
-      </div>
-    </app-details-two-blocks>
-
-
-    <app-details-two-blocks>
-      <div left>
-        <app-details-add-item-with-autocomplete [type]="'grade'" [id]="id" [companies]="companies" [platforms]="platforms" [userId]="userId"></app-details-add-item-with-autocomplete>
-      </div>
-
-      <div right>
-        
-      </div>
-    </app-details-two-blocks>
-
-
-    <!-- Two blocks: dlc and comment -->
-    <app-details-two-blocks>
-      <div left>
-        <ng-container>                
-          <app-details-show-list [items]="game.dlcs" [title]="'DLCs Me'" [fields]="['name','count']" [isDLC]="true"></app-details-show-list>
-          <app-details-add-item [type]="'DLC'" [userId]="userId" [id]="id"></app-details-add-item>
-        </ng-container>
-      </div>
-
-      <div right>
-        <ng-container> 
-          <app-details-add-item [type]="'comment'" [title]="'Comment Me'" [userId]="userId" [id]="id"></app-details-add-item>
-        </ng-container>
-      </div>
-    </app-details-two-blocks>
-    
-    
-    <app-details-control-block [id]="id" [userId]="userId"></app-details-control-block>
-  </app-content-block>
-</div>
-
 <ng-template #loading>
   <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' } ]"></app-breadcrumbs>
   <p>Loading game details...</p>
 </ng-template>
+
+<main class="container" *ngIf="game; else loading">
+  <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Catalog', url: '/main/catalog' },
+    { label: game.year, url: '/main/catalog' }, { label: game.name, url: '/main/catalog/{{id.toString()}}' } ]"></app-breadcrumbs>
+
+    <!-- GAME INFO -->
+    <app-details-game-header [id]="id" [game]="game"></app-details-game-header>
+
+    <!-- LIST DATA -->
+    <section class="data-section">
+        <div class="section-header">
+            <div>
+                <h2>
+                    Основная информация
+                </h2>
+                <p>
+                    Данные игры и связанные значения
+                </p>
+            </div>
+        </div>
+
+        <div class="data-grid">
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.developers" [title]="'Developers'" [type]="'developer'"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.publishers" [title]="'Publishers'" [type]="'publisher'"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.platform_str" [title]="'Platform'" [type]="'platform'"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.gameLanguages" [title]="'Languages'" [type]="'language'"></app-show-list-and-add-item-with-autocomplete>
+        </div>
+    </section>
+
+    <!-- PERSONAL DATA -->
+    <section class="data-section">
+        <div class="section-header">
+            <div>
+                <h2>
+                    Мои данные
+                </h2>
+                <p>
+                    Личная информация по этой игре
+                </p>
+            </div>
+        </div>
+
+        <div class="personal-grid">
+            <app-show-list-and-add-item [id]="id" [items]="game.achievments_str" [title]="'Achievements'" [type]="'achievements'"></app-show-list-and-add-item>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.achievmentsInShop_str" [title]="'achievementsinshop'" [type]="'achievementsinshop'"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item [id]="id" [items]="game.achievmentsInGame_str" [title]="'achievementsingame'" [type]="'achievementsingame'"></app-show-list-and-add-item>
+            <app-show-list-and-add-item [id]="id" [items]="game.achievmentsHighDifficulty_str" [title]="'achievementshighdifficulty'" [type]="'achievementshighdifficulty'"></app-show-list-and-add-item>
+            <app-show-list-and-add-item [id]="id" [items]="game.dlc_str" [title]="'DLCs'" [type]="'dlc'"></app-show-list-and-add-item>
+            <app-show-list-and-add-item [id]="id" [items]="game.own_str" [title]="'Own'" [type]="'own'"></app-show-list-and-add-item>
+
+            <!-- COMMENT -->
+            <div class="input-card full-width">
+                <label for="comment">
+                    Comment Me
+                </label>
+                <textarea
+                    id="comment"
+                    rows="5"
+                    placeholder="Введите комментарий..."
+                >Отличная игра. Большой открытый мир, много побочных заданий и интересных персонажей.</textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRADE -->
+    <section class="data-section">
+        <div class="section-header">
+            <div>
+                <h2>
+                    Оценка
+                </h2>
+                <p>
+                    Изменение личной оценки игры
+                </p>
+            </div>
+        </div>
+
+        <div class="grade-card">
+            <div class="grade-current">
+                <span>
+                    Текущая оценка
+                </span>
+                <strong>
+                    <ng-container *ngIf="userId == 1">{{ game.gradeD }}</ng-container>
+                    <ng-container *ngIf="userId == 2">{{ game.gradeY }}</ng-container>
+                </strong>
+            </div>
+
+            <div class="grade-change">
+                <label for="gradeSelect">
+                    Change Grade Me:
+                </label>
+                <select id="gradeSelect" (change)="onGradeChange($event)">
+                    <option value="">
+                        Выберите оценку
+                    </option>
+
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="data-section">
+        <app-details-control-block [id]="id" [userId]="userId"></app-details-control-block>
+    </section>
+</main>
+
