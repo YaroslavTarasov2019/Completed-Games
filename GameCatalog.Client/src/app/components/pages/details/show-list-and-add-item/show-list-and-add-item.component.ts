@@ -114,6 +114,21 @@ export class ShowListAndAddItemComponent implements OnInit {
     return this.http.post(this.apiUrl + '/' + api, data);
   }
 
+  addValue(value: number) {
+    if (this.type == 'dlc')
+    {
+      const data = { DLCId: value};
+      this.submitData(data, "addCountOfExistsDLC").subscribe(
+        response => {
+          console.log('Успешно:', response);
+        },
+        error => {
+          console.error('Ошибка:', error);
+        }
+      );
+    }
+  }
+
   removeValue(value: number) {
     if (this.type == 'achievements')
       this.removeSend(value, "removeAchievements");

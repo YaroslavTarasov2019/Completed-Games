@@ -23,6 +23,10 @@
     >
         <ng-container *ngFor="let item of items">
             <div class="value-item">
+                <button *ngIf="type == 'dlc'" class="remove-value" (click)="addValue(item.id)">
+                    +
+                </button>
+
                 {{ item.value }}
 
                 <button class="remove-value" (click)="removeValue(item.id)">
@@ -35,6 +39,10 @@
     <input *ngIf="showInput"
         class="hidden-select"
         #inputElement
+        [type]="type === 'achievementsingame' ? 'number' : 'text'"
+        [attr.min]="type === 'achievementsingame' ? 0 : null"
+        [attr.max]="type === 'achievementsingame' ? 100 : null"
+        [attr.step]="type === 'achievementsingame' ? 1 : null"
         (keydown.enter)="OnEnter(inputElement.value)"
     >
 </div>

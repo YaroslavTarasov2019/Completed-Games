@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -21,25 +22,26 @@ export class CardListServiceService {
     return this.http.get<CountItemsResponse<any>>(apiUrl);
   }
 
-  getDataWithFilters(apiUrl: string, data1: string, data2: string, filterText: string, minValue: number, maxValue: number): Observable<CardListResponse<any>> {
-    const params = {
-      page: data1,
-      pageSize: data2,
-      filterText: filterText,
-      minValue: minValue,
-      maxValue: maxValue
-    };
+  getDataWithFilters(
+    apiUrl: string,
+    data1: string,
+    data2: string,
+    filterText: string,
+    minValue: number,
+    maxValue: number,
+    selectedMode: string
+  ): Observable<CardListResponse<any>> {
 
-    return this.http.get<CardListResponse<any>>(apiUrl, { params });
-  }
+    let params = new HttpParams()
+      .set('page', data1)
+      .set('pageSize', data2)
+      .set('minValue', minValue)
+      .set('maxValue', maxValue)
+      .set('selectedMode', selectedMode);
 
-  getDataWithFiltersExceptFilterText(apiUrl: string, data1: string, data2: string, minValue: number, maxValue: number): Observable<CardListResponse<any>> {
-    const params = {
-      page: data1,
-      pageSize: data2,
-      minValue: minValue,
-      maxValue: maxValue
-    };
+    if (filterText?.trim()) {
+      params = params.set('filterText', filterText.trim());
+    }
 
     return this.http.get<CardListResponse<any>>(apiUrl, { params });
   }

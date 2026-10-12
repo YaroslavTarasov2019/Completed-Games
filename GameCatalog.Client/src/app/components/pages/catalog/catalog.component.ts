@@ -28,7 +28,6 @@ export class CatalogComponent implements OnInit {
   
   query = '';
   userId: number = -1;
-  selectedMode: string = 'none';
   options_radio = OPTIONS_RADIO;
   
   pageNumber: number = 1;
@@ -53,7 +52,7 @@ export class CatalogComponent implements OnInit {
   }
   
   controller: string = 'Catalog';
-  method: string = 'getCountOfGames';
+  method: string = 'get-games';
   
 
   showedfrom: number = this.amountGamesOnPage * (this.pageNumber - 1) + 1;
@@ -110,6 +109,7 @@ export class CatalogComponent implements OnInit {
     yearFrom: number;
     yearTo: number;
     search: string;
+    selectedMode: string;
     isFiltered: boolean;
   }): void {
 
@@ -118,9 +118,32 @@ export class CatalogComponent implements OnInit {
       yearFrom: filters.yearFrom,
       yearTo: filters.yearTo,
       search: filters.search,
+      selectedMode: filters.selectedMode,
       isFiltered: filters.isFiltered
     };
 
+    console.log(this.filtersData.selectedMode);
+
+    if (this.filtersData.selectedMode == 'none')
+    {
+      this.controller = 'Catalog';
+      this.method = 'get-games';
+    }
+    else if (this.filtersData.selectedMode == 'play')
+    {
+      this.controller = 'Home';
+      this.method = 'get';
+    }
+    else if (this.filtersData.selectedMode == 'replay')
+    {
+      this.controller = 'Replay';
+      this.method = 'replay-data';
+    }
+    else if (this.filtersData.selectedMode == 'completed')
+    {
+      this.controller = '';
+      this.method = '';
+    }
 
     this.state.query = this.filtersData.search;
 

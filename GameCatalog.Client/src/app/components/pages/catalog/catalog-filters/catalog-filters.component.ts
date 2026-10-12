@@ -12,6 +12,7 @@ export class CatalogFiltersComponent {
     yearFrom: number;
     yearTo: number;
     search: string;
+    selectedMode: string;
   }>();
   yearFrom: number = 1980;
   yearTo: number = 2030;
@@ -19,11 +20,13 @@ export class CatalogFiltersComponent {
 
   apply(): void {
     if (this.search != "" || this.yearFrom != 1980 || this.yearTo != 2030)
+      console.log(this.selectedMode);
       this.applyFilters.emit({
         isFiltered: true,
         yearFrom: this.yearFrom,
         yearTo: this.yearTo,
-        search: this.search
+        search: this.search,
+        selectedMode: this.selectedMode
       });
   }
 
@@ -31,14 +34,25 @@ export class CatalogFiltersComponent {
     this.yearFrom = 1980;
     this.yearTo = 2030;
     this.search = "";
+    this.selectedMode = "none";
     this.applyFilters.emit({
       isFiltered: false,
       yearFrom: this.yearFrom,
       yearTo: this.yearTo,
-      search: this.search
+      search: this.search,
+      selectedMode: this.selectedMode
     });
   }
 
+
+  selectedMode: SelectedMode = 'none';
+
+  modes: { value: SelectedMode; label: string }[] = [
+    { value: 'none', label: 'Все игры' },
+    { value: 'play', label: 'Хочу пройти' },
+    { value: 'replay', label: 'Хочу перепройти' },
+    { value: 'completed', label: 'Пройдены на 100%' }
+  ];
 
 
 
@@ -49,3 +63,6 @@ export class CatalogFiltersComponent {
     this.isFiltersOpen = !this.isFiltersOpen;
   }
 }
+
+
+type SelectedMode = 'play' | 'none' | 'replay' | 'completed';

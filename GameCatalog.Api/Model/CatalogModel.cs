@@ -10,6 +10,10 @@ public class CatalogModel
     public int Serie { get; set; }
     public int Year { get; set; }
     public int Count { get; set; }
+
+    public bool HasOpenWannaReplayEntry { get; set; }
+    public bool HasOpenWishListEntry { get; set; }
+    public bool HasOpenAchievementPercentInShopEntry { get; set; }
     /*   
     public string Epic { get; set; } = string.Empty;
     public string Steam { get; set; } = string.Empty;

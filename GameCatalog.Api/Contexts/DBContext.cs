@@ -51,5 +51,21 @@ public class DBContext(DbContextOptions<DBContext> options) : DbContext(options)
         modelBuilder.Entity<Currency>()
             .Property(c => c.Rate_to_sek)
             .HasPrecision(18, 6);
+
+
+        modelBuilder.Entity<WannaReplayGame>()
+            .HasOne(x => x.Game)
+            .WithMany(x => x.WannaReplayGames)
+            .HasForeignKey(x => x.Id_Game);
+
+        modelBuilder.Entity<WishList>()
+            .HasOne(x => x.Game)
+            .WithMany(x => x.Wishlists)
+            .HasForeignKey(x => x.Id_Game);
+
+        modelBuilder.Entity<AchievementPercentInShop>()
+            .HasOne(x => x.Game)
+            .WithMany(x => x.AchievementPercentInShops)
+            .HasForeignKey(x => x.GameId);
     }
 }

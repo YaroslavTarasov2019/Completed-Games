@@ -36,9 +36,6 @@
     <app-card-list
       [pageNumber]="pageNumber"
       [pageAmount]="pageAmount"
-      *ngIf="showCardList && (selectedMode == 'none' || selectedMode == 'replay' || selectedMode == 'play')"
-      [controller]="selectedMode === 'replay' ? 'Replay' : selectedMode === 'play' ? 'Home' : 'Catalog'"
-      [method]="selectedMode === 'replay' ? 'replay-data' : selectedMode === 'play' ? 'get' : 'get-games'"
       [filters]="filtersData"
       (countItemsChange)="onCountItemsChange($event)"
     ></app-card-list>

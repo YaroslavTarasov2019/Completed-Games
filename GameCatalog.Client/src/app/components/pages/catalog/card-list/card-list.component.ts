@@ -18,8 +18,8 @@ export class CardListComponent implements OnInit {
   @Input() filters!: FiltersData;
   @Input() pageNumber!: number;
   @Input() pageAmount!: number;
-  @Input() controller: string = 'Catalog';
-  @Input() method: string = 'get-games';
+  controller: string = 'Catalog';
+  method: string = 'get-games';
 
   @Output() countItemsChange = new EventEmitter<number>();
 
@@ -70,9 +70,8 @@ export class CardListComponent implements OnInit {
   }
 
   applyFilters() {
-    if (this.filters.search === null || this.filters.search.trim() === '')
-    {
-      this.cardListService.getDataWithFiltersExceptFilterText(`${environment.apiUrl}/${this.controller}/getDataWithFiltersExceptFilterText`, this.pageNumber.toString(), this.amountGamesOnPage.toString(), this.filters.yearFrom, this.filters.yearTo).subscribe(
+    console.log(this.pageNumber.toString(), this.amountGamesOnPage.toString(), this.filters.search, this.filters.yearFrom, this.filters.yearTo, this.filters.selectedMode);
+      this.cardListService.getDataWithFilters(`${environment.apiUrl}/${this.controller}/getDataWithFilters`, this.pageNumber.toString(), this.amountGamesOnPage.toString(), this.filters.search, this.filters.yearFrom, this.filters.yearTo, this.filters.selectedMode).subscribe(
         (response) => {
           console.log('Data fetched successfully', response);
           this.games = response.data.map(item => new GameShort(item.id, item.name, item.id.toString(), item.year));
@@ -82,20 +81,6 @@ export class CardListComponent implements OnInit {
           console.error('Error fetching data', error);
         }
       );
-    }
-    else
-    {
-      this.cardListService.getDataWithFilters(`${environment.apiUrl}/${this.controller}/getDataWithFilters`, this.pageNumber.toString(), this.amountGamesOnPage.toString(), this.filters.search, this.filters.yearFrom, this.filters.yearTo).subscribe(
-        (response) => {
-          console.log('Data fetched successfully', response);
-          this.games = response.data.map(item => new GameShort(item.id, item.name, item.id.toString(), item.year));
-          this.countItemsChange.emit(response.countItems);
-        },
-        (error) => {
-          console.error('Error fetching data', error);
-        }
-      );
-    }
   }
 
   title = 'aspgameang.client';

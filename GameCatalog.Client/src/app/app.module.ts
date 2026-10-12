@@ -47,7 +47,7 @@ import {
   withFetch,
   withInterceptorsFromDi
 } from '@angular/common/http';
-import { CatalogFiltersComponent } from './components/catalog-filters/catalog-filters.component';
+import { CatalogFiltersComponent } from './components/pages/catalog/catalog-filters/catalog-filters.component';
 import { ShowListAndAddItemWithAutocompleteComponent } from './components/pages/details/show-list-and-add-item-with-autocomplete/show-list-and-add-item-with-autocomplete.component';
 import { ShowListAndAddItemComponent } from './components/pages/details/show-list-and-add-item/show-list-and-add-item.component';
 

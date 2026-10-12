@@ -32,26 +32,23 @@ public class CatalogController(ICatalogService catalogService) : Controller
         return Ok(await catalogService.GetGamesAsync(page, pageSize));
     }
 
+    [Authorize]
     [HttpGet("getDataWithFilters")]
     public async Task<ActionResult<CatalogDataAndCount>> GetDataWithFilters(
         [FromQuery] int page,
         [FromQuery] int pageSize,
-        [FromQuery] string filterText,
-        [FromQuery] int minValue,
-        [FromQuery] int maxValue)
+        [FromQuery] string filterText = "",
+        [FromQuery] int minValue = 1980,
+        [FromQuery] int maxValue = 2030,
+        [FromQuery] string selectedMode = "none")
     {
-        Console.WriteLine("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
-        return Ok(await catalogService.GetDataWithFiltersAsync(page, pageSize, filterText, minValue, maxValue));
-    }
+        int userId = GetUserId();
 
-    [HttpGet("getDataWithFiltersExceptFilterText")]
-    public async Task<ActionResult<CatalogDataAndCount>> GetDataWithFiltersExceptFilterText(
-        [FromQuery] int page,
-        [FromQuery] int pageSize,
-        [FromQuery] int minValue,
-        [FromQuery] int maxValue)
-    {
-        return Ok(await catalogService.GetDataWithFiltersExceptFilterTextAsync(page, pageSize, minValue, maxValue));
+        if (userId == -401)
+            return Unauthorized();
+
+        return Ok(await catalogService.GetDataWithFiltersAsync(
+            page, pageSize, userId, filterText, minValue, maxValue, selectedMode));
     }
 
     [Authorize]

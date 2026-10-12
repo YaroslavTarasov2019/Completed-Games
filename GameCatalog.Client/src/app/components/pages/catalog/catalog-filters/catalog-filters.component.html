@@ -19,6 +19,7 @@
                     id="search"
                     [(ngModel)]="search"
                     placeholder="Например, The Witcher..."
+                    (keydown.enter)="apply()"
                 >
             </div>
         </div>
@@ -45,6 +46,23 @@
                     min="1980"
                     max="2030"
                 >
+            </div>
+        </div>
+
+        <div class="filter-group mode-filter">
+            <label>Статус игр</label>
+
+            <div class="mode-switcher">
+                <button
+                    type="button"
+                    *ngFor="let mode of modes"
+                    class="mode-option"
+                    [class.active]="selectedMode === mode.value"
+                    [attr.aria-pressed]="selectedMode === mode.value"
+                    (click)="selectedMode = mode.value"
+                >
+                    {{ mode.label }}
+                </button>
             </div>
         </div>
 

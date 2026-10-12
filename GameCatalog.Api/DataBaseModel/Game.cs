@@ -17,5 +17,14 @@ namespace GameCatalog.Api.DataBaseModel
         [Range(1990, 2030, ErrorMessage = "Please enter a valid year")]
         public int Year { get; set; }
 
+        public ICollection<WannaReplayGame> WannaReplayGames { get; set; }
+            = new List<WannaReplayGame>();
+
+        public ICollection<WishList> Wishlists { get; set; }
+            = new List<WishList>();
+
+        public ICollection<AchievementPercentInShop> AchievementPercentInShops { get; set; }
+            = new List<AchievementPercentInShop>();
+
     }
 }

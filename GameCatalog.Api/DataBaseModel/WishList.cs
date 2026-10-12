@@ -16,5 +16,10 @@ namespace GameCatalog.Api.DataBaseModel
         [Required(ErrorMessage = "Status is required")]
         public required string Status { get; set; }
 
+
+
+
+        public Game Game { get; set; }
+
     }
 }

@@ -306,13 +306,51 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
                 Count = context.CountWalkthrough
                     .Where(cw => cw.Id_Game == g.Id)
                     .Select(cw => cw.Value)
-                    .FirstOrDefault()
+                    .FirstOrDefault(),
+                
+                HasOpenWannaReplayEntry = false,
+
+                HasOpenWishListEntry = false
             })
             .AsNoTracking()
             .ToListAsync();
     }
 
-    public async Task<List<CatalogModel2>> GetGamesWithDetailsAsync(int userId)
+    public Task<List<CatalogModel>> GetGamesWithDetailsAsync(int userId)
+    {
+        return context.Game
+            .AsNoTracking()
+            .Select(g => new CatalogModel
+            {
+                Id = g.Id,
+                Name = g.Name,
+                Serie = g.Serie,
+                Year = g.Year,
+                ImagePath = g.Id,
+
+                Count = context.CountWalkthrough
+                    .Where(cw => cw.Id_Game == g.Id)
+                    .Select(cw => cw.Value)
+                    .FirstOrDefault(),
+
+                HasOpenWannaReplayEntry = context.WannaReplayGame.Any(x =>
+                    x.Id_Game == g.Id &&
+                    x.Player == userId &&
+                    x.Status == "Open"),
+
+                HasOpenWishListEntry = context.WishList.Any(x =>
+                    x.Id_Game == g.Id &&
+                    x.Player == userId &&
+                    x.Status == "Open"),
+                
+                HasOpenAchievementPercentInShopEntry = context.AchievementPercentInShop.Any(x =>
+                    x.GameId == g.Id &&
+                    x.PlayerId == userId)
+            })
+            .ToListAsync();
+    }
+
+    public async Task<List<CatalogModel2>> GetGamesWithDetailsAsyncNew(int userId)
     {
         IQueryable<CatalogModel2>? query =
             from g in context.Game

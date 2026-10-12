@@ -45,7 +45,7 @@ namespace GameCatalog.Api.Services
 
         public async Task<List<WishlistData>> GetGamesinWishList(int userId)
         {
-            List<CatalogModel2> entities_all = await _get_List_Repository.GetGamesWithDetailsAsync(userId);
+            List<CatalogModel2> entities_all = await _get_List_Repository.GetGamesWithDetailsAsyncNew(userId);
             var entities = entities_all.OrderBy(e => e.Serie).ThenBy(e => e.Year).ToList();
             entities = (from e in entities
                           join g in _get_List_Repository.GetTable_Wishlist_ByPlayer(userId) on e.Id equals g.Id_Game where g.Status == "OPEN"

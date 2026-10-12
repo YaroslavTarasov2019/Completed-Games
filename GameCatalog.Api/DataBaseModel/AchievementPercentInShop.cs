@@ -18,5 +18,9 @@ namespace GameCatalog.Api.DataBaseModel
 
         [Required(ErrorMessage = "Amount is required")]
         public int Amount { get; set; }
+
+
+        
+        public Game Game { get; set; }
     }
 }

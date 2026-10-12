@@ -43,58 +43,55 @@ public class CatalogService(IGet_List_Repository get_list_repository) : ICatalog
         return catalogDataAndCount;
     }
 
-    public async Task<CatalogDataAndCountShort> GetDataWithFiltersAsync(int page, int pageSize, string filterText, int minValue, int maxValue)
+    public async Task<CatalogDataAndCountShort> GetDataWithFiltersAsync(int page, int pageSize, int userId, string filterText, int minValue, int maxValue, string selectedMode)
     {
-        List<CatalogModel> entities_all = await get_list_repository.GetGamesWithDetailsAsync();
+        List<CatalogModel> entities_all =
+            await get_list_repository.GetGamesWithDetailsAsync(userId);
 
         var catalogDataAndCount = new CatalogDataAndCountShort();
 
-        var data = entities_all
-            .OrderBy(e => e.Serie)
-            .ThenBy(e => e.Year)
-            .Where(game => game.Year >= minValue && game.Year < maxValue)
+        var query = entities_all.Where(game => game.Year >= minValue && game.Year < maxValue);
+
+        if (selectedMode == "play")
+        {
+            query = query
+                .Where(game => game.HasOpenWishListEntry);
+
+        }
+        else if (selectedMode == "replay")
+        {
+            query = query
+                .Where(game => game.HasOpenWannaReplayEntry);
+
+        }
+        else if (selectedMode == "completed")
+        {
+            query = query
+                .Where(game => game.HasOpenAchievementPercentInShopEntry);
+        }
+
+        var data = query
+            
+            .OrderBy(game => game.Serie)
+            .ThenBy(game => game.Year)
             .Select(game => new CatalogDataShort
             {
                 Id = game.Id,
                 Name = game.Name,
                 Year = game.Year,
-            }).ToList();
+            })
+            .ToList();
 
         Console.WriteLine($"FilterText: {filterText}, MinValue: {minValue}, MaxValue: {maxValue}");
 
-        data = data
-            .Where(game => game.Name.Contains(filterText, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-
-        catalogDataAndCount.Data = data
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
-
-        catalogDataAndCount.CountItems = data.Count;
-        return catalogDataAndCount;
-    }
-
-    public async Task<CatalogDataAndCountShort> GetDataWithFiltersExceptFilterTextAsync(int page, int pageSize, int minValue, int maxValue)
-    {
-        List<CatalogModel> entities_all = await get_list_repository.GetGamesWithDetailsAsync();
-
-        var catalogDataAndCount = new CatalogDataAndCountShort();
-
-        var data = entities_all
-            .OrderBy(e => e.Serie)
-            .ThenBy(e => e.Year)
-            .Where(game => game.Year >= minValue && game.Year < maxValue)        //game.Id > (page * pageSize) - pageSize && game.Id <= page * pageSize)
-            .Select(game => new CatalogDataShort
-            {
-                Id = game.Id,
-                Name = game.Name,
-                Year = game.Year
-            }).ToList();
-
-        Console.WriteLine($"MinValue: {minValue}, MaxValue: {maxValue}");
-
-        int startIndex = (page - 1) * pageSize;
+        if (!string.IsNullOrWhiteSpace(filterText))
+        {
+            data = data
+                .Where(game => game.Name.Contains(
+                    filterText,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
 
         catalogDataAndCount.Data = data
             .Skip((page - 1) * pageSize)
@@ -107,7 +104,7 @@ public class CatalogService(IGet_List_Repository get_list_repository) : ICatalog
 
     public async Task<List<CatalogDataLight>> GetGamesLightAsync(int userId)
     {
-        List<CatalogModel2> entities_all = await get_list_repository.GetGamesWithDetailsAsync(userId);
+        List<CatalogModel2> entities_all = await get_list_repository.GetGamesWithDetailsAsyncNew(userId);
 
         return entities_all
             .OrderBy(e => e.Serie)
