@@ -64,7 +64,7 @@ jobs:
           server-dir: ${{ secrets.SOMEE_FTP_SERVER_DIR }}
           local-dir: publish/
           dangerous-clean-slate: false
-          dry-run: true
+          dry-run: false
           exclude: |
             **/.git*
             **/.git*/**
