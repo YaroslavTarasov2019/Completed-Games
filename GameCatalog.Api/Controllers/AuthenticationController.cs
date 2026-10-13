@@ -28,10 +28,12 @@ public class AuthenticationController(
         catch (Exception ex)
         {
             Console.WriteLine($"[AUTH DB ERROR] {ex}");
+
             return StatusCode(500, new
             {
                 stage = "database_login",
-                message = "Authentication failed"
+                errorType = ex.GetType().Name,
+                message = ex.Message
             });
         }
 
@@ -53,11 +55,13 @@ public class AuthenticationController(
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[AUTH TOKEN ERROR] {ex}");
+            Console.WriteLine($"[AUTH DB ERROR] {ex}");
+
             return StatusCode(500, new
             {
-                stage = "token_creation",
-                message = "Authentication failed"
+                stage = "database_login",
+                errorType = ex.GetType().Name,
+                message = ex.Message
             });
         }
     }
