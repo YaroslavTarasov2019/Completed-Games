@@ -1,0 +1,74 @@
+
+name: Build and deploy GameCatalog
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: GameCatalog.Client/package-lock.json
+
+      - name: Install Angular dependencies
+        working-directory: GameCatalog.Client
+        run: npm ci
+
+      - name: Build Angular client
+        working-directory: GameCatalog.Client
+        run: npm run build -- --configuration production
+
+      - name: Verify Angular build
+        run: test -f GameCatalog.Client/dist/my-games/browser/index.html
+
+      - name: Restore API dependencies
+        run: dotnet restore GameCatalog.Api/GameCatalog.Api.csproj
+
+      - name: Publish API
+        run: dotnet publish GameCatalog.Api/GameCatalog.Api.csproj -c Release --no-restore -o publish
+
+      - name: Copy Angular files into published API
+        run: |
+          mkdir -p publish/wwwroot
+          cp -a GameCatalog.Client/dist/my-games/browser/. publish/wwwroot/
+          test -f publish/wwwroot/index.html
+
+      - name: Preview FTP deployment
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.SOMEE_FTP_HOST }}
+          username: ${{ secrets.SOMEE_FTP_USERNAME }}
+          password: ${{ secrets.SOMEE_FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          server-dir: ${{ secrets.SOMEE_FTP_SERVER_DIR }}
+          local-dir: publish/
+          dangerous-clean-slate: false
+          dry-run: true
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/StaticFiles/**
+            **/appsettings*.json
+            **/web.config

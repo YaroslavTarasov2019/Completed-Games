@@ -10,4 +10,3 @@ GameCatalog.Api/wwwroot/StaticFiles/*
 GameCatalog.Api/bin
 GameCatalog.Client/node_modules
 GameCatalog.CLI/CPPCLI/app
-GameCatalog.Api/wwwroot/StaticFiles
