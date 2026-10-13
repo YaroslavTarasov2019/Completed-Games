@@ -17,20 +17,32 @@ public class AuthenticationController(
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] UserLoginData model)
     {
-        Console.WriteLine("[AUTH] Login started");
+        Player? result;
 
         try
         {
-            Player? result = await authService.Login(model);
-            Console.WriteLine("[AUTH] Authentication service finished");
+            Console.WriteLine("[AUTH] Before database login");
+            result = await authService.Login(model);
+            Console.WriteLine("[AUTH] After database login");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[AUTH DB ERROR] {ex}");
+            return StatusCode(500, new
+            {
+                stage = "database_login",
+                message = "Authentication failed"
+            });
+        }
 
-            if (result == null)
-                return BadRequest(new { message = "Error" });
+        if (result == null)
+            return BadRequest(new { message = "Error" });
 
-            Console.WriteLine("[AUTH] Player found");
-
+        try
+        {
+            Console.WriteLine("[AUTH] Before token creation");
             string? token = tokenService.CreateToken(result);
-            Console.WriteLine("[AUTH] Token created");
+            Console.WriteLine("[AUTH] After token creation");
 
             return Ok(new
             {
@@ -41,8 +53,12 @@ public class AuthenticationController(
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[AUTH ERROR] {ex}");
-            throw;
+            Console.WriteLine($"[AUTH TOKEN ERROR] {ex}");
+            return StatusCode(500, new
+            {
+                stage = "token_creation",
+                message = "Authentication failed"
+            });
         }
     }
 
