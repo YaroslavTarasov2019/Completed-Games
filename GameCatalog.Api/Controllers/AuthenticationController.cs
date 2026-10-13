@@ -55,6 +55,7 @@ public class AuthenticationController(
         }
         catch (Exception ex)
         {
+            Console.WriteLine("AAAAAAAA");
             Console.WriteLine($"[AUTH DB ERROR] {ex}");
 
             return StatusCode(500, new
