@@ -45,4 +45,10 @@ public class AuthenticationController(
             throw;
         }
     }
+
+    [HttpGet("version")]
+    public IActionResult Version()
+    {
+        return Ok(new { version = "2026-10-13-2" });
+    }
 }
