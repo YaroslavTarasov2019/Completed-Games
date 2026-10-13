@@ -19,22 +19,30 @@ public class AuthenticationController(
     {
         Console.WriteLine("[AUTH] Login started");
 
-        Player? result = await authService.Login(model);
-
-        Console.WriteLine("[AUTH] Login service finished");
-
-        if (result == null)
-            return BadRequest(new { message = "Error" });
-
-        string? token = tokenService.CreateToken(result);
-
-        Console.WriteLine("[AUTH] Token created");
-
-        return Ok(new
+        try
         {
-            message = "Login successful",
-            id = result.Id,
-            token
-        });
+            Player? result = await authService.Login(model);
+            Console.WriteLine("[AUTH] Authentication service finished");
+
+            if (result == null)
+                return BadRequest(new { message = "Error" });
+
+            Console.WriteLine("[AUTH] Player found");
+
+            string? token = tokenService.CreateToken(result);
+            Console.WriteLine("[AUTH] Token created");
+
+            return Ok(new
+            {
+                message = "Login successful",
+                id = result.Id,
+                token
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[AUTH ERROR] {ex}");
+            throw;
+        }
     }
 }
