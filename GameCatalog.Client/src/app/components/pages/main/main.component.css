@@ -58,14 +58,47 @@
 
 @media (max-width: 750px) {
     .header {
-        padding: 0 16px;
+        height: 60px;
+        padding: 0 12px;
+        gap: 12px;
+        box-sizing: border-box;
     }
 
     .logo {
         min-width: auto;
+        flex-shrink: 0;
+        gap: 0;
+    }
+
+    .logo-icon {
+        font-size: 22px;
     }
 
     .logo span:last-child {
         display: none;
+    }
+
+    .nav {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .profile-btn {
+        flex-shrink: 0;
+        margin-left: 0;
+        width: 34px;
+        height: 34px;
     }
 }

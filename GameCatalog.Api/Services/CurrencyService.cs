@@ -15,20 +15,7 @@ public class CurrencyService(IGet_List_Repository get_list_repository, IUpdate_R
             $"https://api.frankfurter.dev/v2/rate/{from}/{to}"
         );
 
-
-
         return response!.Rate;
-
-
-
-
-
-
-
-
-
-
-
     }
 
     public async Task Update_currencies()
@@ -44,10 +31,6 @@ public class CurrencyService(IGet_List_Repository get_list_repository, IUpdate_R
                 decimal rate = await GetExchangeRate(d.Name, "SEK");
 
                 Console.WriteLine($"RATE: {d.Name} -> SEK = {rate}");
-
-
-
-
 
                 try
                 {

@@ -247,13 +247,57 @@ input:focus {
 }
 
 @media (max-width: 750px) {
-
     .filters-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .filters.open .filters-content {
+        padding: 4px 12px 16px;
+        max-height: 600px;
+    }
+
+    .filter-group {
+        min-width: 0;
+    }
+
+    .year-inputs {
+        width: 100%;
+    }
+
+    .year-inputs input {
+        width: 0;
+        min-width: 0;
+        flex: 1;
     }
 
     .filter-actions {
-        grid-column: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .filter-actions button {
+        flex: 1;
+    }
+
+    .mode-switcher {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mode-option {
+        min-width: 0;
+        padding: 8px 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .search-wrapper,
+    .search-wrapper input {
+        min-width: 0;
+        box-sizing: border-box;
     }
 }
 
