@@ -56,6 +56,19 @@ jobs:
         working-directory: GameCatalog.Client
         run: npm run build -- --configuration production
 
+      - name: Check Angular build output
+        run: |
+          echo "Git commit:"
+          git log -1 --oneline
+
+          echo "Angular bundles:"
+          find GameCatalog.Client/dist/my-games/browser \
+            -maxdepth 1 -type f -name 'main-*.js' -printf '%f\n'
+
+          echo "Angular index references:"
+          grep -o 'main-[^"]*\.js' \
+            GameCatalog.Client/dist/my-games/browser/index.html
+
       - name: Publish API
         run: |
           dotnet publish GameCatalog.Api/GameCatalog.Api.csproj \
