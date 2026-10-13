@@ -9,4 +9,5 @@ GameCatalog.Api/wwwroot/StaticFiles/*
 
 GameCatalog.Api/bin
 GameCatalog.Client/node_modules
+GameCatalog.Client/publish
 GameCatalog.CLI/CPPCLI/app

@@ -9,7 +9,7 @@ public class AuthenticationService(IGet_One_Repository get_One_Repository, ICurr
 {
     public async Task<Player?> Login(UserLoginData model)
     {
-        await currencyService.Update_currencies();
-        return await get_One_Repository.GetByNameandPassword_player_Async(model.Name, model.Password);
+        return await get_One_Repository
+            .GetByNameandPassword_player_Async(model.Name, model.Password);
     }
 }

@@ -17,18 +17,24 @@ public class AuthenticationController(
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] UserLoginData model)
     {
+        Console.WriteLine("[AUTH] Login started");
+
         Player? result = await authService.Login(model);
+
+        Console.WriteLine("[AUTH] Login service finished");
+
         if (result == null)
             return BadRequest(new { message = "Error" });
 
         string? token = tokenService.CreateToken(result);
 
+        Console.WriteLine("[AUTH] Token created");
+
         return Ok(new
         {
             message = "Login successful",
             id = result.Id,
-            token = token
+            token
         });
-
     }
 }
