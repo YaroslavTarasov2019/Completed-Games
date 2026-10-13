@@ -7,28 +7,28 @@ namespace GameCatalog.Api.Services;
 
 public class CurrencyService(IGet_List_Repository get_list_repository, IUpdate_Repository update_Repository) : ICurrencyService
 {
-    private async Task<decimal?> GetExchangeRate(string from, string to)
+    private async Task<decimal> GetExchangeRate(string from, string to)
     {
         using HttpClient client = new HttpClient();
 
-        try
-        {
-            var response = await client.GetFromJsonAsync<ExchangeRate>(
-                $"https://api.frankfurter.dev/v2/rate/{from}/{to}"
-            );
+        var response = await client.GetFromJsonAsync<ExchangeRate>(
+            $"https://api.frankfurter.dev/v2/rate/{from}/{to}"
+        );
 
-            return response?.Rate;
-        }
-        catch (HttpRequestException ex)
-        {
-            Console.WriteLine($"[CURRENCY ERROR] {from} -> {to}: {ex.Message}");
-            return null;
-        }
-        catch (TaskCanceledException ex)
-        {
-            Console.WriteLine($"[CURRENCY TIMEOUT] {from} -> {to}: {ex.Message}");
-            return null;
-        }
+
+
+        return response!.Rate;
+
+
+
+
+
+
+
+
+
+
+
     }
 
     public async Task Update_currencies()
@@ -41,19 +41,19 @@ public class CurrencyService(IGet_List_Repository get_list_repository, IUpdate_R
 
             if (d.Name != "SEK")
             {
-                decimal? rate = await GetExchangeRate(d.Name, "SEK");
+                decimal rate = await GetExchangeRate(d.Name, "SEK");
 
-                if (rate == null)
-                {
-                    Console.WriteLine($"Skipping update for {d.Name}: exchange rate unavailable.");
-                    continue;
-                }
+                Console.WriteLine($"RATE: {d.Name} -> SEK = {rate}");
+
+
+
+
 
                 try
                 {
-                    update_Repository.Update_currency_ByRateToSEK(d, rate.Value);
+                    update_Repository.Update_currency_ByRateToSEK(d, rate);
+                    Console.WriteLine($"AFTER UPDATE: {d.Id} {d.Name}");
 
-                    Console.WriteLine($"RATE: {d.Name} -> SEK = {rate}");
                 }
                 catch (Exception ex)
                 {
