@@ -18,6 +18,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare offline page
+        run: |
+          mkdir -p offline offline-remove
+
+          cat > offline/app_offline.htm <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Maintenance</title>
+          </head>
+          <body>
+            <h1>Updating GameCatalog</h1>
+            <p>Please try again in a moment.</p>
+          </body>
+          </html>
+          EOF
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -53,7 +71,25 @@ jobs:
           cp -a GameCatalog.Client/dist/my-games/browser/. publish/wwwroot/
           test -f publish/wwwroot/index.html
 
-      - name: Preview FTP deployment
+      - name: Take application offline
+        id: take_offline
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.SOMEE_FTP_HOST }}
+          username: ${{ secrets.SOMEE_FTP_USERNAME }}
+          password: ${{ secrets.SOMEE_FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          server-dir: ${{ secrets.SOMEE_FTP_SERVER_DIR }}
+          local-dir: offline/
+          state-name: .offline-deploy-sync-state.json
+          dangerous-clean-slate: false
+          dry-run: false
+
+      - name: Wait for application shutdown
+        run: sleep 10
+
+      - name: Deploy API and Angular
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.SOMEE_FTP_HOST }}
@@ -63,6 +99,7 @@ jobs:
           port: 21
           server-dir: ${{ secrets.SOMEE_FTP_SERVER_DIR }}
           local-dir: publish/
+          state-name: .ftp-deploy-sync-state.json
           dangerous-clean-slate: false
           dry-run: false
           exclude: |
@@ -70,5 +107,21 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/StaticFiles/**
+            **/wwwroot/StaticFiles/**
             **/appsettings*.json
             **/web.config
+
+      - name: Bring application back online
+        if: ${{ always() && steps.take_offline.outcome == 'success' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.SOMEE_FTP_HOST }}
+          username: ${{ secrets.SOMEE_FTP_USERNAME }}
+          password: ${{ secrets.SOMEE_FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          server-dir: ${{ secrets.SOMEE_FTP_SERVER_DIR }}
+          local-dir: offline-remove/
+          state-name: .offline-deploy-sync-state.json
+          dangerous-clean-slate: false
+          dry-run: false
