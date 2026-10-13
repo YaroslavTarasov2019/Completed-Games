@@ -56,20 +56,30 @@ jobs:
         working-directory: GameCatalog.Client
         run: npm run build -- --configuration production
 
-      - name: Verify Angular build
-        run: test -f GameCatalog.Client/dist/my-games/browser/index.html
-
-      - name: Restore API dependencies
-        run: dotnet restore GameCatalog.Api/GameCatalog.Api.csproj
-
       - name: Publish API
-        run: dotnet publish GameCatalog.Api/GameCatalog.Api.csproj -c Release --no-restore -o publish
+        run: |
+          dotnet publish GameCatalog.Api/GameCatalog.Api.csproj \
+            -c Release \
+            -o GameCatalog.Client/publish
 
       - name: Copy Angular files into published API
         run: |
-          mkdir -p publish/wwwroot
-          cp -a GameCatalog.Client/dist/my-games/browser/. publish/wwwroot/
-          test -f publish/wwwroot/index.html
+          mkdir -p GameCatalog.Client/publish/wwwroot
+          test -f GameCatalog.Client/dist/my-games/browser/index.html
+
+          find GameCatalog.Client/publish/wwwroot \
+            -mindepth 1 -maxdepth 1 \
+            ! -name "StaticFiles" \
+            -exec rm -rf {} +
+
+          cp -a GameCatalog.Client/dist/my-games/browser/. \
+            GameCatalog.Client/publish/wwwroot/
+
+      - name: Verify publish
+        run: |
+          test -f GameCatalog.Client/publish/GameCatalog.Api.dll
+          test -f GameCatalog.Client/publish/wwwroot/index.html
+          echo "Publish directory prepared successfully"
 
       - name: Take application offline
         id: take_offline
@@ -98,7 +108,7 @@ jobs:
           protocol: ftp
           port: 21
           server-dir: ${{ secrets.SOMEE_FTP_SERVER_DIR }}
-          local-dir: publish/
+          local-dir: GameCatalog.Client/publish/
           state-name: .ftp-deploy-sync-state.json
           dangerous-clean-slate: false
           dry-run: false
