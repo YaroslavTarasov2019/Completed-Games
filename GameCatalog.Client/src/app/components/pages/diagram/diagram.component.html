@@ -1,19 +1,237 @@
-<app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Diagram', url: '/main/diagram' } ]"></app-breadcrumbs>
+<main class="container">
 
-<app-content-block>
-  <app-details-two-blocks [left_size_procent]="30" [right_size_procent]="70">
-    <div left>
-      <button
-              *ngFor="let chart of charts"
-              [ngClass]="title == chart.id ? 'flat' : 'default-button'"
-              (click)="buildChart(chart.id, chart.type, chart.label)">
-        {{ chart.label }}
-      </button>
+    <!-- Breadcrumbs -->
+    <app-breadcrumbs [items]="[ { label: 'Home', url: '/main/home' }, { label: 'Diagram', url: '/main/diagram' } ]"></app-breadcrumbs>
+
+
+    <!-- Page header -->
+    <div class="page-header">
+        <div>
+            <h1>Статистика</h1>
+            <p>
+                Анализ вашей игровой коллекции
+            </p>
+        </div>
+
+        <div class="game-count">
+            <strong id="totalGames">
+                1042
+            </strong>
+            <span>игр</span>
+        </div>
     </div>
-    <div right>
-      <div class="chart-container">
-        <canvas id="MyChart"></canvas>
-      </div>
-    </div>
-  </app-details-two-blocks>   
-</app-content-block>
+
+    <!-- Statistics cards -->
+    <section class="summary-grid">
+      <app-summary-card [label]="'Всего игр'" [value]="'1042'" [description]="'В каталоге'"></app-summary-card>
+      <app-summary-card [label]="'Средняя оценка'" [value]="'8.1'" [description]="'Из 10'"></app-summary-card>
+      <app-summary-card [label]="'Жанров'" [value]="'18'" [description]="'В коллекции'"></app-summary-card>
+      <app-summary-card [label]="'Магазинов'" [value]="'7'" [description]="'Источников'"></app-summary-card>
+    </section>
+    <section class="summary-grid">
+      <app-summary-card [label]="'Всего игр'" [value]="'1042'" [description]="'В каталоге'"></app-summary-card>
+      <app-summary-card [label]="'Средняя оценка'" [value]="'8.1'" [description]="'Из 10'"></app-summary-card>
+      <app-summary-card [label]="'Жанров'" [value]="'18'" [description]="'В коллекции'"></app-summary-card>
+      <app-summary-card [label]="'Магазинов'" [value]="'7'" [description]="'Источников'"></app-summary-card>
+    </section>
+
+    <!-- Chart selector -->
+    <section class="chart-selector">
+        <div class="selector-header">
+            <div>
+                <h2>
+                    Диаграммы
+                </h2>
+
+                <p>
+                    Выберите статистику для отображения
+                </p>
+            </div>
+
+            <div class="chart-type-indicator">
+                <span id="chartType">
+                    Pie chart
+                </span>
+            </div>
+        </div>
+
+
+        <div class="chart-buttons">
+            <button
+                class="chart-select-btn active"
+                data-chart="genres"
+            >
+                <span class="chart-button-icon">◕</span>
+
+                <span>
+                    Игры по жанрам
+                </span>
+            </button>
+
+            <button
+                class="chart-select-btn"
+                data-chart="platforms"
+            >
+                <span class="chart-button-icon">◕</span>
+
+                <span>
+                    Платформы
+                </span>
+            </button>
+
+
+            <button
+                class="chart-select-btn"
+                data-chart="shops"
+            >
+                <span class="chart-button-icon">◕</span>
+
+                <span>
+                    Магазины
+                </span>
+            </button>
+
+
+            <button
+                class="chart-select-btn"
+                data-chart="languages"
+            >
+                <span class="chart-button-icon">◕</span>
+
+                <span>
+                    Языки
+                </span>
+            </button>
+
+
+            <button
+                class="chart-select-btn"
+                data-chart="years"
+            >
+                <span class="chart-button-icon">▥</span>
+
+                <span>
+                    Игры по годам
+                </span>
+            </button>
+
+
+            <button
+                class="chart-select-btn"
+                data-chart="ratings"
+            >
+                <span class="chart-button-icon">▥</span>
+
+                <span>
+                    Оценки
+                </span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main chart -->
+
+    <section class="chart-panel">
+
+        <div class="chart-panel-header">
+
+            <div>
+
+                <h2 id="chartTitle">
+                    Игры по жанрам
+                </h2>
+
+                <p id="chartDescription">
+                    Распределение игр по жанрам
+                </p>
+
+            </div>
+
+            <div class="chart-total">
+
+                <span>
+                    Всего
+                </span>
+
+                <strong id="chartTotal">
+                    1042
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <canvas id="mainChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- Two smaller charts -->
+
+    <section class="secondary-grid">
+
+        <div class="small-chart-panel">
+
+            <div class="small-chart-header">
+
+                <div>
+
+                    <h3>
+                        Оценки
+                    </h3>
+
+                    <p>
+                        Распределение оценок игр
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="small-chart-container">
+
+                <canvas id="ratingChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <div class="small-chart-panel">
+
+            <div class="small-chart-header">
+
+                <div>
+
+                    <h3>
+                        Игры по годам
+                    </h3>
+
+                    <p>
+                        Количество игр по году выпуска
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="small-chart-container">
+
+                <canvas id="yearChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+

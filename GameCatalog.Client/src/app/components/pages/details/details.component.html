@@ -24,10 +24,10 @@
         </div>
 
         <div class="data-grid">
-            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.developers" [title]="'Developers'" [type]="'developer'"></app-show-list-and-add-item-with-autocomplete>
-            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.publishers" [title]="'Publishers'" [type]="'publisher'"></app-show-list-and-add-item-with-autocomplete>
-            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.platform_str" [title]="'Platform'" [type]="'platform'"></app-show-list-and-add-item-with-autocomplete>
-            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.gameLanguages" [title]="'Languages'" [type]="'language'"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.developers" [title]="'Developers'" [type]="'developer'" [shops]="shops"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.publishers" [title]="'Publishers'" [type]="'publisher'" [shops]="shops"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.platform_str" [title]="'Platform'" [type]="'platform'" [shops]="shops"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.gameLanguages" [title]="'Languages'" [type]="'language'" [shops]="shops"></app-show-list-and-add-item-with-autocomplete>
         </div>
     </section>
 
@@ -46,11 +46,11 @@
 
         <div class="personal-grid">
             <app-show-list-and-add-item [id]="id" [items]="game.achievments_str" [title]="'Achievements'" [type]="'achievements'"></app-show-list-and-add-item>
-            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.achievmentsInShop_str" [title]="'achievementsinshop'" [type]="'achievementsinshop'"></app-show-list-and-add-item-with-autocomplete>
+            <app-show-list-and-add-item-with-autocomplete [id]="id" [items]="game.achievmentsInShop_str" [title]="'achievementsinshop'" [type]="'achievementsinshop'" [shops]="shops"></app-show-list-and-add-item-with-autocomplete>
             <app-show-list-and-add-item [id]="id" [items]="game.achievmentsInGame_str" [title]="'achievementsingame'" [type]="'achievementsingame'"></app-show-list-and-add-item>
             <app-show-list-and-add-item [id]="id" [items]="game.achievmentsHighDifficulty_str" [title]="'achievementshighdifficulty'" [type]="'achievementshighdifficulty'"></app-show-list-and-add-item>
             <app-show-list-and-add-item [id]="id" [items]="game.dlc_str" [title]="'DLCs'" [type]="'dlc'"></app-show-list-and-add-item>
-            <app-show-list-and-add-item [id]="id" [items]="game.own_str" [title]="'Own'" [type]="'own'"></app-show-list-and-add-item>
+            <app-show-list-and-add-item-with-form [id]="id" [items]="game.own_str" [title]="'Own'" [type]="'own'" [shops]="shops" [currencies]="currencies"></app-show-list-and-add-item-with-form>
 
             <!-- COMMENT -->
             <div class="input-card full-width">

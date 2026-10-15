@@ -1,0 +1,208 @@
+<div class="data-card">
+    <div class="data-card-header">
+        <div>
+            <h3>{{ title }}</h3>
+
+            <span class="data-count">
+                {{ items_len }} значение
+            </span>
+        </div>
+
+        <button
+            type="button"
+            class="add-select-btn"
+            (click)="showAdd()"
+        >
+            + Add
+        </button>
+    </div>
+
+    <div class="value-list" id="developers-list">
+        <ng-container *ngFor="let item of items">
+            <div class="value-item">
+                {{ item.value }}
+
+                <button
+                    type="button"
+                    class="remove-value"
+                    (click)="removeValue(item.id)"
+                >
+                    ×
+                </button>
+            </div>
+        </ng-container>
+    </div>
+</div>
+
+<!-- Modal -->
+<div
+    class="modal-overlay"
+    *ngIf="showInput"
+    (click)="closeForm()"
+>
+    <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="purchase-modal-title"
+        (click)="$event.stopPropagation()"
+    >
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">GAME CATALOG</span>
+                <h2 id="purchase-modal-title">Новая покупка</h2>
+                <p>Заполни информацию о покупке.</p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="Закрыть"
+                (click)="closeForm()"
+            >
+                ×
+            </button>
+        </div>
+
+        <form
+            class="purchase-form"
+            (ngSubmit)="submitPurchase()"
+        >
+            <div class="form-field">
+                <label for="purchase-name">Название покупки</label>
+
+                <input
+                    id="purchase-name"
+                    type="text"
+                    name="name"
+                    [(ngModel)]="purchase.name"
+                    placeholder="Например, Hollow Knight"
+                    maxlength="200"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="purchase-shop">Магазин</label>
+
+                <select
+                    id="purchase-shop"
+                    name="shopId"
+                    [(ngModel)]="purchase.shopId"
+                    required
+                >
+                    <option [ngValue]="0" disabled>
+                        Выбери магазин
+                    </option>
+
+                    <option
+                        *ngFor="let shop of shops"
+                        [ngValue]="shop.id"
+                    >
+                        {{ shop.name }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="purchase-price">Цена</label>
+
+                    <input
+                        id="purchase-price"
+                        type="number"
+                        name="price"
+                        [(ngModel)]="purchase.price"
+                        placeholder="0.00"
+                        min="0"
+                        step="any"
+                        inputmode="decimal"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="purchase-currency">Валюта</label>
+
+                    <select
+                        id="purchase-currency"
+                        name="currencyId"
+                        [(ngModel)]="purchase.currencyId"
+                        required
+                    >
+                        <option [ngValue]="0" disabled>
+                            Выбери валюту
+                        </option>
+
+                        <option
+                            *ngFor="let currency of currencies"
+                            [ngValue]="currency.id"
+                        >
+                            {{ currency.value }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="purchase-type">Тип</label>
+
+                    <select
+                        id="purchase-type"
+                        name="typeId"
+                        [(ngModel)]="purchase.typeId"
+                        required
+                    >
+                        <option [ngValue]="0" disabled>
+                            Выбери тип
+                        </option>
+
+                        <option
+                            *ngFor="let type of typeOfRelation"
+                            [ngValue]="type.id"
+                        >
+                            {{ type.value }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="purchase-date">Дата покупки</label>
+
+                <input
+                    id="purchase-date"
+                    type="date"
+                    name="date"
+                    [(ngModel)]="purchase.date"
+                    required
+                >
+            </div>
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    (click)="closeForm()"
+                >
+                    Отмена
+                </button>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    [disabled]="
+                        !purchase.name.trim() ||
+                        purchase.shopId === 0 ||
+                        purchase.currencyId === 0 ||
+                        purchase.price === null ||
+                        purchase.price < 0 ||
+                        !purchase.date
+                    "
+                >
+                    Добавить покупку
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

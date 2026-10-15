@@ -75,6 +75,11 @@ public class DetailsService(
         add_To_DataBase.Add_To(new TableRow { Table= "gameplatform", Value1= data.GameId.ToString(), Value2= data.NewPlatformId.ToString(), Value3= userId.ToString(), Value4= null, Value5= null, Value6= null });
     }
 
+    public async Task SubmitNewOwn(SubmitOwnDto data, int userId)
+    {
+        await add_To_DataBase.Add_To_own_and_ownlistgame(data.Name, data.ShopId, data.Price, data.Date, userId, data.CurrencyId, data.GameId, data.TypeId);
+    }
+
     public void SubmitNewDLC(SubmitDLCDto data, int userId)
     {
         add_To_DataBase.Add_To(new TableRow { Table= "dlc", Value1= data.GameId.ToString(), Value2= userId.ToString(), Value3= data.Value.ToString(), Value4= 1.ToString(), Value5= null, Value6= null } );

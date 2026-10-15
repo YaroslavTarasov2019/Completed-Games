@@ -12,6 +12,7 @@ public interface IDetailsService
     Task<int?> GetGradeAsync(int id, int userId);
     void SubmitNewLanguage(SubmitLanguageDto data);
     void SubmitNewPlatform(SubmitPlatformDto data, int userId);
+    Task SubmitNewOwn(SubmitOwnDto data, int userId);
     void SubmitNewDLC(SubmitDLCDto data, int userId);
     void SubmitNewAchievement(SubmitAchievementDto data, int userId);
     void SubmitNewAchievementInShop(SubmitAchievementInShopDto data, int userId);

@@ -12,6 +12,7 @@ import { Achievementhighdifficulty } from '../../../models/achievementhighdiffic
 import { Achievementpercentingame } from '../../../models/achievementpercentingame.model';
 import { Achievementpercentinshop } from '../../../models/achievementpercentinshop.model';
 import { switchMap } from 'rxjs';
+import { IdAndValue } from '../../../models/idandvalue.model';
 
 interface Company {
   id: number;
@@ -41,6 +42,12 @@ export class DetailsComponent implements OnInit {
 
   companies: Company[] = [];
   platforms: Platform[] = [];
+  shops: Shop[] = [];
+  currencies: IdAndValue[] = [
+    { id: 1, value: "SEK" },
+    { id: 2, value: "UAH" },
+    { id: 3, value: "EUR" },
+  ];
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
@@ -57,6 +64,14 @@ export class DetailsComponent implements OnInit {
       this.send_get<PlatformDto[]>(`${this.apiUrl}/getListOfPlatforms`).subscribe(
         (response) => {
           this.platforms = response.map(p => new Platform(p.id, p.device, p.emulator, p.version));
+        },
+        (error) => {
+          console.error('Error fetching data', error);
+        }
+      );
+      this.send_get<Shop[]>(`${this.apiUrl}/getListOfShops`).subscribe(
+        (response) => {
+          this.shops = response.map(c => ({ id: c.id, name: c.name.trim() }));
         },
         (error) => {
           console.error('Error fetching data', error);
@@ -162,4 +177,9 @@ export class DetailsComponent implements OnInit {
     });
   }
 
+}
+
+interface Shop {
+  id: number;
+  name: string;
 }

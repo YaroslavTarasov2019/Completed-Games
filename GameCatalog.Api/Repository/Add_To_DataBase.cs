@@ -207,6 +207,40 @@ public class Add_To_DataBase(DBContext context) : IAdd_To_DataBase
         });
     }
 
+    public async Task Add_To_own_and_ownlistgame(string name, int shopId, double price, string date, int playerId, int currencyId, int id_game, int typeId)
+    {
+        var own = new Own
+        {
+            Game = name,
+            Shop = shopId,
+            Price = price,
+            Date = date,
+            Player = playerId,
+            Currency = currencyId
+        };
+
+        try
+{
+    context.Own.Add(own);
+    await context.SaveChangesAsync();
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex.ToString());
+    throw;
+}
+
+        var ownListGame = new OwnListGame()
+        {
+            Id_Game = id_game,
+            Type = typeId,
+            ID_Own = own.Id
+        };
+
+        context.OwnListGame.Add(ownListGame);
+        await context.SaveChangesAsync();
+    }
+
     public void Add_To_countPlayer(int id_count, int player)
     {
         Add(new CountPlayer

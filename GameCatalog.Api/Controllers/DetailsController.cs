@@ -94,6 +94,23 @@ public class DetailsController(IDetailsService detailsService) : Controller
     }
 
     [Authorize]
+    [HttpPost("submitNewOwn")]
+    public async Task<IActionResult> SubmitNewOwn([FromBody] SubmitOwnDto data)
+    {
+        if (data == null) return BadRequest("Нет данных");
+
+        int userId = GetUserId();
+        if (userId == -401) return Unauthorized();
+
+        if (ModelState.IsValid)
+        {
+            await detailsService.SubmitNewOwn(data, userId);
+            return Ok(new { message = "Данные успешно получены!" });
+        }
+        return BadRequest("Некорректные данные.");
+    }
+
+    [Authorize]
     [HttpPost("submitNewDLC")]
     public IActionResult SubmitNewDLC([FromBody] SubmitDLCDto data)
     {

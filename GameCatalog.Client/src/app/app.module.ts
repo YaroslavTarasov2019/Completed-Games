@@ -50,6 +50,8 @@ import {
 import { CatalogFiltersComponent } from './components/pages/catalog/catalog-filters/catalog-filters.component';
 import { ShowListAndAddItemWithAutocompleteComponent } from './components/pages/details/show-list-and-add-item-with-autocomplete/show-list-and-add-item-with-autocomplete.component';
 import { ShowListAndAddItemComponent } from './components/pages/details/show-list-and-add-item/show-list-and-add-item.component';
+import { SummaryCardComponent } from './components/pages/diagram/summary-card/summary-card.component';
+import { ShowListAndAddItemWithFormComponent } from './components/pages/details/show-list-and-add-item-with-form/show-list-and-add-item-with-form.component';
 
 @NgModule({
   declarations: [
@@ -84,7 +86,9 @@ import { ShowListAndAddItemComponent } from './components/pages/details/show-lis
     PaginationComponent,
     CatalogFiltersComponent,
     ShowListAndAddItemWithAutocompleteComponent,
-    ShowListAndAddItemComponent
+    ShowListAndAddItemComponent,
+    SummaryCardComponent,
+    ShowListAndAddItemWithFormComponent
   ],
   imports: [
     BrowserModule,

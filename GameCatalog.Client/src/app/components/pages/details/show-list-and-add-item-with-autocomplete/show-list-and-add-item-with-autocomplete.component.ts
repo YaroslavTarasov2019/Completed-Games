@@ -17,6 +17,7 @@ export class ShowListAndAddItemWithAutocompleteComponent implements OnInit {
   @Input() items: IdAndValue[] | undefined;
   @Input() title: string = '';
   @Input() type: string = '';
+  @Input() shops: Shop[] = [];
 
   items_len: number = 0;
   
@@ -25,7 +26,7 @@ export class ShowListAndAddItemWithAutocompleteComponent implements OnInit {
 
   companies: Company[] = [];
   platforms: Platform[] = [];
-  shops: Shop[] = [];
+  
   languages: Language[] = [
     { id: 1, name: "EN" },
     { id: 2, name: "UA" },
@@ -54,15 +55,6 @@ export class ShowListAndAddItemWithAutocompleteComponent implements OnInit {
       this.send_get<PlatformDto[]>(`${this.apiUrl}/getListOfPlatforms`).subscribe(
         (response) => {
           this.platforms = response.map(p => new Platform(p.id, p.device, p.emulator, p.version));
-        },
-        (error) => {
-          console.error('Error fetching data', error);
-        }
-      );
-    else if (this.type == "achievementsinshop")
-      this.send_get<Shop[]>(`${this.apiUrl}/getListOfShops`).subscribe(
-        (response) => {
-          this.shops = response.map(c => ({ id: c.id, name: c.name.trim() }));
         },
         (error) => {
           console.error('Error fetching data', error);
