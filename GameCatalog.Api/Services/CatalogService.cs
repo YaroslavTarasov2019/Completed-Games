@@ -17,30 +17,28 @@ public class CatalogService(IGet_List_Repository get_list_repository) : ICatalog
 
     public async Task<CatalogDataAndCountShort> GetGamesAsync(int page, int pageSize)
     {
-        List<CatalogModel> entities_all =
+        page = Math.Max(1, page);
+        pageSize = Math.Max(0, pageSize);
+
+        List<CatalogModel> entities =
             await get_list_repository.GetGamesWithDetailsAsync();
 
-        var catalogDataAndCount = new CatalogDataAndCountShort();
-
-        var data = entities_all
-            .OrderBy(e => e.Serie)
-            .ThenBy(e => e.Year)
-            .Select(game => new CatalogDataShort
-            {
-                Id = game.Id,
-                Name = game.Name,
-                Year = game.Year
-            })
-            .ToList();
-
-        catalogDataAndCount.CountItems = data.Count;
-
-        catalogDataAndCount.Data = data
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
-
-        return catalogDataAndCount;
+        return new CatalogDataAndCountShort
+        {
+            CountItems = entities.Count,
+            Data = entities
+                .OrderBy(e => e.Serie)
+                .ThenBy(e => e.Year)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(game => new CatalogDataShort
+                {
+                    Id = game.Id,
+                    Name = game.Name,
+                    Year = game.Year
+                })
+                .ToList()
+        };
     }
 
     public async Task<CatalogDataAndCountShort> GetDataWithFiltersAsync(int page, int pageSize, int userId, string filterText, int minValue, int maxValue, string selectedMode)
@@ -71,7 +69,6 @@ public class CatalogService(IGet_List_Repository get_list_repository) : ICatalog
         }
 
         var data = query
-            
             .OrderBy(game => game.Serie)
             .ThenBy(game => game.Year)
             .Select(game => new CatalogDataShort

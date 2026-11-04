@@ -53,6 +53,7 @@ builder.Services.AddScoped<TokenService>();
 
 builder.Services.AddSingleton<IGameCacheService, GameCacheService>();
 builder.Services.AddScoped<ICurrencyService, CurrencyService>();
+builder.Services.AddHostedService<CurrencyBackgroundService>();
 builder.Services.AddScoped<ITelegramReaderService, TelegramReaderService>();
 
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();

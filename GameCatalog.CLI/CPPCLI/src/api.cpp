@@ -81,12 +81,40 @@ string getData(string path, string body)
     return response;
 }
 
+string getDataGet(string path)
+{
+    CURL* curl = curl_easy_init();
+
+    if (!curl)
+        return "Curl initialization failed";
+
+    string response;
+
+    curl_easy_setopt(curl, CURLOPT_URL, path.c_str());
+
+    curl_easy_setopt(curl, CURLOPT_HTTPGET, 1L);
+
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteCallback);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
+
+    CURLcode res = curl_easy_perform(curl);
+
+    if (res != CURLE_OK)
+        response = curl_easy_strerror(res);
+
+    curl_easy_cleanup(curl);
+
+    return response;
+}
+
 int playerId = 4;
 
-string getAllGamesList()
+string getAllGamesList(int row_count)
 {
-    string path = path_to_api + "Catalog/get-games-light";
-    return getData(path, body);
+    string path = path_to_api + "Catalog/get-games"
+        + "?page=1&pageSize=" + std::to_string(row_count);
+
+    return getDataGet(path);
 }
 
 string getOneGameData(int choosed_game_id)

@@ -13,7 +13,7 @@ using json = nlohmann::json;
 
 
 
-string getAllGamesList();
+string getAllGamesList(int row_count);
 string getOneGameData(int choosed_game_id);
 string getCards_G1();
 string getCards_G2();

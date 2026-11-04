@@ -6,10 +6,7 @@
 struct GameInfoLight {
     int id;
     std::string name;
-    int serie;
     int year;
-    int count;
-    int grade;
 };
 
 #endif

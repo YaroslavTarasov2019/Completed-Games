@@ -1,5 +1,4 @@
-﻿using GameCatalog.Api.Controllers;
-using GameCatalog.Api.DataBaseModel;
+﻿using GameCatalog.Api.DataBaseModel;
 using GameCatalog.Api.Model;
 
 namespace GameCatalog.Api.Interfaces.Services;

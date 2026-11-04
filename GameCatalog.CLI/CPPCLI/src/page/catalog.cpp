@@ -226,20 +226,19 @@ void prepareWindows(WINDOW* left, WINDOW* center, WINDOW* right, uint8_t active_
 
 std::vector<GameInfoLight> parse_str(std::string str)
 {
-    json data = json::parse(str);
+    json root = json::parse(str);
 
+    int countItems = root["countItems"];
+    
     std::vector<GameInfoLight> gamesOrig;
 
-    for(auto& item : data)
+    for(auto& item : root["data"])
     {
         GameInfoLight game;
 
         game.id = item["id"];
         game.name = item["name"];
-        game.serie = item["serie"];
         game.year = item["year"];
-        game.count = item["count"];
-        game.grade = item["grade"];
 
         gamesOrig.push_back(game);
     }
@@ -259,7 +258,7 @@ int Catalog(WINDOW* top, int rows, int cols, int bottom_h, int top_h)
         right = newwin(bottom_h, cols / 3, top_h, cols - cols / 3);
     }
 
-    std::vector<GameInfoLight> gamesOrig = parse_str(getAllGamesList());
+    std::vector<GameInfoLight> gamesOrig = parse_str(getAllGamesList(70));
     std::vector<GameInfoLight> games = gamesOrig;
 
     FilterCatalog filter;    
@@ -269,6 +268,8 @@ int Catalog(WINDOW* top, int rows, int cols, int bottom_h, int top_h)
     uint8_t page = 0;
     uint8_t selected = 0;
     size_t length = 50;
+
+    
 
     if (rows >= 85)
         length = 70;
@@ -304,7 +305,7 @@ int Catalog(WINDOW* top, int rows, int cols, int bottom_h, int top_h)
 
         
         showTableWithGames(right, selected, length, page, amount_of_page, filter.filter_year1, filter.filter_year2, filter.filter_first_letter, gamesSize, games, gamesOrig, filter.is_filter_changed);
-        showDetailedInfoAboutOneGame(gameDetailedInfo, left, isChoosed_game_changed, choosed_game_id);
+      //  showDetailedInfoAboutOneGame(gameDetailedInfo, left, isChoosed_game_changed, choosed_game_id);
 
 /*        for (int i = 0; i < lengthCenter; i++)
         {
