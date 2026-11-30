@@ -47,4 +47,6 @@ public interface IDetailsService
     Task RemoveAchievementsInGame(ValueDto data);
     Task RemoveAchievementsHighDifficulty(ValueDto data);
     Task RemoveDLC(ValueDto data);
+    CountWalkthrough? GetWalkthrough(int gameId, string type, List<int> players);
+    void AddWalkthrough(int gameId, string type, List<int> players);
 }

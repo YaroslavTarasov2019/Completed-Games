@@ -23,5 +23,6 @@ namespace GameCatalog.Api.Interfaces.Repository
 
         Task Fire_games_from_group(int id_group);
         Task Delete_Group(int id_group);
+        CountWalkthrough? GetWalkthrough(int gameId, string type, List<int> players);
     }
 }

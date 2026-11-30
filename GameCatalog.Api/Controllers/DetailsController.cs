@@ -460,17 +460,61 @@ public class DetailsController(IDetailsService detailsService) : Controller
         int userId = GetUserId();
         if (userId == -401) return Unauthorized();
 
-        var game = detailsService.GetOne_countWalkthrough_ById_Game(value.GameId, userId);
-        if (game == null)
+        if (value.GameId <= 0 ||
+            value.Players == null ||
+            value.Players.Count == 0 ||
+            !new[] { "SINGLE", "DUO", "QUEUE" }.Contains(value.Type))
         {
-            detailsService.Add_To_countWalkthrough_and_To_countPlayer(value.GameId, userId);
-            detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, 1);
+            return BadRequest("Invalid data");
+        }
+
+        // Пользователь, отправивший запрос, обязательно должен быть участником.
+        if (!value.Players.Contains(userId))
+            return BadRequest("Current user must be a participant");
+
+        // Убираем дубликаты.
+        var players = value.Players.Distinct().OrderBy(x => x).ToList();
+
+        if (value.Type == "SINGLE" && players.Count != 1)
+            return BadRequest("SINGLE requires exactly one player");
+
+        if (value.Type != "SINGLE" && players.Count < 2)
+            return BadRequest("DUO and QUEUE require at least two players");
+
+        var walkthrough = detailsService.GetWalkthrough(
+            value.GameId,
+            value.Type,
+            players
+        );
+
+        if (walkthrough == null)
+        {
+            detailsService.AddWalkthrough(
+                value.GameId,
+                value.Type,
+                players
+            );
+
+            detailsService.Add_string_to_news_now_increase_count(
+                value.GameId,
+                userId,
+                1
+            );
         }
         else
         {
-            detailsService.Update_countWalkthrough_Value(game, game.Value + 1);
-            detailsService.Add_string_to_news_now_increase_count(value.GameId, userId, game.Value + 1);
+            detailsService.Update_countWalkthrough_Value(
+                walkthrough,
+                walkthrough.Value + 1
+            );
+
+            detailsService.Add_string_to_news_now_increase_count(
+                value.GameId,
+                userId,
+                walkthrough.Value + 1
+            );
         }
+
         return Ok(new { message = "Операция успешно выполнена" });
     }
 
@@ -545,6 +589,8 @@ public class DLCIdDto
 public class GameIdDto
 {
     public int GameId { get; set; }
+    public string Type { get; set; } = "SINGLE";
+    public List<int> Players { get; set; } = new();
 }
 
 

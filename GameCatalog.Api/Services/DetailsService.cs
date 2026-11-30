@@ -37,6 +37,7 @@ public class DetailsService(
             year = game!.Year,
             image = game!.Id,
             count = sum_Repository.Sum_ById_Game_countWalkthrough(id),
+            walkthroughStats = await get_List_Repository.GetWalkthroughStatsAsync(id),
             gradeY = (await get_One_Repository.GetById_GameandPlayer_grade_Async(id, 2))?.Grade_Value ?? 0,
             gradeD = (await get_One_Repository.GetById_GameandPlayer_grade_Async(id, 1))?.Grade_Value ?? 0,
             developers = await get_List_Repository.GetDevelopersById_Game_Async(id),
@@ -264,5 +265,24 @@ public class DetailsService(
     public void Add_string_to_news_now_increase_count(int game_id, int playerId, int new_value)
     {
         add_To_DataBase.Add_To_news(DateTime.Now, playerId, $"They changed countWalkthrough to {new_value} from {new_value - 1} in game {game_id}");
+    }
+
+    public CountWalkthrough? GetWalkthrough(int gameId, string type, List<int> players)
+    {
+        return get_One_Repository.GetWalkthrough(gameId, type, players);
+    }
+
+    public void AddWalkthrough(int gameId, string type, List<int> players)
+    {
+        CountWalkthrough obj = add_To_DataBase.Add_To_countWalkthrough_with_return(
+            gameId,
+            1,
+            type
+        );
+
+        foreach (int playerId in players.Distinct())
+        {
+            add_To_DataBase.Add_To_countPlayer(obj.Id, playerId);
+        }
     }
 }

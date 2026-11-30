@@ -52,6 +52,7 @@ import { ShowListAndAddItemWithAutocompleteComponent } from './components/pages/
 import { ShowListAndAddItemComponent } from './components/pages/details/show-list-and-add-item/show-list-and-add-item.component';
 import { SummaryCardComponent } from './components/pages/diagram/summary-card/summary-card.component';
 import { ShowListAndAddItemWithFormComponent } from './components/pages/details/show-list-and-add-item-with-form/show-list-and-add-item-with-form.component';
+import { WorldMapComponent } from './world-map/world-map.component';
 
 @NgModule({
   declarations: [
@@ -88,7 +89,8 @@ import { ShowListAndAddItemWithFormComponent } from './components/pages/details/
     ShowListAndAddItemWithAutocompleteComponent,
     ShowListAndAddItemComponent,
     SummaryCardComponent,
-    ShowListAndAddItemWithFormComponent
+    ShowListAndAddItemWithFormComponent,
+    WorldMapComponent
   ],
   imports: [
     BrowserModule,

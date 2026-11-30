@@ -10,12 +10,6 @@
     </button>
 </ng-container>
 
-<ng-container *ngIf="func == 'game-count'" >
-    <button class="action-btn" (click)="IncreaseGameCount()">
-        {{ label }}
-    </button>
-</ng-container>
-
 <ng-container *ngIf="func == 'DLC-count'" > 
     <button class="action-btn" (click)="IncreaseDLCDoneCount()">
         {{ label }}
@@ -34,3 +28,98 @@
         {{ label }}
     </button>
 </ng-container>
+
+
+
+
+<ng-container *ngIf="func == 'game-count'">
+    <button class="action-btn" (click)="openGameCountModal()">
+        {{ label }}
+    </button>
+</ng-container>
+
+<!-- Game Count Modal -->
+<div class="modal-overlay" *ngIf="showGameCountModal" (click)="closeGameCountModal()">
+    <div class="game-count-modal" (click)="$event.stopPropagation()">
+
+        <button class="modal-close" (click)="closeGameCountModal()">×</button>
+
+        <h2>New walkthrough</h2>
+
+        <!-- Players -->
+        <div class="modal-section">
+            <label>Players</label>
+
+            <div class="selected-players">
+                <div class="player-item" *ngFor="let player of selectedPlayers">
+
+                    <span>{{ player.name }}</span>
+
+                    <button
+                        *ngIf="player.id !== userId"
+                        class="remove-player"
+                        (click)="removePlayer(player.id)">
+                        ×
+                    </button>
+
+                    <span *ngIf="player.id === userId" class="you-label">
+                        You
+                    </span>
+                </div>
+            </div>
+
+            <!-- Add player -->
+            <select
+                #playerSelect
+                [value]="''"
+                (change)="addPlayer(+$any($event.target).value); playerSelect.value = ''">
+
+                <option value="" disabled selected>
+                    Add player...
+                </option>
+
+                <option
+                    *ngFor="let player of availablePlayers"
+                    [value]="player.id"
+                    [disabled]="isPlayerSelected(player.id)">
+                    {{ player.name }}
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Walkthrough type -->
+        <div class="modal-section">
+            <label>Walkthrough type</label>
+
+            <select [(ngModel)]="selectedType">
+                <option value="SINGLE" [disabled]="selectedPlayers.length !== 1">
+                    Single
+                </option>
+
+                <option value="DUO" [disabled]="selectedPlayers.length < 2">
+                    Together (DUO)
+                </option>
+
+                <option value="QUEUE" [disabled]="selectedPlayers.length < 2">
+                    Alternately (QUEUE)
+                </option>
+            </select>
+        </div>
+
+        <!-- Actions -->
+        <div class="modal-actions">
+            <button class="cancel-btn" (click)="closeGameCountModal()">
+                Cancel
+            </button>
+
+            <button
+                class="confirm-btn"
+                [disabled]="!isGameCountValid()"
+                (click)="confirmGameCount()">
+                Confirm
+            </button>
+        </div>
+
+    </div>
+</div>

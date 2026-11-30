@@ -10,6 +10,7 @@ namespace GameCatalog.Api.Model
         public int year { get; set; }
         public int image { get; set; }
         public int? count { get; set; }
+        public List<WalkthroughStatsDto> walkthroughStats { get; set; } = new();
         public int? gradeY { get; set; }
         public int? gradeD { get; set; }
         public List<IdAndValue> developers { get; set; } = new();

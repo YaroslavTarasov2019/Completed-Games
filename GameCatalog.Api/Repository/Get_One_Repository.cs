@@ -73,6 +73,31 @@ public class Get_One_Repository(DBContext context) : IGet_One_Repository
             .FirstOrDefault();
     }
 
+    public CountWalkthrough? GetWalkthrough(
+        int gameId,
+        string type,
+        List<int> players)
+    {
+        players = players.Distinct().ToList();
+
+        return context.CountWalkthrough
+            .Where(cw => cw.Id_Game == gameId
+                    && cw.Type == type)
+            .AsEnumerable()
+            .FirstOrDefault(cw =>
+            {
+                var existingPlayers = context.CountPlayer
+                    .Where(cp => cp.CountId == cw.Id)
+                    .Select(cp => cp.Player)
+                    .OrderBy(p => p)
+                    .ToList();
+
+                return existingPlayers.SequenceEqual(
+                    players.OrderBy(p => p)
+                );
+            });
+    }
+
     public DLC? Get_dlc_ByDLC_Id(int dlc_id)
     {
         return context.DLC.Where(item => item.Id == dlc_id).FirstOrDefault();

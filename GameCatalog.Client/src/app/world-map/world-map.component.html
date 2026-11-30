@@ -1,0 +1,16 @@
+<div class="map-container">
+
+  <svg
+    #map
+    viewBox="0 0 1000 550"
+    style="width: 100%; height: auto;"
+  ></svg>
+
+  @if (selectedCountry) {
+    <div class="country-info">
+      <h2>{{ selectedCountry.properties.name }}</h2>
+      <h2>{{ selectedCountryDataId }}</h2>
+    </div>
+  }
+
+</div>

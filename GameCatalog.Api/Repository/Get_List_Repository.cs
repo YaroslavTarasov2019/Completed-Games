@@ -705,6 +705,52 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
         query = whereFunc.FilterWishListByPlayer(query, player);
         return query.ToList();
     }
+
+    public async Task<List<WalkthroughStatsDto>> GetWalkthroughStatsAsync(int gameId)
+    {
+        var data = await (
+            from cw in context.CountWalkthrough
+            join cp in context.CountPlayer
+                on cw.Id equals cp.CountId
+            where cw.Id_Game == gameId
+            select new
+            {
+                cw.Id,
+                cw.Type,
+                cw.Value,
+                cp.Player
+            }
+        ).ToListAsync();
+
+        var walkthroughs = data
+            .GroupBy(x => new { x.Id, x.Type, x.Value })
+            .Select(g => new
+            {
+                g.Key.Type,
+                g.Key.Value,
+                Players = g.Select(x => x.Player)
+                    .Distinct()
+                    .OrderBy(x => x)
+                    .ToList()
+            })
+            .ToList();
+
+        return walkthroughs
+            .GroupBy(x => new
+            {
+                x.Type,
+                Players = string.Join(",", x.Players)
+            })
+            .Select(g => new WalkthroughStatsDto
+            {
+                Type = g.Key.Type,
+                Players = g.First().Players,
+                Count = g.Sum(x => x.Value)
+            })
+            .OrderBy(x => x.Type)
+            .ThenBy(x => string.Join(",", x.Players))
+            .ToList();
+    }
 }
 
 public class GameGroupedByYearWithGotySign

@@ -5,6 +5,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map, Observable } from 'rxjs';
 import { CookieHelperService } from '../../../services/cookie/cookie-helper.service';
 
+import { WorldMapComponent } from '../../../world-map/world-map.component';
+
 @Component({
   selector: 'app-statistics',
   standalone: false,
@@ -32,6 +34,7 @@ export class StatisticsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    /*
     this.averageAmountMoneyOnGamesByPlayer().subscribe(count => {
       this.amount1 = count;
     });
@@ -63,6 +66,8 @@ export class StatisticsComponent implements OnInit {
       console.log(this.tableData);
       console.log(this.tableColumns);
     });
+
+    */
   }
 
   averageAmountMoneyOnGamesByPlayer(): Observable<number> { 
