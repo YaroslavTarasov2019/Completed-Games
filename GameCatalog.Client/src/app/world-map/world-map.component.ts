@@ -97,10 +97,6 @@ export class WorldMapComponent implements AfterViewInit {
       ) as unknown as FeatureCollection
     ).features as unknown as Country[];
 
-    countries.forEach(country => {
-  console.log(country.id, country.properties.name);
-});
-
     const svg = this.map.nativeElement;
     const countryGroups = new Map<string, SVGPathElement[]>();
 

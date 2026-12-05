@@ -56,10 +56,19 @@ namespace GameCatalog.Api.Utility
 
 		public List<DataPoint> Diagram_Platforms()
 		{
-			List<DataPoint> x = new List<DataPoint>();			
+			List<DataPoint> x = new List<DataPoint>();
 			var platformData = _get_List_Repository.GetPlatformWithGameCountByPlayer();
 			foreach (var dataPointInfo in platformData)
 				x.Add(new DataPoint($"{dataPointInfo.PlatformInfo.Device} + {dataPointInfo.PlatformInfo.Emulator} + {dataPointInfo.PlatformInfo.Version}", dataPointInfo.Count, 0));
+			return x;
+		}
+
+		public List<DataPoint> Diagram_Platforms_Device_Type()
+		{
+			List<DataPoint> x = new List<DataPoint>();
+			var platformData = _get_List_Repository.GetPlatformWithGameCountByPlayerByDeviceType();
+			foreach (var dataPointInfo in platformData)
+				x.Add(new DataPoint($"{dataPointInfo.PlatformInfo.Device_Type}", dataPointInfo.Count, 0));
 			return x;
 		}
 

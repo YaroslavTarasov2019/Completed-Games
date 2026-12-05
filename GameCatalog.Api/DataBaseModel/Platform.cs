@@ -15,5 +15,8 @@ namespace GameCatalog.Api.DataBaseModel
 
         [Required(ErrorMessage = "Version is required")]
         public string Version { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Device type is required")]
+        public string Device_Type { get; set; } = string.Empty;
     }
 }

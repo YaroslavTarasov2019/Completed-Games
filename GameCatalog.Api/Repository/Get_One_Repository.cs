@@ -78,24 +78,32 @@ public class Get_One_Repository(DBContext context) : IGet_One_Repository
         string type,
         List<int> players)
     {
-        players = players.Distinct().ToList();
+        var sortedPlayers = players
+            .Distinct()
+            .OrderBy(p => p)
+            .ToList();
 
-        return context.CountWalkthrough
-            .Where(cw => cw.Id_Game == gameId
-                    && cw.Type == type)
-            .AsEnumerable()
-            .FirstOrDefault(cw =>
-            {
-                var existingPlayers = context.CountPlayer
-                    .Where(cp => cp.CountId == cw.Id)
-                    .Select(cp => cp.Player)
-                    .OrderBy(p => p)
-                    .ToList();
+        var walkthroughs = context.CountWalkthrough
+            .Where(cw => cw.Id_Game == gameId && cw.Type == type)
+            .ToList();
 
-                return existingPlayers.SequenceEqual(
-                    players.OrderBy(p => p)
-                );
-            });
+        if (walkthroughs.Count == 0)
+            return null;
+
+        var walkthroughIds = walkthroughs
+            .Select(cw => cw.Id)
+            .ToList();
+
+        var playersByCountId = context.CountPlayer
+            .Where(cp => walkthroughIds.Contains(cp.CountId))
+            .ToList()
+            .ToLookup(cp => cp.CountId, cp => cp.Player);
+
+        return walkthroughs.FirstOrDefault(cw =>
+            playersByCountId[cw.Id]
+                .OrderBy(p => p)
+                .SequenceEqual(sortedPlayers)
+        );
     }
 
     public DLC? Get_dlc_ByDLC_Id(int dlc_id)

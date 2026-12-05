@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+
+import { Component, OnDestroy } from '@angular/core';
 import Chart from 'chart.js/auto';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs/internal/Observable';
+import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 
+interface Diagram {
+  id: string;
+  type: 'PIE' | 'BAR';
+  label: string;
+  description: string;
+}
 
 @Component({
   selector: 'app-diagram',
@@ -11,175 +18,156 @@ import { environment } from '../../../../environments/environment';
   templateUrl: './diagram.component.html',
   styleUrl: './diagram.component.css'
 })
-export class DiagramComponent {
-  charts = [
-    { id: 'countryandpublishers', type: 'PIE', label: 'Country and Publishers' },
-    { id: 'countryanddevelopers', type: 'PIE', label: 'Country and Developers' },
-    { id: 'gradesandyaroslav', type: 'PIE', label: 'Grades and Yaroslav' },
-    { id: 'gradesanddenys', type: 'PIE', label: 'Grades and Denys' },
-    { id: 'yaroslavvsdenys', type: 'PIE', label: 'Yaroslav vs Denys' },
-    { id: 'platforms', type: 'PIE', label: 'Platforms' },
-    { id: 'years20th', type: 'PIE', label: 'Years 20th' },
-    { id: 'years10th', type: 'PIE', label: 'Years 10th' },
-    { id: 'years00th', type: 'PIE', label: 'Years 00th' },
-    { id: 'years90th', type: 'PIE', label: 'Years 90th' },
-    { id: 'yearsaverage', type: 'PIE', label: 'Years Average' },
-    { id: 'seriecount', type: 'PIE', label: 'Serie Count' },
-    { id: 'years', type: 'BAR', label: 'Years 90th - 20th' },
-    { id: 'languages', type: 'PIE', label: 'Languages' },
-    { id: 'mepurchasesbyyearinoriginalcurrency', type: 'BAR', label: 'mepurchasesbyyearinoriginalcurrency' },
-    { id: 'mepurchasesbyyearinoriginUSD', type: 'BAR', label: 'mepurchasesbyyearinUSD' },
-    { id: 'mecountpurchasesbyyear', type: 'BAR', label: 'mecountpurchasesbyyear' },
+export class DiagramComponent implements OnDestroy {
+
+  charts: Diagram[] = [
+    { id: 'countryandpublishers', type: 'PIE', label: 'Country and Publishers', description: 'Распределение издателей по странам' },
+    { id: 'countryanddevelopers', type: 'PIE', label: 'Country and Developers', description: 'Распределение разработчиков по странам' },
+    { id: 'gradesandyaroslav', type: 'PIE', label: 'Grades and Yaroslav', description: 'Распределение оценок Yaroslav' },
+    { id: 'gradesanddenys', type: 'PIE', label: 'Grades and Denys', description: 'Распределение оценок Denys' },
+    { id: 'yaroslavvsdenys', type: 'PIE', label: 'Yaroslav vs Denys', description: 'Сравнение оценок игроков' },
+    { id: 'platforms', type: 'PIE', label: 'Platforms', description: 'Распределение игр по платформам' },
+    { id: 'platformsdevicetype', type: 'PIE', label: 'Platforms Device Type', description: 'Распределение игр по типам устройств' },
+    { id: 'years20th', type: 'PIE', label: 'Years 20th', description: 'Игры, выпущенные в 2000-х' },
+    { id: 'years10th', type: 'PIE', label: 'Years 10th', description: 'Игры, выпущенные в 2010-х' },
+    { id: 'years00th', type: 'PIE', label: 'Years 00th', description: 'Игры, выпущенные в 2000-х' },
+    { id: 'years90th', type: 'PIE', label: 'Years 90th', description: 'Игры, выпущенные в 1990-х' },
+    { id: 'yearsaverage', type: 'PIE', label: 'Years Average', description: 'Средние показатели по годам' },
+    { id: 'seriecount', type: 'PIE', label: 'Serie Count', description: 'Количество игр в сериях' },
+    { id: 'years', type: 'BAR', label: 'Years 90th - 20th', description: 'Количество игр по годам выпуска' },
+    { id: 'languages', type: 'PIE', label: 'Languages', description: 'Распределение языков' },
+    { id: 'mepurchasesbyyearinoriginalcurrency', type: 'BAR', label: 'Purchases by year', description: 'Стоимость покупок по годам в оригинальной валюте' },
+    { id: 'mepurchasesbyyearinoriginUSD', type: 'BAR', label: 'Purchases by year in USD', description: 'Стоимость покупок по годам в USD' },
+    { id: 'mecountpurchasesbyyear', type: 'BAR', label: 'Purchase count by year', description: 'Количество покупок по годам' },
   ];
 
-  usedTable: string = "none";
-  tableData: any[] = [];
-  tableData2: any[] = [];
-  tableLabels: any[] = [];
-  title: string = '';
-  part_label: string = 'Games';
-  diagram_label: string = '';
-  tableColumns: string[] = [];
- 
-  constructor(private http: HttpClient) { }
- 
+  activeChart = this.charts.find(chart => chart.id === 'platforms')!;
+
+  tableData: number[] = [];
+  tableData2: number[] = [];
+  tableLabels: string[] = [];
+
+  private chart?: Chart;
+  private ratingChart?: Chart;
+  private yearChart?: Chart;
+
   private apiUrl = `${environment.apiUrl}/Diagram/diagram`;
- 
+
+  constructor(private http: HttpClient) {}
+
   getData(data: string): Observable<any> {
-    return this.http.get(this.apiUrl, { params: { diagram: data } });
+    return this.http.get<any>(this.apiUrl, {
+      params: { diagram: data }
+    });
   }
- 
-  public chart: any;
- 
-  buildChart(action: string, type: string, diagram_label: string) {
-    this.tableData = [];
-    this.tableData2 = [];
-    this.tableLabels = [];
-    this.tableColumns = [];
-    this.usedTable = action;
-    this.title = action;
-    this.diagram_label = diagram_label;
- 
-    if (this.chart) {
-      this.chart.destroy();
-    }
- 
-    this.getData(action).subscribe(
-      response => {
-        console.log('Успешно:', response);
-        this.tableData = response.data;
-        this.tableData2 = response.data2;
-        this.tableLabels = response.labels;
 
-        if (type == 'PIE')
-        {
-          this.createPieChart();
-        }
-        else if (type == 'BAR')
-        {
-          this.createBarChart();
-        }
+  ngOnInit(): void {
+    this.buildChart(this.activeChart);
+  }
+
+  ngOnDestroy(): void {
+    this.chart?.destroy();
+    this.ratingChart?.destroy();
+    this.yearChart?.destroy();
+  }
+
+  buildChart(diagram: Diagram): void {
+    this.activeChart = diagram;
+
+    this.chart?.destroy();
+
+    this.getData(diagram.id).subscribe({
+      next: response => {
+        this.tableData = response.data ?? [];
+        this.tableData2 = response.data2 ?? [];
+        this.tableLabels = response.labels ?? [];
+
+        this.createMainChart(diagram.type);
       },
-      error => {
-        console.error('Ошибка:', error);
-      }
-    );
-  }
-
-  createPieChart(): void {
-    this.chart = new Chart("MyChart", {
-          type: 'pie',
-          // type: 'doughnut',
-          data: {
-            labels: [...this.tableLabels],
-            datasets: [{
-              label: this.part_label,
-              data: [...this.tableData],
-              backgroundColor: [
-                'rgb(255, 99, 132)',
-                'rgb(54, 162, 235)',
-                'rgb(255, 205, 86)',
-                'rgb(75, 192, 192)',
-                'rgb(153, 102, 255)',
-                'rgb(255, 99, 132)',
-                'rgb(54, 162, 235)',
-                'rgb(255, 205, 86)',
-                'rgb(75, 192, 192)',
-                'rgb(153, 102, 255)',
-                'rgb(255, 99, 132)',
-                'rgb(54, 162, 235)',
-                'rgb(255, 205, 86)',
-                'rgb(75, 192, 192)',
-                'rgb(153, 102, 255)',
-                'rgb(255, 99, 132)',
-                'rgb(54, 162, 235)',
-                'rgb(255, 205, 86)',
-                'rgb(75, 192, 192)',
-                'rgb(153, 102, 255)'
-              ],
-              hoverOffset: 4
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              title: {
-                display: true,
-                text: this.diagram_label,
-                font: {
-                  size: 24,
-                  weight: 'bold',
-                  family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"
-                },
-                padding: {
-                  top: 10,
-                  bottom: 30
-                }
-              },
-              legend: {
-                display: false,
-              /*  labels: {
-                  font: {
-                    size: 14,
-                    family: "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"
-                  }
-                }*/
-              }
-            }
-          }
-        });
-  }
-
-  createBarChart(): void {
-    const ctx = document.getElementById('MyChart') as HTMLCanvasElement;
-
-    this.chart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: [...this.tableLabels],
-        datasets: [{
-          label: this.part_label,
-          data: [...this.tableData],
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          borderColor: 'rgba(75, 192, 192, 1)',
-          borderWidth: 1
-        },
-        {
-          label: this.part_label,
-          data: [...this.tableData2],
-          backgroundColor: 'rgba(25, 182, 64, 0.2)',
-          borderColor: 'rgba(39, 90, 60, 1)',
-          borderWidth: 1
-        }]
-      },
-      options: {
-        scales: {
-          y: {
-            beginAtZero: true
-          }
-        }
+      error: error => {
+        console.error('Ошибка загрузки диаграммы:', error);
       }
     });
+  }
+
+  createMainChart(type: 'PIE' | 'BAR'): void {
+    const canvas = document.getElementById('mainChart') as HTMLCanvasElement;
+
+    if (!canvas) return;
+
+    this.chart?.destroy();
+
+    this.chart = new Chart(canvas, {
+      type: type === 'PIE' ? 'doughnut' : 'bar',
+      data: {
+        labels: this.tableLabels,
+        datasets: [
+          {
+            label: 'Games',
+            data: this.tableData,
+            backgroundColor: type === 'PIE'
+              ? [
+                  '#6366f1',
+                  '#22c55e',
+                  '#f59e0b',
+                  '#ec4899',
+                  '#06b6d4',
+                  '#8b5cf6',
+                  '#f97316',
+                  '#14b8a6',
+                  '#64748b',
+                  '#e11d48'
+                ]
+              : 'rgba(99, 102, 241, 0.65)',
+            borderColor: type === 'PIE' ? '#ffffff' : '#6366f1',
+            borderWidth: 1,
+            borderRadius: type === 'BAR' ? 6 : 0
+          },
+          ...(type === 'BAR' && this.tableData2.length
+            ? [{
+                label: 'Second dataset',
+                data: this.tableData2,
+                backgroundColor: 'rgba(34, 197, 94, 0.65)',
+                borderColor: '#22c55e',
+                borderWidth: 1,
+                borderRadius: 6
+              }]
+            : [])
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: type === 'PIE'
+          },
+          title: {
+            display: false
+          }
+        },
+        ...(type === 'BAR'
+          ? {
+              scales: {
+                y: {
+                  beginAtZero: true
+                }
+              }
+            }
+          : {})
+      }
+    });
+  }
+
+  selectChart(diagram: Diagram): void {
+    this.buildChart(diagram);
+  }
+
+  trackById(index: number, diagram: Diagram): string {
+    return diagram.id;
+  }
+
+  get chartTotal(): number {
+    return this.tableData.reduce((sum, value) => sum + value, 0);
   }
 }

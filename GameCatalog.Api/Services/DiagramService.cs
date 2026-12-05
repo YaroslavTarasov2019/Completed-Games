@@ -15,6 +15,7 @@ public class DiagramService(IDiagramFuncModel diagramFuncModel) : IDiagramServic
             "gradesanddenys" => diagramFuncModel.Diagram_Grades_and(1),
             "yaroslavvsdenys" => diagramFuncModel.Diagram_Yaroslav_and_Denys(),
             "platforms" => diagramFuncModel.Diagram_Platforms(),
+            "platformsdevicetype" => diagramFuncModel.Diagram_Platforms_Device_Type(),
             "years20th" => diagramFuncModel.Diagram_Years_20th(),
             "years10th" => diagramFuncModel.Diagram_Years_10th(),
             "years00th" => diagramFuncModel.Diagram_Years_00th(),

@@ -43,5 +43,6 @@ namespace GameCatalog.Api.Interfaces.Repository
         Task<List<GameWithPlatform>> GetById_Game_gameplatform_and_platform_and_Player_Async(int id_game, int userId);
         Task<List<OwnDetails>> GetByGameId_and_UserId_owngame_and_own_Async(int id_game, int userId);
         Task<List<WalkthroughStatsDto>> GetWalkthroughStatsAsync(int gameId);
+        List<PlatformInfoCount> GetPlatformWithGameCountByPlayerByDeviceType();
     }
 }

@@ -61,6 +61,31 @@ public class Get_List_Repository(DBContext context, IWhere_func whereFunc, IGrou
         return query2.ToList();
     }
 
+    public List<PlatformInfoCount> GetPlatformWithGameCountByPlayerByDeviceType()
+    {
+        IQueryable<IGrouping<string, PlatformGamePlatform>> query = context.Platform
+            .Join(context.GamePlatform,
+                platform => platform.ID,
+                gameplatform => gameplatform.Platform,
+                (platform, gameplatform) => new PlatformGamePlatform
+                {
+                    Platform = platform,
+                    GamePlatform = gameplatform
+                })
+            .GroupBy(data => data.Platform.Device_Type);
+
+        IQueryable<PlatformInfoCount> query2 = query.Select(group => new PlatformInfoCount
+        {
+            PlatformInfo = new Platform
+            {
+                Device_Type = group.Key
+            },
+            Count = group.Count()
+        });
+
+        return query2.ToList();
+    }
+
     public List<Game> GetTable_game()
     {
         return context.Game.ToList();
