@@ -53,12 +53,12 @@ For the published version, create the directory inside the `wwwroot` folder of t
 
 ### Image Naming Convention
 
-Each image must be named after its corresponding game ID in the database.
+Each image must be named after its corresponding ContentId in the database.
 
 Use the following naming convention:
 
 ```text
-{GameId}.jpg
+{ContentId}.jpg
 ```
 
 Example:
